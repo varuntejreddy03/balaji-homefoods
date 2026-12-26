@@ -66,15 +66,15 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FCF7ED] text-[#2C1712]">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[#DFD1BC] bg-[#FCF7ED]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-3 px-5 lg:h-20 lg:px-10">
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 min-[400px]:px-5 lg:h-20 lg:gap-3 lg:px-10">
           <button onClick={() => go('home')} className="flex min-w-0 items-center gap-3 text-left" aria-label="Balaji Homefoods home">
-            <img src="/media/logo.webp" alt="Balaji Home Foods and Caterers logo" width={52} height={52} className="h-[46px] w-[46px] shrink-0 rounded-full object-cover lg:h-[52px] lg:w-[52px]" />
+            <img src="/media/logo.webp" alt="Balaji Home Foods and Caterers logo" width={52} height={52} className="h-10 w-10 shrink-0 rounded-full object-cover min-[400px]:h-[46px] min-[400px]:w-[46px] lg:h-[52px] lg:w-[52px]" />
             <span className="leading-none">
               <span className="font-display block text-[22px] text-[#501B17] lg:text-[24px]">Balaji</span>
-              <span className="mt-1 block whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#70594A]">Homefoods &amp; Caterers</span>
+              <span className="mt-1 block whitespace-nowrap max-[379px]:hidden text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#70594A] min-[380px]:block">Homefoods &amp; Caterers</span>
             </span>
           </button>
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Main">
             {NAV.map(p => (
               <button key={p} onClick={() => go(p)} className={`relative py-2 text-[15px] font-medium ${page === p ? 'text-[#501B17]' : 'text-[#70594A] hover:text-[#501B17]'}`}>
                 {t(p, lang)}
@@ -85,7 +85,7 @@ export default function App() {
           <div className="flex shrink-0 items-center gap-2">
             <label className="relative hidden sm:block">
               <span className="sr-only">Language</span>
-              <select value={lang} onChange={e => setLang(e.target.value as Lang)} className="h-12 cursor-pointer appearance-none rounded-[10px] border border-[#DFD1BC] bg-[#FFFCF6] pl-3 pr-9 text-[14.5px] font-semibold text-[#501B17] outline-none">
+              <select value={lang} onChange={e => setLang(e.target.value as Lang)} className="h-12 cursor-pointer appearance-none rounded-[10px] border border-[#DFD1BC] bg-[#FFFCF6] pl-3 pr-9 text-[16px] font-semibold text-[#501B17] outline-none">
                 <option value="en">EN</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option>
               </select>
               <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#70594A]" />
@@ -164,11 +164,11 @@ export default function App() {
       </footer>
 
       {cartCount > 0 && page !== 'products' && (
-        <button onClick={() => setCartOpen(true)} className="btn btn-dark fixed bottom-[92px] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap shadow-[0_16px_36px_-14px_rgba(44,23,18,.65)] lg:bottom-6">
+        <button onClick={() => setCartOpen(true)} className="btn btn-dark fixed bottom-[92px] left-1/2 z-40 w-[calc(100vw-24px)] max-w-[430px] -translate-x-1/2 lg:w-auto lg:whitespace-nowrap shadow-[0_16px_36px_-14px_rgba(44,23,18,.65)] lg:bottom-6">
           <ShoppingBag size={18} /> {cartCount} {cartCount === 1 ? 'item' : 'items'} selected · Review order <ArrowRight size={17} />
         </button>
       )}
-      <div className="fixed inset-x-3 bottom-3 z-40 grid grid-cols-2 gap-2 lg:hidden">
+      <div className="fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-[560px] grid-cols-2 gap-2 lg:hidden">
         <a href={`tel:+91${PHONE}`} className="btn btn-ghost !bg-[#FFFCF6]"><Phone size={17} /> {t('callNow', lang)}</a>
         <a href={WA_ORDER} target="_blank" rel="noreferrer" className="btn btn-wa"><MessageCircle size={17} /> WhatsApp</a>
       </div>
@@ -238,7 +238,7 @@ function Home({ lang, go, add, cart }: Ctx) {
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-14 pt-10 lg:min-h-[700px] lg:grid-cols-[48%_52%] lg:gap-12 lg:px-10 lg:py-16">
           <div>
             <div data-hero-fade><Label>Andhra Home Foods &amp; Catering</Label></div>
-            <h1 data-hero-fade className="font-display font-hero mt-5 text-[clamp(52px,7.2vw,104px)] text-[#501B17]">
+            <h1 data-hero-fade className="font-display font-hero mt-5 text-[clamp(42px,12vw,58px)] lg:text-[clamp(72px,7.2vw,104px)] text-[#501B17]">
               Andhra flavours.<br /><span className="text-[#B64B2D]">Made like home.</span>
             </h1>
             <p data-hero-fade className="mt-6 max-w-[440px] text-[17px] leading-[1.6] text-[#70594A] lg:text-[18px]">
@@ -251,7 +251,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <p data-hero-fade className="mt-7 text-[14px] font-semibold text-[#70594A]">FSSAI Licensed · Open 24/7 · English, Telugu, Kannada</p>
           </div>
           <div data-hero-fade className="img-zoom overflow-hidden rounded-3xl">
-            <img src="/media/food/hero-laddu.webp" alt="Hands holding a plate of bondhi laddu" width={900} height={1350} fetchPriority="high" className="h-[420px] w-full object-cover object-[50%_42%] lg:h-[600px]" />
+            <img src="/media/food/hero-laddu.webp" alt="Hands holding a plate of bondhi laddu" width={900} height={1350} fetchPriority="high" className="h-[330px] w-full object-cover object-[50%_42%] min-[430px]:h-[420px] lg:h-[600px]" />
           </div>
         </div>
         <div className="border-y border-[#DFD1BC] bg-[#F3E8D5]/60">
@@ -269,7 +269,7 @@ function Home({ lang, go, add, cart }: Ctx) {
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div data-reveal>
             <Label>The menu</Label>
-            <h2 className="font-display mt-3 text-[36px] text-[#501B17] lg:text-[60px]">Four shelves, one kitchen.</h2>
+            <h2 className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">Four shelves, one kitchen.</h2>
           </div>
           <button data-reveal onClick={() => go('products')} className="btn btn-ghost">Full menu <ArrowRight size={17} /></button>
         </div>
@@ -314,7 +314,7 @@ function Home({ lang, go, add, cart }: Ctx) {
       {/* HOW TO ORDER — three compact columns */}
       <section className="mx-auto max-w-[1280px] px-5 py-16 lg:px-10 lg:py-20">
         <div data-reveal><Label>How to order</Label></div>
-        <h2 data-reveal className="font-display mt-3 text-[36px] text-[#501B17] lg:text-[60px]">Hot rice. Ghee. Pickle.</h2>
+        <h2 data-reveal className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">Hot rice. Ghee. Pickle.</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {[
             ['01', 'Send your list', 'Add items here, or message the names straight on WhatsApp. Call any time — open 24/7.'],
@@ -337,7 +337,7 @@ function Home({ lang, go, add, cart }: Ctx) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#2C1712]/92 via-[#2C1712]/35 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 lg:p-12">
             <Label dark>Balaji Catering</Label>
-            <h2 className="font-display mt-3 max-w-[720px] text-[36px] text-[#FCF7ED] lg:text-[60px]">Good food brings everyone together.</h2>
+            <h2 className="font-display mt-3 max-w-[720px] text-[clamp(30px,8.5vw,36px)] text-[#FCF7ED] lg:text-[60px]">Good food brings everyone together.</h2>
             <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-5">
               <p className="max-w-[480px] text-[16.5px] leading-relaxed text-[#FCF7ED]/90">Planning a family gathering or celebration? Share your date, guest count and food preferences with our kitchen.</p>
               <button onClick={() => go('caterers')} className="btn btn-gold">Ask about catering <ArrowRight size={17} /></button>
@@ -354,7 +354,7 @@ function Home({ lang, go, add, cart }: Ctx) {
           </div>
           <div>
             <div data-reveal><Label>The kitchen</Label></div>
-            <h2 data-reveal className="font-display mt-3 text-[36px] text-[#501B17] lg:text-[60px]">The flavours we grew up with.</h2>
+            <h2 data-reveal className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">The flavours we grew up with.</h2>
             <p data-reveal className="mt-5 text-[17px] leading-relaxed text-[#70594A]">Laddu and arisilu for festivals, chakkalu and pakodi for evenings, pickles that carry a whole meal, and karam podies for hot rice with ghee.</p>
             <ul data-reveal className="mt-6 space-y-3 text-[16px] font-medium text-[#501B17]">
               {['Prices printed openly — 37 items, no surprises', `FSSAI Lic. No. ${FSSAI}`, 'English, Telugu and Kannada — order in your language'].map(s => (
@@ -382,7 +382,7 @@ function Faq() {
   return (
     <section className="mx-auto max-w-[900px] px-5 py-16 lg:py-[104px]">
       <div data-reveal><Label>Before you order</Label></div>
-      <h2 data-reveal className="font-display mt-3 text-[36px] text-[#501B17] lg:text-[60px]">Asked at the counter.</h2>
+      <h2 data-reveal className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">Asked at the counter.</h2>
       <div className="mt-8">
         {faqs.map(([q, a]) => (
           <details key={q} data-reveal className="group border-b border-[#DFD1BC] first:border-t">
@@ -403,7 +403,7 @@ function FinalCta() {
     <section className="bg-[#501B17] text-center text-[#FCF7ED]">
       <div className="mx-auto max-w-[900px] px-5 py-16 lg:py-20">
         <p data-reveal className="text-[12px] font-semibold uppercase tracking-[0.10em] text-[#DCA43B]">Order any time · Open 24/7</p>
-        <a data-reveal href={`tel:+91${PHONE}`} className="tnum font-display mt-4 block text-[clamp(48px,9vw,96px)] leading-none text-[#FFFCF6] transition hover:text-[#DCA43B]">{PHONE}</a>
+        <a data-reveal href={`tel:+91${PHONE}`} className="tnum font-display mt-4 block text-[clamp(38px,11.5vw,96px)] leading-none text-[#FFFCF6] transition hover:text-[#DCA43B]">{PHONE}</a>
         <div data-reveal className="mt-8 flex flex-wrap justify-center gap-3">
           <a href={WA_ORDER} target="_blank" rel="noreferrer" className="btn btn-wa"><MessageCircle size={18} /> Order on WhatsApp</a>
           <a href={`tel:+91${PHONE}`} className="btn btn-ghost-light"><Phone size={17} /> Call now</a>
@@ -424,12 +424,13 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
       <section className="pt-[68px] lg:pt-20">
         <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-10 lg:px-10 lg:pb-10 lg:pt-14">
           <div data-hero-fade><Label>Balaji Homefoods</Label></div>
-          <h1 data-hero-fade className="font-display mt-3 text-[42px] text-[#501B17] lg:text-[76px]">Our menu</h1>
+          <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">Our menu</h1>
           <p data-hero-fade className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-[#70594A]">Explore all 37 items and build your WhatsApp order. Pack sizes for items not marked /kg, and shipping charges, are confirmed on WhatsApp.</p>
         </div>
       </section>
       <div className="sticky top-[68px] z-30 border-y border-[#DFD1BC] bg-[#FCF7ED]/97 backdrop-blur lg:top-20">
-        <div className="no-scrollbar mx-auto flex max-w-[1280px] items-center gap-2 overflow-x-auto px-5 py-3 lg:px-10">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-3 min-[400px]:px-5 lg:flex-row lg:items-center lg:px-10">
+          <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 min-[400px]:-mx-5 min-[400px]:px-5 lg:mx-0 lg:px-0">
           {(['all', ...CATS.map(c => c.id)] as (Cat | 'all')[]).map(id => {
             const n = id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === id).length
             const label = id === 'all' ? 'All' : CATS.find(c => c.id === id)![lang === 'en' ? 'en' : lang]
@@ -439,9 +440,10 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
               </button>
             )
           })}
-          <label className="ml-auto flex h-12 shrink-0 items-center gap-2 rounded-[10px] border border-[#DFD1BC] bg-[#FFFCF6] px-3.5">
-            <Search size={16} className="text-[#70594A]" />
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search laddu, pickle…" className="w-[128px] bg-transparent text-[15px] font-medium outline-none placeholder:text-[#70594A]/70 sm:w-[180px]" aria-label="Search products" />
+          </div>
+          <label className="flex h-12 w-full shrink-0 items-center gap-2 rounded-[10px] border border-[#DFD1BC] bg-[#FFFCF6] px-3.5 lg:ml-auto lg:w-auto">
+            <Search size={16} className="shrink-0 text-[#70594A]" />
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search laddu, pickle…" className="min-w-0 flex-1 bg-transparent text-[16px] font-medium outline-none placeholder:text-[#70594A]/70 lg:w-[180px] lg:flex-none" aria-label="Search products" />
           </label>
         </div>
       </div>
@@ -457,7 +459,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
               <p data-reveal className="mt-2 text-[15.5px] leading-relaxed text-[#70594A]">{CAT_LINE[c.id]}</p>
               <p data-reveal className="tnum mt-2 text-[13.5px] font-semibold text-[#B64B2D]">{items.length} items · from {inr(Math.min(...items.map(p => p.price)))}</p>
             </div>
-            <div className="grid content-start gap-x-12 md:grid-cols-2">
+            <div className="grid content-start gap-x-12 min-[1240px]:grid-cols-2">
               {items.map(p => <MenuRow key={p.name} p={p} add={add} cart={cart} />)}
             </div>
           </section>
@@ -465,7 +467,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
         <p data-reveal className="border-t border-[#DFD1BC] pt-6 text-[15px] font-medium text-[#70594A]">Shipping charges will be informed after the order. Pack size for items not marked /kg is confirmed on WhatsApp.</p>
       </div>
       {count > 0 && (
-        <button onClick={openCart} className="btn btn-dark fixed bottom-[92px] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap shadow-[0_16px_36px_-14px_rgba(44,23,18,.65)] lg:bottom-6">
+        <button onClick={openCart} className="btn btn-dark fixed bottom-[92px] left-1/2 z-40 w-[calc(100vw-24px)] max-w-[430px] -translate-x-1/2 lg:w-auto lg:whitespace-nowrap shadow-[0_16px_36px_-14px_rgba(44,23,18,.65)] lg:bottom-6">
           <ShoppingBag size={18} /> {count} {count === 1 ? 'item' : 'items'} selected · Review order <ArrowRight size={17} />
         </button>
       )}
@@ -480,7 +482,7 @@ function About({ lang, go }: Ctx) {
       <section className="pt-[68px] lg:pt-20">
         <div className="mx-auto max-w-[1280px] px-5 pt-10 lg:px-10 lg:pt-14">
           <div data-hero-fade><Label>About Balaji</Label></div>
-          <h1 data-hero-fade className="font-display mt-3 max-w-[900px] text-[42px] text-[#501B17] lg:text-[76px]">The flavours we grew up with.</h1>
+          <h1 data-hero-fade className="font-display mt-3 max-w-[900px] text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">The flavours we grew up with.</h1>
           <div data-hero-fade className="img-zoom mt-8 overflow-hidden rounded-3xl">
             <img src="/media/food/sweet-platter.webp" alt="A platter of Indian sweets" width={1200} height={800} fetchPriority="high" className="h-[320px] w-full object-cover lg:h-[520px]" />
           </div>
@@ -540,7 +542,7 @@ function Caterers({ lang }: Ctx) {
       <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-10 lg:grid-cols-[55%_45%] lg:gap-14 lg:px-10 lg:py-20">
         <div>
           <div data-hero-fade><Label>Balaji Catering</Label></div>
-          <h1 data-hero-fade className="font-display mt-3 text-[42px] text-[#501B17] lg:text-[76px]">Good food brings everyone together.</h1>
+          <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">Good food brings everyone together.</h1>
           <p data-hero-fade className="mt-4 max-w-[540px] text-[17px] leading-relaxed text-[#70594A]">Planning a family gathering or celebration? Share your date, guest count and food preferences with our kitchen. Menu and pricing are discussed with you directly — nothing is fixed without your word.</p>
           <div data-hero-fade className="img-zoom mt-8 overflow-hidden rounded-3xl">
             <img src="/media/food/catering-leaf.webp" alt="Meal served on a banana leaf" width={1000} height={800} fetchPriority="high" className="h-[300px] w-full object-cover lg:h-[420px]" />
@@ -614,8 +616,8 @@ function Contact({ lang }: Ctx) {
     <section className="pt-[68px] lg:pt-20">
       <div className="mx-auto max-w-[1280px] px-5 py-10 lg:px-10 lg:py-16">
         <div data-hero-fade><Label>Contact Balaji</Label></div>
-        <h1 data-hero-fade className="font-display mt-3 text-[42px] text-[#501B17] lg:text-[76px]">Let's talk food.</h1>
-        <a data-hero-fade href={`tel:+91${PHONE}`} className="tnum font-display mt-5 block text-[clamp(36px,7vw,64px)] leading-none text-[#501B17] transition hover:text-[#B64B2D]">+91 {PHONE}</a>
+        <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">Let's talk food.</h1>
+        <a data-hero-fade href={`tel:+91${PHONE}`} className="tnum font-display mt-5 block text-[clamp(31px,9.5vw,64px)] leading-none text-[#501B17] transition hover:text-[#B64B2D]">+91 {PHONE}</a>
         <div data-hero-fade className="mt-7 flex flex-wrap gap-3">
           <a href={WA_ORDER} target="_blank" rel="noreferrer" className="btn btn-wa"><MessageCircle size={18} /> Message on WhatsApp</a>
           <a href={`tel:+91${PHONE}`} className="btn btn-ghost"><Phone size={17} /> Call now</a>
