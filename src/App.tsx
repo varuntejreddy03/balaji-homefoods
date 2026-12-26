@@ -282,6 +282,83 @@ function MenuRow({ p, add, cart, dark = false, className = '' }: { p: Product; a
   )
 }
 
+
+type Tri = Record<Lang, string>
+const CAT_INFO: Record<Cat, { desc: Tri; use: Tri; tip: Tri }> = {
+  sweets: {
+    desc: { en: 'Sixteen traditional sweets — bondhi laddu, arisilu, madatha kaja, chikki, sonniunda and kova items. Prices from ₹400; bondhi laddu and gavvalu are ₹400/kg, kaju chikki ₹1,200, special arisilu made with pure ghee ₹700.', te: '16 రకాల సాంప్రదాయ తీపి పదార్థాలు — బొంది లడ్డు, అరిసిలు, మడత కాజా, చిక్కీ, సొన్ని ఉండ, కోవా వంటకాలు. ధరలు ₹400 నుండి.', kn: '16 ಬಗೆಯ ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿಗಳು — ಬೋಂದಿ ಲಡ್ಡು, ಅರಿಸಿಲು, ಮಡತ ಕಾಜಾ, ಚಿಕ್ಕಿ, ಸೊನ್ನಿ ಉಂಡೆ, ಕೋವಾ ತಿಂಡಿಗಳು. ಬೆಲೆ ₹400 ರಿಂದ.' },
+    use: { en: 'For festivals, pooja, guests at home, gifting to family, and carrying while travelling.', te: 'పండుగలు, పూజ, ఇంటికి వచ్చే అతిథులు, బహుమతులు, ప్రయాణానికి.', kn: 'ಹಬ್ಬ, ಪೂಜೆ, ಮನೆಗೆ ಬರುವ ಅತಿಥಿಗಳು, ಉಡುಗೊರೆ, ಪ್ರಯಾಣಕ್ಕೆ.' },
+    tip: { en: 'Keep in a clean, dry, airtight box away from moisture. Serve at room temperature.', te: 'పొడి, గాలి చొరని డబ్బాలో ఉంచండి. గది ఉష్ణోగ్రత వద్ద వడ్డించండి.', kn: 'ಒಣ, ಗಾಳಿ ಬಾರದ ಡಬ್ಬಿಯಲ್ಲಿ ಇಡಿ. ಕೋಣೆಯ ಉಷ್ಣತೆಯಲ್ಲಿ ಬಡಿಸಿ.' },
+  },
+  hots: {
+    desc: { en: 'Eight savoury hot items, all ₹400 — chakkalu in three styles, karaposa, kara boondi, palli pakodi and ribbon pakodi.', te: '8 రకాల కారం పదార్థాలు, అన్నీ ₹400 — మూడు రకాల చక్కలు, కారపూస, కారా బూందీ, పల్లి పకోడీ, రిబ్బన్ పకోడీ.', kn: '8 ಬಗೆಯ ಖಾರ ತಿಂಡಿಗಳು, ಎಲ್ಲವೂ ₹400 — ಮೂರು ಬಗೆಯ ಚಕ್ಕಲು, ಕಾರಪೂಸ, ಕಾರಾ ಬೂಂದಿ, ಕಡಲೆಕಾಯಿ ಪಕೋಡಿ, ರಿಬ್ಬನ್ ಪಕೋಡಿ.' },
+    use: { en: 'For evening tea, tiffin time, train and bus journeys, and snacks when guests drop in.', te: 'సాయంత్రం టీ, టిఫిన్ సమయం, రైలు/బస్సు ప్రయాణం, అతిథుల కోసం.', kn: 'ಸಂಜೆ ಚಹಾ, ತಿಂಡಿ ಸಮಯ, ರೈಲು/ಬಸ್ ಪ್ರಯಾಣ, ಅತಿಥಿಗಳಿಗಾಗಿ.' },
+    tip: { en: 'Store airtight so they stay crisp. If they soften, warm briefly in a dry pan and cool before serving.', te: 'గాలి చొరని డబ్బాలో ఉంచితే గరగరలాడతాయి. మెత్తబడితే పొడి బాణలిలో కొద్దిగా వేడి చేయండి.', kn: 'ಗಾಳಿ ಬಾರದ ಡಬ್ಬಿಯಲ್ಲಿ ಇಟ್ಟರೆ ಗರಿಗರಿಯಾಗಿರುತ್ತವೆ. ಮೆತ್ತಗಾದರೆ ಒಣ ಬಾಣಲೆಯಲ್ಲಿ ಸ್ವಲ್ಪ ಬಿಸಿ ಮಾಡಿ.' },
+  },
+  pickles: {
+    desc: { en: 'Nine Andhra pickles — chicken (₹1,200/kg), mango, allam (ginger), gongura, lemon, pandu morapakayi, tomato, vangakayi (brinjal) and usirikayi (amla), the rest ₹500.', te: '9 రకాల ఆంధ్ర ఊరగాయలు — చికెన్ (₹1,200/కిలో), మామిడి, అల్లం, గోంగూర, నిమ్మ, పండు మిరపకాయ, టమాటా, వంకాయ, ఉసిరికాయ, మిగతావి ₹500.', kn: '9 ಬಗೆಯ ಆಂಧ್ರ ಉಪ್ಪಿನಕಾಯಿ — ಚಿಕನ್ (₹1,200/ಕೆಜಿ), ಮಾವಿನಕಾಯಿ, ಶುಂಠಿ, ಗೋಂಗುರ, ನಿಂಬೆ, ಮೆಣಸಿನಕಾಯಿ, ಟೊಮ್ಯಾಟೊ, ಬದನೆ, ನೆಲ್ಲಿಕಾಯಿ, ಉಳಿದವು ₹500.' },
+    use: { en: 'A spoonful with hot rice and ghee, curd rice, dosa or chapati can carry the whole meal.', te: 'వేడి అన్నం నెయ్యితో, పెరుగన్నం, దోస, చపాతీతో ఒక చెంచా చాలు.', kn: 'ಬಿಸಿ ಅನ್ನ ತುಪ್ಪದೊಂದಿಗೆ, ಮೊಸರನ್ನ, ದೋಸೆ, ಚಪಾತಿಯೊಂದಿಗೆ ಒಂದು ಚಮಚ ಸಾಕು.' },
+    tip: { en: 'Always use a clean, dry spoon and close the lid tightly. Keep away from direct sunlight.', te: 'ఎప్పుడూ శుభ్రమైన పొడి చెంచా వాడండి, మూత గట్టిగా పెట్టండి.', kn: 'ಯಾವಾಗಲೂ ಸ್ವಚ್ಛ ಒಣ ಚಮಚ ಬಳಸಿ, ಮುಚ್ಚಳ ಗಟ್ಟಿಯಾಗಿ ಹಾಕಿ.' },
+  },
+  podies: {
+    desc: { en: 'Four karam podies at ₹750 — kobbari (coconut), nalla karam, karivepaku (curry leaf) and kakarikayi (bitter gourd).', te: '4 రకాల కారం పొడులు ₹750 — కొబ్బరి కారం, నల్ల కారం, కరివేపాకు కారం, కాకరకాయ కారం.', kn: '4 ಬಗೆಯ ಕಾರ ಪುಡಿಗಳು ₹750 — ಕೊಬ್ಬರಿ ಕಾರ, ನಲ್ಲ ಕಾರ, ಕರಿಬೇವು ಕಾರ, ಹಾಗಲಕಾಯಿ ಕಾರ.' },
+    use: { en: 'Mix with hot rice and a spoon of ghee or oil, or sprinkle over idli and dosa.', te: 'వేడి అన్నంలో నెయ్యి/నూనెతో కలపండి, లేదా ఇడ్లీ దోసపై చల్లండి.', kn: 'ಬಿಸಿ ಅನ್ನಕ್ಕೆ ತುಪ್ಪ/ಎಣ್ಣೆಯೊಂದಿಗೆ ಬೆರೆಸಿ, ಅಥವಾ ಇಡ್ಲಿ ದೋಸೆಯ ಮೇಲೆ ಹಾಕಿ.' },
+    tip: { en: 'Keep the pack/box sealed and dry; use a dry spoon each time so the powder stays fresh.', te: 'పొడిని పొడిగా, మూత పెట్టి ఉంచండి; పొడి చెంచా వాడండి.', kn: 'ಪುಡಿಯನ್ನು ಒಣವಾಗಿ ಮುಚ್ಚಿ ಇಡಿ; ಒಣ ಚಮಚ ಬಳಸಿ.' },
+  },
+}
+const OCCASIONS: { h: Tri; b: Tri }[] = [
+  { h: { en: 'Festivals & pooja', b: '' }, b: { en: 'Laddu, arisilu, kaja and chikki for the festival shelf and prasadam plates.', te: 'పండుగ, ప్రసాదం కోసం లడ్డు, అరిసిలు, కాజా, చిక్కీ.', kn: 'ಹಬ್ಬ, ಪ್ರಸಾದಕ್ಕಾಗಿ ಲಡ್ಡು, ಅರಿಸಿಲು, ಕಾಜಾ, ಚಿಕ್ಕಿ.' } },
+  { h: { en: 'Tea time & travel', b: '' }, b: { en: 'Chakkalu, pakodi and boondi that travel well in a bag or tiffin box.', te: 'టీ సమయానికి, ప్రయాణానికి చక్కలు, పకోడీ, బూందీ.', kn: 'ಚಹಾ ಸಮಯಕ್ಕೆ, ಪ್ರಯಾಣಕ್ಕೆ ಚಕ್ಕಲು, ಪಕೋಡಿ, ಬೂಂದಿ.' } },
+  { h: { en: 'Daily meals', b: '' }, b: { en: 'Pickles and karam podies for hot rice, curd rice, idli and dosa at home.', te: 'రోజువారీ భోజనానికి ఊరగాయలు, కారం పొడులు.', kn: 'ದೈನಂದಿನ ಊಟಕ್ಕೆ ಉಪ್ಪಿನಕಾಯಿ, ಕಾರ ಪುಡಿಗಳು.' } },
+  { h: { en: 'Gifting & functions', b: '' }, b: { en: 'Sweets and hots to gift family, plus catering enquiry for gatherings.', te: 'బహుమతులకు తీపి, కారం; వేడుకలకు కేటరింగ్ విచారణ.', kn: 'ಉಡುಗೊರೆಗೆ ಸಿಹಿ, ಖಾರ; ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ಕೇಟರಿಂಗ್ ವಿಚಾರಣೆ.' } },
+] as any
+function Occasions({ lang }: { lang: Lang }) {
+  return (
+    <section className="mx-auto max-w-[1280px] px-5 pb-16 lg:px-10 lg:pb-[104px]">
+      <div data-reveal><Label>{lang === 'te' ? 'ఎప్పుడు వాడాలి' : lang === 'kn' ? 'ಯಾವಾಗ ಬಳಸಬೇಕು' : 'When to order what'}</Label></div>
+      <h2 data-reveal className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[54px]">{lang === 'te' ? 'ప్రతి సందర్భానికి ఇంటి రుచి.' : lang === 'kn' ? 'ಪ್ರತಿ ಸಂದರ್ಭಕ್ಕೂ ಮನೆಯ ರುಚಿ.' : 'Home taste, for every occasion.'}</h2>
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {OCCASIONS.map((o, i) => (
+          <div key={i} data-reveal className="rounded-2xl border border-[#DFD1BC] bg-[#FFFCF6] p-6">
+            <p className="text-[13px] font-bold tracking-[0.10em] text-[#B64B2D]">0{i + 1}</p>
+            <h3 className="font-display mt-2 text-[24px] text-[#501B17]">{o.h.en}</h3>
+            <p className="mt-2 text-[15.5px] leading-relaxed text-[#70594A]">{o.b[lang]}</p>
+          </div>
+        ))}
+      </div>
+      <div data-reveal className="mt-6 rounded-2xl bg-[#F3E8D5]/70 p-6 lg:p-8">
+        <h3 className="font-display text-[26px] text-[#501B17]">{lang === 'te' ? 'నిల్వ & వడ్డన చిట్కాలు' : lang === 'kn' ? 'ಸಂಗ್ರಹ & ಬಡಿಸುವ ಸಲಹೆ' : 'Storage & serving tips'}</h3>
+        <ul className="mt-4 grid gap-3 text-[16px] leading-relaxed text-[#70594A] md:grid-cols-2">
+          {CATS.map(c => <li key={c.id} className="flex gap-3"><Check size={18} className="mt-1 shrink-0 text-[#21583D]" /><span><strong className="text-[#501B17]">{lang === 'en' ? c.en : lang === 'te' ? c.te : c.kn}:</strong> {CAT_INFO[c.id].tip[lang]}</span></li>)}
+        </ul>
+        <p className="mt-4 text-[14.5px] text-[#70594A]">{lang === 'en' ? 'General home-storage guidance only. For anything specific to your order, ask on WhatsApp.' : lang === 'te' ? 'ఇది సాధారణ ఇంటి నిల్వ సూచన మాత్రమే. మీ ఆర్డర్ గురించి వాట్సాప్‌లో అడగండి.' : 'ಇದು ಸಾಮಾನ್ಯ ಮನೆ ಸಂಗ್ರಹ ಸಲಹೆ ಮಾತ್ರ. ನಿಮ್ಮ ಆರ್ಡರ್ ಬಗ್ಗೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ.'}</p>
+      </div>
+    </section>
+  )
+}
+function CaterInfo({ lang }: { lang: Lang }) {
+  const rows: [Tri, Tri][] = [
+    [{ en: 'Occasions you can enquire for', te: 'వేడుకలు', kn: 'ಕಾರ್ಯಕ್ರಮಗಳು' }, { en: 'Family gatherings, birthdays, housewarmings, pooja and festival meals, office lunches and celebrations. Tell us the occasion in your enquiry.', te: 'కుటుంబ వేడుకలు, పుట్టినరోజులు, గృహప్రవేశం, పూజ, పండుగ భోజనం, ఆఫీస్ లంచ్.', kn: 'ಕುಟುಂಬ ಕಾರ್ಯಕ್ರಮ, ಹುಟ್ಟುಹಬ್ಬ, ಗೃಹಪ್ರವೇಶ, ಪೂಜೆ, ಹಬ್ಬದ ಊಟ, ಕಚೇರಿ ಊಟ.' }],
+    [{ en: 'What to share', te: 'ఏమి చెప్పాలి', kn: 'ಏನು ಹೇಳಬೇಕು' }, { en: 'Event date and time, guest count, venue/area, veg or non-veg, dishes you have in mind, and whether sweets and hot items are needed.', te: 'తేదీ, సమయం, అతిథుల సంఖ్య, వేదిక, శాకాహారం/మాంసాహారం, కావాల్సిన వంటకాలు.', kn: 'ದಿನಾಂಕ, ಸಮಯ, ಅತಿಥಿಗಳ ಸಂಖ್ಯೆ, ಸ್ಥಳ, ಸಸ್ಯಾಹಾರ/ಮಾಂಸಾಹಾರ, ಬೇಕಾದ ಖಾದ್ಯಗಳು.' }],
+    [{ en: 'How menu & price are decided', te: 'మెనూ & ధర', kn: 'ಮೆನು & ಬೆಲೆ' }, { en: 'Discussed directly with you on WhatsApp or call, based on guests and dishes. No price is fixed here, and nothing is added later without your word.', te: 'అతిథులు, వంటకాల ఆధారంగా వాట్సాప్/కాల్‌లో నేరుగా చర్చిస్తాము.', kn: 'ಅತಿಥಿಗಳು, ಖಾದ್ಯಗಳ ಆಧಾರದ ಮೇಲೆ ವಾಟ್ಸಾಪ್/ಕರೆನಲ್ಲಿ ನೇರವಾಗಿ ಚರ್ಚಿಸುತ್ತೇವೆ.' }],
+    [{ en: 'Sweets & hots for functions', te: 'వేడుకలకు తీపి & కారం', kn: 'ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಸಿಹಿ & ಖಾರ' }, { en: 'You can also enquire about menu items — laddu, arisilu, chakkalu, pakodi, pickles and podies — along with catering.', te: 'లడ్డు, అరిసిలు, చక్కలు, పకోడీ, ఊరగాయలు, పొడులు కూడా అడగవచ్చు.', kn: 'ಲಡ್ಡು, ಅರಿಸಿಲು, ಚಕ್ಕಲು, ಪಕೋಡಿ, ಉಪ್ಪಿನಕಾಯಿ, ಪುಡಿಗಳ ಬಗ್ಗೆಯೂ ಕೇಳಬಹುದು.' }],
+  ]
+  return (
+    <section className="mx-auto max-w-[1280px] px-5 pb-16 lg:px-10 lg:pb-[104px]">
+      <div data-reveal><Label>{lang === 'te' ? 'కేటరింగ్ సమాచారం' : lang === 'kn' ? 'ಕೇಟರಿಂಗ್ ಮಾಹಿತಿ' : 'Catering, in detail'}</Label></div>
+      <h2 data-reveal className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[54px]">{lang === 'te' ? 'ముందుగా తెలుసుకోండి.' : lang === 'kn' ? 'ಮೊದಲು ತಿಳಿದುಕೊಳ್ಳಿ.' : 'Good to know before you enquire.'}</h2>
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {rows.map(([h, b], i) => (
+          <div key={i} data-reveal className="rounded-2xl border border-[#DFD1BC] bg-[#FFFCF6] p-6 lg:p-7">
+            <h3 className="font-display text-[25px] text-[#501B17]">{h[lang]}</h3>
+            <p className="mt-2.5 text-[16px] leading-relaxed text-[#70594A]">{b[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function Home({ lang, go, add, cart }: Ctx) {
   const featured = ['Bondhi Laddu', 'Sp. Arisilu (Pure Ghee)', 'Kaju Chikki', 'Madatha Kaja', 'Chakkidalu', 'Karaposa', 'Ribbon Pakodi', 'Kara Boondi', 'Chicken Pickle', 'Gongura Pickle', 'Mango Pickle', 'Nalla Karam'].map(n => PRODUCTS.find(p => p.name === n)!)
   return (
@@ -389,6 +466,7 @@ function Home({ lang, go, add, cart }: Ctx) {
         </div>
       </section>
 
+      <Occasions lang={lang} />
       {/* CATERING FEATURE */}
       <section className="mx-auto max-w-[1280px] px-5 pb-16 lg:px-10 lg:pb-[104px]">
         <div data-reveal className="relative overflow-hidden rounded-3xl bg-[#2C1712]">
@@ -425,18 +503,40 @@ function Home({ lang, go, add, cart }: Ctx) {
         </div>
       </section>
 
-      <Faq />
+      <Faq lang={lang} />
       <FinalCta />
     </>
   )
 }
 
-function Faq() {
-  const faqs: [string, string][] = [
-    ['How do I order?', `Add items on this site and send the list on WhatsApp, or call ${PHONE}. We are open 24/7.`],
-    ['What are the shipping charges?', 'We’ll confirm shipping charges on WhatsApp before dispatch.'],
-    ['Prices are per kg or per pack?', 'Bondhi Laddu, Gavvalu and Chicken Pickle are priced per kg. For other items, pack size is confirmed on WhatsApp when you order.'],
-    ['Do you take catering orders?', 'Yes. Share your event date, guest count and venue on the Catering page or WhatsApp, and the menu is discussed directly.'],
+function Faq({ lang }: { lang: Lang }) {
+  const faqs: [string, string][] = lang === 'en' ? [
+    ['How do I order?', `Add items on this site and send the list on WhatsApp, or call ${PHONE}. We are open 24/7, in English, Telugu and Kannada.`],
+    ['What details should I send on WhatsApp?', 'Item names, quantities, your delivery area and preferred date. We then confirm pack size, shipping charges and the final total before dispatch.'],
+    ['What are the shipping charges?', 'We’ll confirm shipping charges on WhatsApp before dispatch, once we know your delivery area and order.'],
+    ['Prices are per kg or per pack?', 'Bondhi Laddu (₹400/kg), Gavvalu (₹400/kg) and Chicken Pickle (₹1,200/kg) are priced per kg. For the other 34 items, pack size is confirmed on WhatsApp when you order — prices shown are exactly as listed.'],
+    ['What is on the menu?', '37 items: 16 sweets, 8 hot items, 9 pickles and 4 podies. Sweets from ₹400, all hot items ₹400, pickles ₹500 (chicken ₹1,200/kg), podies ₹750.'],
+    ['Which items suit festivals, tea time and daily meals?', 'Sweets for festivals, pooja and gifting; chakkalu and pakodi for tea time and travel; pickles and karam podies for hot rice, curd rice, idli and dosa.'],
+    ['How should I store the food at home?', 'Sweets and hots in a clean, dry, airtight box; pickles and podies with a clean dry spoon, lid closed tightly, away from direct sunlight. Ask on WhatsApp for anything specific to your order.'],
+    ['Do you take catering orders?', 'Yes — family gatherings, birthdays, housewarmings, pooja/festival meals and office lunches. Share date, guests, venue and veg/non-veg on the Catering page; menu and price are discussed directly.'],
+    ['Is the kitchen licensed?', `Yes, FSSAI Lic. No. ${FSSAI}. It is printed on this site and in the footer.`],
+    ['Can I order in Telugu or Kannada?', 'Yes. Use the language selector on this site, or simply message/call in English, Telugu or Kannada.'],
+  ] : lang === 'te' ? [
+    ['ఎలా ఆర్డర్ చేయాలి?', `ఈ సైట్‌లో వస్తువులు చేర్చి వాట్సాప్‌లో పంపండి, లేదా ${PHONE} కు కాల్ చేయండి. 24/7 తెరిచి ఉంటుంది.`],
+    ['వాట్సాప్‌లో ఏ వివరాలు పంపాలి?', 'వస్తువుల పేర్లు, పరిమాణం, డెలివరీ ప్రాంతం, కావాల్సిన తేదీ. తర్వాత ప్యాక్ సైజు, షిప్పింగ్, మొత్తం ధర నిర్ధారిస్తాము.'],
+    ['షిప్పింగ్ ఛార్జీలు ఎంత?', 'డెలివరీ ప్రాంతం తెలిసిన తర్వాత, పంపే ముందు వాట్సాప్‌లో నిర్ధారిస్తాము.'],
+    ['ధరలు కిలోకా, ప్యాక్‌కా?', 'బొంది లడ్డు, గవ్వలు ₹400/కిలో, చికెన్ ఊరగాయ ₹1,200/కిలో. మిగతా వస్తువుల ప్యాక్ సైజు వాట్సాప్‌లో నిర్ధారిస్తాము.'],
+    ['మెనూలో ఏమున్నాయి?', '37 వస్తువులు: 16 తీపి, 8 కారం, 9 ఊరగాయలు, 4 పొడులు.'],
+    ['కేటరింగ్ తీసుకుంటారా?', 'అవును. తేదీ, అతిథులు, వేదిక, శాకాహారం/మాంసాహారం కేటరింగ్ పేజీలో పంపండి.'],
+    ['లైసెన్స్ ఉందా?', `అవును, FSSAI Lic. No. ${FSSAI}.`],
+  ] : [
+    ['ಹೇಗೆ ಆರ್ಡರ್ ಮಾಡಬೇಕು?', `ಈ ಸೈಟ್‌ನಲ್ಲಿ ವಸ್ತು ಸೇರಿಸಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ, ಅಥವಾ ${PHONE} ಗೆ ಕರೆ ಮಾಡಿ. 24/7 ತೆರೆದಿರುತ್ತದೆ.`],
+    ['ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಯಾವ ವಿವರ ಕಳುಹಿಸಬೇಕು?', 'ವಸ್ತುಗಳ ಹೆಸರು, ಪ್ರಮಾಣ, ವಿತರಣಾ ಪ್ರದೇಶ, ಬೇಕಾದ ದಿನಾಂಕ. ನಂತರ ಪ್ಯಾಕ್ ಗಾತ್ರ, ಶಿಪ್ಪಿಂಗ್, ಒಟ್ಟು ಬೆಲೆ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.'],
+    ['ಶಿಪ್ಪಿಂಗ್ ಶುಲ್ಕ ಎಷ್ಟು?', 'ವಿತರಣಾ ಪ್ರದೇಶ ತಿಳಿದ ನಂತರ, ಕಳುಹಿಸುವ ಮೊದಲು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.'],
+    ['ಬೆಲೆ ಕೆಜಿಗೋ, ಪ್ಯಾಕ್‌ಗೋ?', 'ಬೋಂದಿ ಲಡ್ಡು, ಗವ್ವಲು ₹400/ಕೆಜಿ, ಚಿಕನ್ ಉಪ್ಪಿನಕಾಯಿ ₹1,200/ಕೆಜಿ. ಉಳಿದ ವಸ್ತುಗಳ ಪ್ಯಾಕ್ ಗಾತ್ರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.'],
+    ['ಮೆನುವಿನಲ್ಲಿ ಏನಿದೆ?', '37 ವಸ್ತುಗಳು: 16 ಸಿಹಿ, 8 ಖಾರ, 9 ಉಪ್ಪಿನಕಾಯಿ, 4 ಪುಡಿಗಳು.'],
+    ['ಕೇಟರಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತೀರಾ?', 'ಹೌದು. ದಿನಾಂಕ, ಅತಿಥಿಗಳು, ಸ್ಥಳ, ಸಸ್ಯಾಹಾರ/ಮಾಂಸಾಹಾರ ಕೇಟರಿಂಗ್ ಪುಟದಲ್ಲಿ ಕಳುಹಿಸಿ.'],
+    ['ಪರವಾನಗಿ ಇದೆಯೇ?', `ಹೌದು, FSSAI Lic. No. ${FSSAI}.`],
   ]
   return (
     <section className="mx-auto max-w-[900px] px-5 py-16 lg:py-[104px]">
@@ -517,14 +617,17 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
         )}
         {shown.map(({ c, items }) => (
           <section key={c.id} className="grid gap-5 border-t border-[#DFD1BC] py-10 first:border-t-0 first:pt-0 lg:grid-cols-[340px_1fr] lg:gap-14">
-            <div className="flex items-center gap-4 lg:sticky lg:top-40 lg:block lg:self-start">
+            <div className="flex flex-wrap items-center gap-4 lg:sticky lg:top-40 lg:block lg:self-start">
               <div data-reveal className="img-zoom h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[14px] lg:h-auto lg:w-auto lg:rounded-2xl">
                 <img src={CAT_IMG[c.id]} alt={`${c.en} at Balaji Homefoods`} width={900} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover lg:aspect-[4/3]" />
               </div>
               <div className="min-w-0">
                 <h2 data-reveal className="font-display text-[26px] text-[#501B17] lg:mt-5 lg:text-[32px]">{lang === 'en' ? c.en : lang === 'te' ? c.te : c.kn}</h2>
-                <p data-reveal className="mt-1 hidden text-[15.5px] leading-relaxed text-[#70594A] lg:mt-2 lg:block">{CAT_LINE[c.id]}</p>
+                <p data-reveal className="mt-1 hidden text-[15.5px] leading-relaxed text-[#70594A] lg:mt-2 lg:block">{CAT_INFO[c.id].desc[lang]}</p>
                 <p data-reveal className="tnum mt-1 text-[14px] font-semibold text-[#B64B2D] lg:mt-2 lg:text-[13.5px]">{items.length} items · from {inr(Math.min(...items.map(p => p.price)))}</p>
+                <p data-reveal className="basis-full mt-2 text-[15px] leading-relaxed text-[#70594A] lg:hidden">{CAT_INFO[c.id].desc[lang]}</p>
+                <p data-reveal className="basis-full mt-2 text-[14.5px] leading-relaxed text-[#70594A]"><span className="font-semibold text-[#501B17]">{lang === 'te' ? 'వాడకం: ' : lang === 'kn' ? 'ಬಳಕೆ: ' : 'Good for: '}</span>{CAT_INFO[c.id].use[lang]}</p>
+                <p data-reveal className="basis-full mt-1.5 text-[14.5px] leading-relaxed text-[#70594A]"><span className="font-semibold text-[#501B17]">{lang === 'te' ? 'నిల్వ: ' : lang === 'kn' ? 'ಸಂಗ್ರಹ: ' : 'Store: '}</span>{CAT_INFO[c.id].tip[lang]}</p>
               </div>
             </div>
             <div className="grid content-start gap-x-12 min-[1240px]:grid-cols-2">
@@ -591,7 +694,8 @@ function About({ lang, go }: Ctx) {
             </button>
           ))}
         </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+        <div className="mt-14"><Occasions lang={lang} /></div>
+        <div className="grid gap-6 sm:grid-cols-2">
           <div data-reveal className="img-zoom overflow-hidden rounded-2xl"><img src="/media/food/chakkalu.webp" alt="Chakkalu on a wooden board" width={900} height={700} loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
           <div data-reveal className="img-zoom overflow-hidden rounded-2xl"><img src="/media/food/pickle-jar.webp" alt="A jar of mango pickle" width={900} height={700} loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
         </div>
@@ -652,7 +756,7 @@ function Caterers({ lang }: Ctx) {
           </div>
         </div>
       </div>
-      <span className="hidden">{lang}</span>
+      <CaterInfo lang={lang} />
     </section>
   )
 }
@@ -701,7 +805,11 @@ function Contact({ lang }: Ctx) {
                   : <span className="text-right text-[17px] font-semibold text-[#501B17]">{v}</span>}
               </div>
             ))}
-            <p data-reveal className="mt-6 text-[16px] leading-relaxed text-[#70594A]">We’ll confirm shipping charges on WhatsApp before dispatch.</p>
+            <div data-reveal className="mt-6 space-y-3 text-[16px] leading-relaxed text-[#70594A]">
+              <p>We’ll confirm shipping charges on WhatsApp before dispatch, once we know your delivery area and order.</p>
+              <p>Menu at a glance: 16 sweets (from ₹400), 8 hot items (₹400), 9 pickles (₹500, chicken ₹1,200/kg) and 4 podies (₹750) — 37 items in English, Telugu and Kannada.</p>
+              <p>For catering, send event date, guest count, venue and veg/non-veg; menu and price are discussed directly.</p>
+            </div>
           </div>
           <div data-reveal className="h-fit rounded-2xl bg-[#501B17] p-7 text-[#FCF7ED] sm:p-9">
             <h2 className="font-display text-[32px] leading-[1.15]">Order in one message.</h2>

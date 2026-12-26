@@ -1,0 +1,4164 @@
+[
+ {
+  "width": 320,
+  "page": "/",
+  "vw": 320,
+  "docW": 320,
+  "bodyW": 320,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 320
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 200,
+    "r": 248,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 256,
+    "r": 304,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "42px",
+   "w": 280,
+   "h": 171,
+   "right": 300
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 308,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 320,
+  "page": "/products",
+  "vw": 320,
+  "docW": 320,
+  "bodyW": 341,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 320
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 200,
+    "r": 248,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 256,
+    "r": 304,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "34px",
+   "w": 280,
+   "h": 37,
+   "right": 300
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 308,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 234,
+    "right": 289
+   }
+  ]
+ },
+ {
+  "width": 320,
+  "page": "/about",
+  "vw": 320,
+  "docW": 320,
+  "bodyW": 320,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 320
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 200,
+    "r": 248,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 256,
+    "r": 304,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "34px",
+   "w": 280,
+   "h": 73,
+   "right": 300
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 308,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 320,
+  "page": "/caterers",
+  "vw": 320,
+  "docW": 320,
+  "bodyW": 320,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 320
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 200,
+    "r": 248,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 256,
+    "r": 304,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "34px",
+   "w": 280,
+   "h": 73,
+   "right": 300
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 308,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 230,
+    "right": 275
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 230,
+    "right": 275
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 230,
+    "right": 275
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 230,
+    "right": 275
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 230,
+    "right": 275
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 230,
+    "right": 275
+   }
+  ]
+ },
+ {
+  "width": 320,
+  "page": "/contact",
+  "vw": 320,
+  "docW": 320,
+  "bodyW": 353,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 320
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 200,
+    "r": 248,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 256,
+    "r": 304,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "34px",
+   "w": 280,
+   "h": 37,
+   "right": 300
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 308,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 320,
+  "page": "/testimonials",
+  "vw": 320,
+  "docW": 320,
+  "bodyW": 320,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 320
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 200,
+    "r": 248,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 256,
+    "r": 304,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "42px",
+   "w": 280,
+   "h": 91,
+   "right": 300
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 308,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 360,
+  "page": "/",
+  "vw": 360,
+  "docW": 360,
+  "bodyW": 360,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 360
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 240,
+    "r": 288,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 296,
+    "r": 344,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "43.2px",
+   "w": 320,
+   "h": 88,
+   "right": 340
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 348,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 360,
+  "page": "/products",
+  "vw": 360,
+  "docW": 360,
+  "bodyW": 360,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 360
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 240,
+    "r": 288,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 296,
+    "r": 344,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "34.2px",
+   "w": 320,
+   "h": 37,
+   "right": 340
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 348,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 274,
+    "right": 329
+   }
+  ]
+ },
+ {
+  "width": 360,
+  "page": "/about",
+  "vw": 360,
+  "docW": 360,
+  "bodyW": 360,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 360
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 240,
+    "r": 288,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 296,
+    "r": 344,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "34.2px",
+   "w": 320,
+   "h": 74,
+   "right": 340
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 348,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 360,
+  "page": "/caterers",
+  "vw": 360,
+  "docW": 360,
+  "bodyW": 360,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 360
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 240,
+    "r": 288,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 296,
+    "r": 344,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "34.2px",
+   "w": 320,
+   "h": 74,
+   "right": 340
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 348,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 270,
+    "right": 315
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 270,
+    "right": 315
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 270,
+    "right": 315
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 270,
+    "right": 315
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 270,
+    "right": 315
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 270,
+    "right": 315
+   }
+  ]
+ },
+ {
+  "width": 360,
+  "page": "/contact",
+  "vw": 360,
+  "docW": 360,
+  "bodyW": 360,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 360
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 240,
+    "r": 288,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 296,
+    "r": 344,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "34.2px",
+   "w": 320,
+   "h": 37,
+   "right": 340
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 348,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 360,
+  "page": "/testimonials",
+  "vw": 360,
+  "docW": 360,
+  "bodyW": 360,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 360
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 240,
+    "r": 288,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 296,
+    "r": 344,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "42px",
+   "w": 320,
+   "h": 45,
+   "right": 340
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 348,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 375,
+  "page": "/",
+  "vw": 375,
+  "docW": 375,
+  "bodyW": 375,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 375
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 255,
+    "r": 303,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 311,
+    "r": 359,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "45px",
+   "w": 335,
+   "h": 92,
+   "right": 355
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 363,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 375,
+  "page": "/products",
+  "vw": 375,
+  "docW": 375,
+  "bodyW": 375,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 375
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 255,
+    "r": 303,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 311,
+    "r": 359,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "35.625px",
+   "w": 335,
+   "h": 38,
+   "right": 355
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 363,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 289,
+    "right": 344
+   }
+  ]
+ },
+ {
+  "width": 375,
+  "page": "/about",
+  "vw": 375,
+  "docW": 375,
+  "bodyW": 375,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 375
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 255,
+    "r": 303,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 311,
+    "r": 359,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "35.625px",
+   "w": 335,
+   "h": 77,
+   "right": 355
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 363,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 375,
+  "page": "/caterers",
+  "vw": 375,
+  "docW": 375,
+  "bodyW": 375,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 375
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 255,
+    "r": 303,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 311,
+    "r": 359,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "35.625px",
+   "w": 335,
+   "h": 77,
+   "right": 355
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 363,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 285,
+    "right": 330
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 285,
+    "right": 330
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 285,
+    "right": 330
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 285,
+    "right": 330
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 285,
+    "right": 330
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 285,
+    "right": 330
+   }
+  ]
+ },
+ {
+  "width": 375,
+  "page": "/contact",
+  "vw": 375,
+  "docW": 375,
+  "bodyW": 375,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 375
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 255,
+    "r": 303,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 311,
+    "r": 359,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "35.625px",
+   "w": 335,
+   "h": 38,
+   "right": 355
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 363,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 375,
+  "page": "/testimonials",
+  "vw": 375,
+  "docW": 375,
+  "bodyW": 375,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 375
+  },
+  "headerControls": [
+   {
+    "t": "Balaji",
+    "l": 16,
+    "r": 119,
+    "w": 103,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 255,
+    "r": 303,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 311,
+    "r": 359,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "42px",
+   "w": 335,
+   "h": 45,
+   "right": 355
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 363,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 390,
+  "page": "/",
+  "vw": 390,
+  "docW": 390,
+  "bodyW": 390,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 390
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 16,
+    "r": 219,
+    "w": 203,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 270,
+    "r": 318,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 326,
+    "r": 374,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "46.8px",
+   "w": 350,
+   "h": 95,
+   "right": 370
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 378,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 390,
+  "page": "/products",
+  "vw": 390,
+  "docW": 390,
+  "bodyW": 390,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 390
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 16,
+    "r": 219,
+    "w": 203,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 270,
+    "r": 318,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 326,
+    "r": 374,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "37.05px",
+   "w": 350,
+   "h": 40,
+   "right": 370
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 378,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 304,
+    "right": 359
+   }
+  ]
+ },
+ {
+  "width": 390,
+  "page": "/about",
+  "vw": 390,
+  "docW": 390,
+  "bodyW": 390,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 390
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 16,
+    "r": 219,
+    "w": 203,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 270,
+    "r": 318,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 326,
+    "r": 374,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "37.05px",
+   "w": 350,
+   "h": 80,
+   "right": 370
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 378,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 390,
+  "page": "/caterers",
+  "vw": 390,
+  "docW": 390,
+  "bodyW": 390,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 390
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 16,
+    "r": 219,
+    "w": 203,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 270,
+    "r": 318,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 326,
+    "r": 374,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "37.05px",
+   "w": 350,
+   "h": 80,
+   "right": 370
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 378,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 300,
+    "right": 345
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 300,
+    "right": 345
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 300,
+    "right": 345
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 300,
+    "right": 345
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 300,
+    "right": 345
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 300,
+    "right": 345
+   }
+  ]
+ },
+ {
+  "width": 390,
+  "page": "/contact",
+  "vw": 390,
+  "docW": 390,
+  "bodyW": 390,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 390
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 16,
+    "r": 219,
+    "w": 203,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 270,
+    "r": 318,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 326,
+    "r": 374,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "37.05px",
+   "w": 350,
+   "h": 40,
+   "right": 370
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 378,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 390,
+  "page": "/testimonials",
+  "vw": 390,
+  "docW": 390,
+  "bodyW": 390,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 390
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 16,
+    "r": 219,
+    "w": 203,
+    "h": 40
+   },
+   {
+    "t": "Your order",
+    "l": 270,
+    "r": 318,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 326,
+    "r": 374,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "42px",
+   "w": 350,
+   "h": 45,
+   "right": 370
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 378,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 430,
+  "page": "/",
+  "vw": 430,
+  "docW": 430,
+  "bodyW": 430,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 430
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "Your order",
+    "l": 306,
+    "r": 354,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 362,
+    "r": 410,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "51.6px",
+   "w": 390,
+   "h": 105,
+   "right": 410
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 418,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 430,
+  "page": "/products",
+  "vw": 430,
+  "docW": 430,
+  "bodyW": 430,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 430
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "Your order",
+    "l": 306,
+    "r": 354,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 362,
+    "r": 410,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "40.85px",
+   "w": 390,
+   "h": 44,
+   "right": 410
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 418,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 336,
+    "right": 395
+   }
+  ]
+ },
+ {
+  "width": 430,
+  "page": "/about",
+  "vw": 430,
+  "docW": 430,
+  "bodyW": 430,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 430
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "Your order",
+    "l": 306,
+    "r": 354,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 362,
+    "r": 410,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "40.85px",
+   "w": 390,
+   "h": 88,
+   "right": 410
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 418,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 430,
+  "page": "/caterers",
+  "vw": 430,
+  "docW": 430,
+  "bodyW": 430,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 430
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "Your order",
+    "l": 306,
+    "r": 354,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 362,
+    "r": 410,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "40.85px",
+   "w": 390,
+   "h": 88,
+   "right": 410
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 418,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 340,
+    "right": 385
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 340,
+    "right": 385
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 340,
+    "right": 385
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 340,
+    "right": 385
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 340,
+    "right": 385
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 340,
+    "right": 385
+   }
+  ]
+ },
+ {
+  "width": 430,
+  "page": "/contact",
+  "vw": 430,
+  "docW": 430,
+  "bodyW": 430,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 430
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "Your order",
+    "l": 306,
+    "r": 354,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 362,
+    "r": 410,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "40.85px",
+   "w": 390,
+   "h": 44,
+   "right": 410
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 418,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 430,
+  "page": "/testimonials",
+  "vw": 430,
+  "docW": 430,
+  "bodyW": 430,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 430
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "Your order",
+    "l": 306,
+    "r": 354,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 362,
+    "r": 410,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "42px",
+   "w": 390,
+   "h": 45,
+   "right": 410
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 12,
+    "r": 418,
+    "t": 776,
+    "b": 832,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": []
+ },
+ {
+  "width": 768,
+  "page": "/",
+  "vw": 768,
+  "docW": 768,
+  "bodyW": 768,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 768
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 538,
+    "r": 636,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 644,
+    "r": 692,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 700,
+    "r": 748,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "58px",
+   "w": 728,
+   "h": 118,
+   "right": 748
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 104,
+    "r": 664,
+    "t": 832,
+    "b": 888,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 636
+   }
+  ]
+ },
+ {
+  "width": 768,
+  "page": "/products",
+  "vw": 768,
+  "docW": 768,
+  "bodyW": 768,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 768
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 538,
+    "r": 636,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 644,
+    "r": 692,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 700,
+    "r": 748,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "42px",
+   "w": 728,
+   "h": 45,
+   "right": 748
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 104,
+    "r": 664,
+    "t": 832,
+    "b": 888,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 636
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 674,
+    "right": 733
+   }
+  ]
+ },
+ {
+  "width": 768,
+  "page": "/about",
+  "vw": 768,
+  "docW": 768,
+  "bodyW": 768,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 768
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 538,
+    "r": 636,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 644,
+    "r": 692,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 700,
+    "r": 748,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "42px",
+   "w": 728,
+   "h": 45,
+   "right": 748
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 104,
+    "r": 664,
+    "t": 832,
+    "b": 888,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 636
+   }
+  ]
+ },
+ {
+  "width": 768,
+  "page": "/caterers",
+  "vw": 768,
+  "docW": 768,
+  "bodyW": 768,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 768
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 538,
+    "r": 636,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 644,
+    "r": 692,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 700,
+    "r": 748,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "42px",
+   "w": 728,
+   "h": 45,
+   "right": 748
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 104,
+    "r": 664,
+    "t": 832,
+    "b": 888,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 636
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 321,
+    "right": 374
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 321,
+    "right": 715
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 321,
+    "right": 374
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 321,
+    "right": 715
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 662,
+    "right": 715
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 662,
+    "right": 715
+   }
+  ]
+ },
+ {
+  "width": 768,
+  "page": "/contact",
+  "vw": 768,
+  "docW": 768,
+  "bodyW": 768,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 768
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 538,
+    "r": 636,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 644,
+    "r": 692,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 700,
+    "r": 748,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "42px",
+   "w": 728,
+   "h": 45,
+   "right": 748
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 104,
+    "r": 664,
+    "t": 832,
+    "b": 888,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 636
+   }
+  ]
+ },
+ {
+  "width": 768,
+  "page": "/testimonials",
+  "vw": 768,
+  "docW": 768,
+  "bodyW": 768,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 69,
+   "w": 768
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 20,
+    "r": 229,
+    "w": 209,
+    "h": 46
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 538,
+    "r": 636,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 644,
+    "r": 692,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "Open menu",
+    "l": 700,
+    "r": 748,
+    "w": 48,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "42px",
+   "w": 728,
+   "h": 45,
+   "right": 748
+  },
+  "fixedBottom": [
+   {
+    "cls": "fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom)",
+    "l": 104,
+    "r": 664,
+    "t": 832,
+    "b": 888,
+    "text": "Call Now WhatsApp"
+   }
+  ],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 636
+   }
+  ]
+ },
+ {
+  "width": 1024,
+  "page": "/",
+  "vw": 1024,
+  "docW": 1024,
+  "bodyW": 1032,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1024
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 297,
+    "r": 340,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 364,
+    "r": 404,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 428,
+    "r": 489,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 513,
+    "r": 557,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 581,
+    "r": 637,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 679,
+    "r": 777,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 785,
+    "r": 833,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 841,
+    "r": 984,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "73.728px",
+   "w": 453,
+   "h": 301,
+   "right": 493
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 777
+   }
+  ]
+ },
+ {
+  "width": 1024,
+  "page": "/products",
+  "vw": 1024,
+  "docW": 1024,
+  "bodyW": 1024,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1024
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 297,
+    "r": 340,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 364,
+    "r": 404,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 428,
+    "r": 489,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 513,
+    "r": 557,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 581,
+    "r": 637,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 679,
+    "r": 777,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 785,
+    "r": 833,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 841,
+    "r": 984,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "76px",
+   "w": 944,
+   "h": 82,
+   "right": 984
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 777
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 180,
+    "right": 969
+   }
+  ]
+ },
+ {
+  "width": 1024,
+  "page": "/about",
+  "vw": 1024,
+  "docW": 1024,
+  "bodyW": 1048,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1024
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 297,
+    "r": 340,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 364,
+    "r": 404,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 428,
+    "r": 489,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 513,
+    "r": 557,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 581,
+    "r": 637,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 679,
+    "r": 777,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 785,
+    "r": 833,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 841,
+    "r": 984,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "76px",
+   "w": 900,
+   "h": 164,
+   "right": 940
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 777
+   }
+  ]
+ },
+ {
+  "width": 1024,
+  "page": "/caterers",
+  "vw": 1024,
+  "docW": 1024,
+  "bodyW": 1040,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1024
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 297,
+    "r": 340,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 364,
+    "r": 404,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 428,
+    "r": 489,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 513,
+    "r": 557,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 581,
+    "r": 637,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 679,
+    "r": 777,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 785,
+    "r": 833,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 841,
+    "r": 984,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "76px",
+   "w": 519,
+   "h": 328,
+   "right": 559
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 777
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 169,
+    "right": 818
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 169,
+    "right": 1007
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 169,
+    "right": 818
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 169,
+    "right": 1007
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 359,
+    "right": 1007
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 359,
+    "right": 1007
+   }
+  ]
+ },
+ {
+  "width": 1024,
+  "page": "/contact",
+  "vw": 1024,
+  "docW": 1024,
+  "bodyW": 1024,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1024
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 297,
+    "r": 340,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 364,
+    "r": 404,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 428,
+    "r": 489,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 513,
+    "r": 557,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 581,
+    "r": 637,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 679,
+    "r": 777,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 785,
+    "r": 833,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 841,
+    "r": 984,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "76px",
+   "w": 944,
+   "h": 82,
+   "right": 984
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 777
+   }
+  ]
+ },
+ {
+  "width": 1024,
+  "page": "/testimonials",
+  "vw": 1024,
+  "docW": 1024,
+  "bodyW": 1024,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1024
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 297,
+    "r": 340,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 364,
+    "r": 404,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 428,
+    "r": 489,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 513,
+    "r": 557,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 581,
+    "r": 637,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 679,
+    "r": 777,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 785,
+    "r": 833,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 841,
+    "r": 984,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "64px",
+   "w": 780,
+   "h": 69,
+   "right": 902
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 777
+   }
+  ]
+ },
+ {
+  "width": 1280,
+  "page": "/",
+  "vw": 1280,
+  "docW": 1280,
+  "bodyW": 1288,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1280
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 409,
+    "r": 452,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 484,
+    "r": 524,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 556,
+    "r": 617,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 649,
+    "r": 693,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 725,
+    "r": 781,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 935,
+    "r": 1033,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1041,
+    "r": 1089,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1097,
+    "r": 1240,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "92.16px",
+   "w": 576,
+   "h": 376,
+   "right": 616
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1033
+   }
+  ]
+ },
+ {
+  "width": 1280,
+  "page": "/products",
+  "vw": 1280,
+  "docW": 1280,
+  "bodyW": 1280,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1280
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 409,
+    "r": 452,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 484,
+    "r": 524,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 556,
+    "r": 617,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 649,
+    "r": 693,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 725,
+    "r": 781,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 935,
+    "r": 1033,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1041,
+    "r": 1089,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1097,
+    "r": 1240,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "76px",
+   "w": 1200,
+   "h": 82,
+   "right": 1240
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1033
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 180,
+    "right": 1225
+   }
+  ]
+ },
+ {
+  "width": 1280,
+  "page": "/about",
+  "vw": 1280,
+  "docW": 1280,
+  "bodyW": 1304,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1280
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 409,
+    "r": 452,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 484,
+    "r": 524,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 556,
+    "r": 617,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 649,
+    "r": 693,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 725,
+    "r": 781,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 935,
+    "r": 1033,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1041,
+    "r": 1089,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1097,
+    "r": 1240,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "76px",
+   "w": 900,
+   "h": 164,
+   "right": 940
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1033
+   }
+  ]
+ },
+ {
+  "width": 1280,
+  "page": "/caterers",
+  "vw": 1280,
+  "docW": 1280,
+  "bodyW": 1296,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1280
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 409,
+    "r": 452,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 484,
+    "r": 524,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 556,
+    "r": 617,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 649,
+    "r": 693,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 725,
+    "r": 781,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 935,
+    "r": 1033,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1041,
+    "r": 1089,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1097,
+    "r": 1240,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "76px",
+   "w": 660,
+   "h": 164,
+   "right": 700
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1033
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 227,
+    "right": 1016
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 227,
+    "right": 1263
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 227,
+    "right": 1016
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 227,
+    "right": 1263
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 474,
+    "right": 1263
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 474,
+    "right": 1263
+   }
+  ]
+ },
+ {
+  "width": 1280,
+  "page": "/contact",
+  "vw": 1280,
+  "docW": 1280,
+  "bodyW": 1280,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1280
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 409,
+    "r": 452,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 484,
+    "r": 524,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 556,
+    "r": 617,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 649,
+    "r": 693,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 725,
+    "r": 781,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 935,
+    "r": 1033,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1041,
+    "r": 1089,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1097,
+    "r": 1240,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "76px",
+   "w": 1200,
+   "h": 82,
+   "right": 1240
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1033
+   }
+  ]
+ },
+ {
+  "width": 1280,
+  "page": "/testimonials",
+  "vw": 1280,
+  "docW": 1280,
+  "bodyW": 1280,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1280
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 40,
+    "r": 255,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 409,
+    "r": 452,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 484,
+    "r": 524,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 556,
+    "r": 617,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 649,
+    "r": 693,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 725,
+    "r": 781,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 935,
+    "r": 1033,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1041,
+    "r": 1089,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1097,
+    "r": 1240,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "64px",
+   "w": 780,
+   "h": 69,
+   "right": 1030
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1033
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "page": "/",
+  "vw": 1440,
+  "docW": 1440,
+  "bodyW": 1440,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1440
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 120,
+    "r": 335,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 489,
+    "r": 532,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 564,
+    "r": 604,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 636,
+    "r": 697,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 729,
+    "r": 773,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 805,
+    "r": 861,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 1015,
+    "r": 1113,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1121,
+    "r": 1169,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1177,
+    "r": 1320,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Andhra flavours. | Made like home.",
+   "fs": "103.68px",
+   "w": 576,
+   "h": 423,
+   "right": 696
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1113
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "page": "/products",
+  "vw": 1440,
+  "docW": 1440,
+  "bodyW": 1440,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1440
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 120,
+    "r": 335,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 489,
+    "r": 532,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 564,
+    "r": 604,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 636,
+    "r": 697,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 729,
+    "r": 773,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 805,
+    "r": 861,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 1015,
+    "r": 1113,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1121,
+    "r": 1169,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1177,
+    "r": 1320,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Our menu",
+   "fs": "76px",
+   "w": 1200,
+   "h": 82,
+   "right": 1320
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1113
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 180,
+    "right": 1305
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "page": "/about",
+  "vw": 1440,
+  "docW": 1440,
+  "bodyW": 1440,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1440
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 120,
+    "r": 335,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 489,
+    "r": 532,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 564,
+    "r": 604,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 636,
+    "r": 697,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 729,
+    "r": 773,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 805,
+    "r": 861,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 1015,
+    "r": 1113,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1121,
+    "r": 1169,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1177,
+    "r": 1320,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "The flavours we grew up with.",
+   "fs": "76px",
+   "w": 900,
+   "h": 164,
+   "right": 1020
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1113
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "page": "/caterers",
+  "vw": 1440,
+  "docW": 1440,
+  "bodyW": 1440,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1440
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 120,
+    "r": 335,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 489,
+    "r": 532,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 564,
+    "r": 604,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 636,
+    "r": 697,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 729,
+    "r": 773,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 805,
+    "r": 861,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 1015,
+    "r": 1113,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1121,
+    "r": 1169,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1177,
+    "r": 1320,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Good food brings everyone together.",
+   "fs": "76px",
+   "w": 660,
+   "h": 164,
+   "right": 780
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1113
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 227,
+    "right": 1096
+   },
+   {
+    "type": "date",
+    "fs": "16px",
+    "w": 227,
+    "right": 1343
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 227,
+    "right": 1096
+   },
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 227,
+    "right": 1343
+   },
+   {
+    "type": "text",
+    "fs": "16px",
+    "w": 474,
+    "right": 1343
+   },
+   {
+    "type": "textarea",
+    "fs": "16px",
+    "w": 474,
+    "right": 1343
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "page": "/contact",
+  "vw": 1440,
+  "docW": 1440,
+  "bodyW": 1440,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1440
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 120,
+    "r": 335,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 489,
+    "r": 532,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 564,
+    "r": 604,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 636,
+    "r": 697,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 729,
+    "r": 773,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 805,
+    "r": 861,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 1015,
+    "r": 1113,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1121,
+    "r": 1169,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1177,
+    "r": 1320,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Let's talk food.",
+   "fs": "76px",
+   "w": 1200,
+   "h": 82,
+   "right": 1320
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1113
+   }
+  ]
+ },
+ {
+  "width": 1440,
+  "page": "/testimonials",
+  "vw": 1440,
+  "docW": 1440,
+  "bodyW": 1440,
+  "overflowX": false,
+  "issues": [],
+  "header": {
+   "h": 81,
+   "w": 1440
+  },
+  "headerControls": [
+   {
+    "t": "Balaji\nHOMEFOODS & CATER",
+    "l": 120,
+    "r": 335,
+    "w": 215,
+    "h": 52
+   },
+   {
+    "t": "Home",
+    "l": 489,
+    "r": 532,
+    "w": 43,
+    "h": 41
+   },
+   {
+    "t": "Menu",
+    "l": 564,
+    "r": 604,
+    "w": 40,
+    "h": 41
+   },
+   {
+    "t": "Catering",
+    "l": 636,
+    "r": 697,
+    "w": 61,
+    "h": 41
+   },
+   {
+    "t": "About",
+    "l": 729,
+    "r": 773,
+    "w": 44,
+    "h": 41
+   },
+   {
+    "t": "Contact",
+    "l": 805,
+    "r": 861,
+    "w": 56,
+    "h": 41
+   },
+   {
+    "t": "EN\nతెలుగు\nಕನ್ನಡ",
+    "l": 1015,
+    "r": 1113,
+    "w": 98,
+    "h": 48
+   },
+   {
+    "t": "Your order",
+    "l": 1121,
+    "r": 1169,
+    "w": 48,
+    "h": 48
+   },
+   {
+    "t": "WhatsApp",
+    "l": 1177,
+    "r": 1320,
+    "w": 143,
+    "h": 48
+   }
+  ],
+  "smallTargets": [],
+  "h1": {
+   "text": "Tried our food?",
+   "fs": "64px",
+   "w": 780,
+   "h": 69,
+   "right": 1110
+  },
+  "fixedBottom": [],
+  "inputs": [
+   {
+    "type": "select-one",
+    "fs": "16px",
+    "w": 98,
+    "right": 1113
+   }
+  ]
+ }
+]
