@@ -1,38 +1,59 @@
-# Balaji Homefoods — Design System v2 (26 Dec 2026, redesign after rejection)
+# Balaji Homefoods — Design System v3 (26 Dec 2026, award-level redesign)
 
-Varun rejected v1 as "ai sloppy": dotted cream background, pill badge, stats row,
-typographic cards, no food photography in hero. v2 scraps that layout entirely.
-Only real content kept: 37 items exact prices, phone 8310339167, FSSAI
-21226031000191, logo, 6 pages, EN/TE/KN, WhatsApp order.
+Varun verdict on v2: "okay but not award winning". v2 was a safe split hero +
+equal cards. v3 scraps that layout. Only real content kept: 37 items exact
+prices, phone/WhatsApp 8310339167, FSSAI 21226031000191, logo, 6 routes
+(/ /about /products /caterers /testimonials /contact), EN/TE/KN toggle,
+WhatsApp cart/order, catering form, StaffArc credit, illustrative-photo note.
+No invented stats, testimonials, prices or claims. No preloader — CTA readable
+immediately.
 
 ## Research (live, 26 Dec 2026)
-- Little Andhra: place-led headline, Telugu-English category nav, FSSAI footer,
-  WhatsApp bulk quote. Take specificity + category nav, not claims/ratings.
-- GSK Foods: price + pack visible on card, category counts, Open 24/7 early.
-  Take price-forward, not star ratings.
-- Andhra Store: food-in-use photo (pickle with rice, banana leaf), numbered
-  "way" 01-04, FAQ before order, plain copy. Take numbered process + FAQ.
-- Sweet Karam Coffee: occasion collections, one repeatable proof claim.
-  Take warmth, not SEO keyword wall.
-- Farmveda / Two Brothers / Millet Amma: trust = verifiable fact with limits;
-  plain sentences, numbers, no overclaim. Take tone only.
-Pattern: specific item names, price visible, FSSAI/delivery terms early,
-WhatsApp first-class. No gradient, glass, or invented stats.
+- Awwwards / Exhibita food & drink winners: editorial food photography,
+  macro close-ups bleeding full-frame, high-contrast display serif overlaid
+  on the image, italic accent word, tiny captions, oversized headline
+  overlapping the product shot (La Revoltosa, Savor).
+  Take: type-over-image hero, italic accent, caption metadata.
+- Godly / CreateToday food & restaurant sets: photography dominates hero,
+  scrolling marquee teaser above deep-red hero, circular/overlapping food
+  photos with offsets, dark green + cream with italic serif headlines,
+  colour-blocked sections separated by marquees.
+  Take: marquee as section rhythm, overlapping offset photos, colour blocks.
+- Award-pattern analyses (Nitro Fox, Tilda 2027): big asymmetric type with
+  one breakout word, horizontal scroll strips, subtle grain, numbered
+  chapter marks, mono metadata, oversized numerals, images breaking the
+  grid, sticky labels while content scrolls. Take: all, as one small set.
+- Premium Indian food (Lotus House, Ethnic Wonders, Pick-a-Pickle, Grainly):
+  warm understated tones so photography carries richness, editorial
+  typography, heritage through restraint, marquee of brand truths instead
+  of a features grid. Take: restraint + marquee of real item names.
 
-## System
-- Concept: printed Andhra menu ledger + brass-and-banana-leaf photography.
-  Price lists use dotted leaders like a printed rate card, not SaaS cards.
-- Palette (logo): ink #2E0D0B, maroon #571C14, rust #B44A22, gold #C99A2B
-  (rules only), cream #FBF3E2, paper #FFF9EE, leaf #2F5D3A, banana #1E4028.
-- Type: Rozha One display (replaces Fraunces), Mukta body (replaces Public
-  Sans), Noto Sans Telugu/Kannada fallback. Headlines item-led, concrete.
-- Buttons: sharp rectangle 3px, uppercase, letter-spaced, 48px. No pills.
-- Nav: maroon strip (FSSAI, Open 24/7, phone), cream header, logo seal +
-  stacked wordmark, category links, EN/TE/KN text toggle, basket.
-- Hero: split maroon panel + full-bleed real laddu photo; mobile photo first.
-  Gold marquee of real item names below.
-- Photography: real Pexels food photos, unique per placement, illustrative
-  until client photos arrive (footer note). No AI food.
-- Motion: fade-up reveal, item marquee, hover scale. Reduced-motion safe.
-- Anti-slop: no filler eyebrows, buzzwords, stats row, glass, purple-blue,
-  symmetrical filler cards, invented ratings/testimonials/prices.
+## System v3 — "Editorial Andhra ledger"
+- Concept: a food magazine cover that is also a working price list. Oversized
+  Rozha One display type overlaps arch-masked photography; Fraunces italic
+  accent words; Mukta body; Noto Sans Telugu/Kannada fallback.
+- Palette (logo): ink #2E0D0B, maroon #571C14, deep #3D120C, rust #B44A22,
+  gold #C99A2B / bright #E8B54D, cream #FBF3E2, paper #FFF9EE,
+  leaf #2F5D3A, banana #1E4028. Sections alternate cream/maroon/cream/green.
+- Type: hero clamp(56px,11vw,168px) leading .95; section heads
+  clamp(40px,6vw,84px); outline index numerals; micro-labels 11-12px
+  tracked .28em; body 16-18px.
+- Hero: cream canvas, giant headline overlapping tall arch image, small
+  rotated pickle card overlapping, rotating circular seal text, meta rule
+  row (37 items / FSSAI / phone), pill CTAs with arrow disc.
+- Nav: fixed cream/blur, logo seal + wordmark, numbered links, EN/TE/KN,
+  basket. Mobile full-screen maroon menu, giant type.
+- Motion (GSAP ScrollTrigger): hero line-mask reveal, staggered fade-rise,
+  parallax inside arch masks, marquee, hover scale, rotating seal.
+  gsap.from only — visible if JS fails. Reduced-motion: all off.
+- Signature: tilted marquee of 37 item names; horizontal-scroll category
+  strip, arch cards, 01-04 index; dark price-list with giant outline "37"
+  and dotted-leader ledger; sticky storytelling; full-bleed parallax
+  catering with type overlapping image edge; asymmetric collage; giant
+  phone-number final CTA.
+- Buttons: pill 52px uppercase tracked, arrow disc; WhatsApp leaf green,
+  primary maroon, on dark gold. 44px+ targets.
+- Mobile 390: no overflow, clamp type, fixed nav, sticky Call/WhatsApp.
+- Photography: existing real Pexels WebP set, unique per placement, hero
+  laddu platter, illustrative note in footer. No AI food.
+- Anti-slop: no buzzwords, glass, purple-blue, invented stats/testimonials.

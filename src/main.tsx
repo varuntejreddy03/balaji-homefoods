@@ -1,6 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/rozha-one'
+import '@fontsource-variable/fraunces/wght-italic.css'
 import '@fontsource/mukta/400.css'
 import '@fontsource/mukta/600.css'
 import '@fontsource/mukta/700.css'
