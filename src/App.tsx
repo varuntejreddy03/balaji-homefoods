@@ -126,7 +126,7 @@ export default function App() {
       <header className="fixed inset-x-0 top-0 z-50 transition-all duration-[220ms] border-b border-[#DFD1BC] bg-[#FCF7ED]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 min-[400px]:px-5 lg:h-20 lg:gap-3 lg:px-10">
           <button onClick={() => go('home')} className="flex min-w-0 items-center text-left" aria-label="Balaji Homefoods and Caterers — home">
-            <img src="/media/logo-wide.webp" alt="Balaji Home Foods and Caterers" width={104} height={64} className="logo-plaque h-[54px] w-[88px] shrink-0 object-cover lg:h-[64px] lg:w-[104px]" />
+            <img src="/media/logo-transparent.webp" alt="Balaji Home Foods and Caterers" width={72} height={76} className="h-[62px] w-auto shrink-0 object-contain lg:h-[76px]" />
           </button>
           <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Main">
             {NAV.map(p => (
@@ -157,7 +157,7 @@ export default function App() {
       {menu && (
         <div className="fixed inset-0 z-[60] flex flex-col bg-[#501B17] text-[#FCF7ED]">
           <div className="flex h-[68px] items-center justify-between px-5">
-            <img src="/media/logo-wide.webp" alt="Balaji Home Foods and Caterers" width={88} height={54} className="logo-plaque h-[54px] w-[88px] object-cover" />
+            <img src="/media/logo-transparent.webp" alt="Balaji Home Foods and Caterers" width={58} height={62} className="h-[62px] w-auto object-contain" />
             <button onClick={() => setMenu(false)} className="icon-btn border border-[#FCF7ED]/40" aria-label="Close menu"><X size={20} /></button>
           </div>
           <nav className="flex flex-col px-6 pt-6" aria-label="Mobile">
@@ -188,7 +188,7 @@ export default function App() {
         <div className="relative mx-auto grid max-w-[1280px] gap-6 px-5 py-10 lg:grid-cols-[1.5fr_1fr_1.2fr] lg:gap-10 lg:px-10 lg:py-16">
           <ChilliLeaf className="pointer-events-none absolute right-5 top-6 h-16 w-20 text-[#DCA43B] opacity-[0.14]" />
           <div>
-            <img src="/media/logo-wide.webp" alt="Balaji Home Foods and Caterers" width={168} height={104} className="logo-plaque h-[104px] w-[168px] object-cover" />
+            <img src="/media/logo-transparent.webp" alt="Balaji Home Foods and Caterers" width={121} height={128} className="h-[128px] w-auto object-contain" />
             <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-[#F3E8D5]/85">Sweets, hot items, pickles and podies with Andhra taste, and catering for functions. Order by phone or WhatsApp — open 24/7.</p>
             <p className="mt-4 text-sm font-semibold">FSSAI Lic. No. {FSSAI}</p>
             <a href={waLink('Hello Balaji Homefoods, my feedback: ')} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-[15.5px] font-semibold text-[#DCA43B] hover:text-[#FFFCF6]">Tried our food? Share feedback <ArrowRight size={16} /></a>
