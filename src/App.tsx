@@ -241,7 +241,7 @@ export default function App() {
         <div className="footer-wordmark" aria-hidden>BALAJI</div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-[13px] text-[#F3E8D5]/65 lg:px-10">
-            <span>Food images are for illustration only. Photos: Pexels.</span>
+            <span>Food images are for illustration only. Photos: Pexels & Wikimedia Commons (CC).</span>
             <a href="https://www.staffarc.in/" target="_blank" rel="noreferrer" className="font-semibold text-[#F3E8D5]">Made with ❤️ by <span className="text-[#E8873A]">StaffArc</span></a>
           </div>
         </div>

@@ -35,7 +35,7 @@ export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string;
   { id: 'podies', en: 'Podies', te: 'పొడులు', kn: 'ಪುಡಿಗಳು', blurb: 'Karam podies to mix with hot rice and ghee.', color: '#8A5A12' },
 ]
 
-// Star items named by client; licensed Pexels illustrative photos (not client-sent images).
+// Star items named by client; licensed Pexels/Wikimedia Commons illustrative photos (not client-sent images).
 const ITEM_IMG: Record<string, string> = {
   'Bondhi Laddu': '/media/food/item-boondi-laddu.webp',
   'Madatha Kaja': '/media/food/item-madatha-kaja.webp',
@@ -43,7 +43,6 @@ const ITEM_IMG: Record<string, string> = {
   'Karaposa': '/media/food/item-karapusa.webp',
   'Venna Undalu': '/media/food/item-venna-undalu.webp',
   'Kobbari Laddu': '/media/food/item-kobbari-laddu.webp',
-  'Cauliflower Pickle': '/media/food/item-cauliflower-pickle.webp',
   'Pandu Mirchi Gongura Pickle': '/media/food/item-pandu-mirchi-pickle.webp',
   'Magayi Pickle': '/media/food/item-magayi-pickle.webp',
   'Idli Karam': '/media/food/item-idli-karam.webp',
