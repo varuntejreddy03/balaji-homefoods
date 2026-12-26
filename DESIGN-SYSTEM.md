@@ -76,3 +76,11 @@ immediately.
   menu, hero, category cards, ledger, catering, FAQ, forms, cart drawer,
   filter chips, add/qty (48px), sticky Call/WhatsApp, footer links.
   All targets >=48px, focus-visible ring kept, reduced-motion safe.
+
+## v3.2 — Font option C applied (26 Dec, Varun picked C)
+- Varun rejected Fraunces + Work Sans ("Font not good"), picked C from the
+  4-option board: **Lora Variable** display/accent italic (600 / 550 italic)
+  + **Public Sans Variable** body/nav/prices/buttons (500-700, ₹ U+20B9 in
+  Public Sans; Lora has no ₹, falls back to Public Sans in stack).
+  Noto Sans Telugu/Kannada fallback unchanged. Self-hosted via Fontsource.
+- Buttons, layout, content unchanged from v3.1. Font-options board removed.
