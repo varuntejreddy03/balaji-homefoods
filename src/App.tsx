@@ -216,7 +216,7 @@ export default function App() {
 
       {cartCount > 0 && page !== 'products' && !kbOpen && (
         <button onClick={() => setCartOpen(true)} className="btn btn-dark fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-40 w-[calc(100vw-24px)] max-w-[430px] -translate-x-1/2 lg:w-auto lg:whitespace-nowrap shadow-[0_16px_36px_-14px_rgba(44,23,18,.65)] lg:bottom-6">
-          <ShoppingBag size={18} /> {cartCount} {cartCount === 1 ? 'item' : 'items'} selected · Review order <ArrowRight size={17} />
+          <ShoppingBag size={18} /> {cartCount} {cartCount === 1 ? 'item' : 'items'} selected · Review order <ArrowRight size={17} className="btn-arrow" />
         </button>
       )}
       <div aria-hidden={heroVisible || cartCount > 0 || kbOpen} className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-[560px] grid-cols-2 gap-2 transition-all duration-300 lg:hidden ${heroVisible || cartCount > 0 || kbOpen ? 'pointer-events-none translate-y-24 opacity-0' : ''}`}>
@@ -327,7 +327,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <Label>The menu</Label>
             <h2 className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">Four shelves, one kitchen.</h2>
           </div>
-          <button data-reveal onClick={() => go('products')} className="btn btn-ghost">Full menu <ArrowRight size={17} /></button>
+          <button data-reveal onClick={() => go('products')} className="btn btn-ghost">Full menu <ArrowRight size={17} className="btn-arrow" /></button>
         </div>
         <div className="cat-grid mt-10">
           {CATS.map(c => {
@@ -359,7 +359,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <div data-reveal><Label dark>Selected menu</Label></div>
             <h2 data-reveal className="font-display mt-3 text-[36px] lg:text-[60px]">From our kitchen.</h2>
             <p data-reveal className="mt-4 max-w-[360px] text-[16.5px] leading-relaxed text-[#FCF7ED]/85">Tap Add to build your order, then send it on WhatsApp. We’ll confirm shipping charges on WhatsApp before dispatch.</p>
-            <div data-reveal className="mt-7"><button onClick={() => go('products')} className="btn btn-gold">View all 37 items <ArrowRight size={17} /></button></div>
+            <div data-reveal className="mt-7"><button onClick={() => go('products')} className="btn btn-gold">View all 37 items <ArrowRight size={17} className="btn-arrow" /></button></div>
           </div>
           <div>
             <div className="grid gap-x-12 min-[1240px]:grid-cols-2">
@@ -399,7 +399,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <h2 className="font-display mt-3 max-w-[720px] text-[clamp(30px,8.5vw,36px)] text-[#FCF7ED] lg:text-[60px]">Good food brings everyone together.</h2>
             <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-5">
               <p className="max-w-[480px] text-[16.5px] leading-relaxed text-[#FCF7ED]/90">Planning a family gathering or celebration? Share your date, guest count and food preferences with our kitchen.</p>
-              <button onClick={() => go('caterers')} className="btn btn-gold">Ask about catering <ArrowRight size={17} /></button>
+              <button onClick={() => go('caterers')} className="btn btn-gold">Ask about catering <ArrowRight size={17} className="btn-arrow" /></button>
             </div>
           </div>
         </div>
@@ -420,7 +420,7 @@ function Home({ lang, go, add, cart }: Ctx) {
                 <li key={s} className="flex gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#21583D] text-white"><Check size={14} /></span>{s}</li>
               ))}
             </ul>
-            <div data-reveal className="mt-8"><button onClick={() => go('about')} className="btn btn-ghost">About Balaji <ArrowRight size={17} /></button></div>
+            <div data-reveal className="mt-8"><button onClick={() => go('about')} className="btn btn-ghost">About Balaji <ArrowRight size={17} className="btn-arrow" /></button></div>
           </div>
         </div>
       </section>
@@ -494,7 +494,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
             const n = id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === id).length
             const label = id === 'all' ? 'All' : CATS.find(c => c.id === id)![lang === 'en' ? 'en' : lang]
             return (
-              <button key={id} onClick={e => { setCatFilter(id); e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }) }} className={`chip-btn ${catFilter === id ? 'bg-[#501B17] text-[#FFFCF6]' : 'border border-[#DFD1BC] bg-[#FFFCF6] text-[#501B17] hover:border-[#501B17]'}`}>
+              <button key={id} onClick={e => { setCatFilter(id); e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }) }} className={`chip-btn ${catFilter === id ? 'chip-active' : 'chip-idle'}`} aria-pressed={catFilter === id}>
                 {label} <span className="tnum opacity-70">({n})</span>
               </button>
             )
@@ -536,7 +536,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
       </div>
       {count > 0 && (
         <button onClick={openCart} className="btn btn-dark fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-40 w-[calc(100vw-24px)] max-w-[430px] -translate-x-1/2 lg:w-auto lg:whitespace-nowrap shadow-[0_16px_36px_-14px_rgba(44,23,18,.65)] lg:bottom-6">
-          <ShoppingBag size={18} /> {count} {count === 1 ? 'item' : 'items'} selected · Review order <ArrowRight size={17} />
+          <ShoppingBag size={18} /> {count} {count === 1 ? 'item' : 'items'} selected · Review order <ArrowRight size={17} className="btn-arrow" />
         </button>
       )}
     </>
@@ -564,7 +564,7 @@ function About({ lang, go }: Ctx) {
             <p data-reveal className="mt-6 text-[17px] leading-relaxed text-[#70594A]">Balaji Homefoods makes that shelf for you: 16 sweets, 8 hot items, 9 pickles and 4 podies, priced openly on this site. The same kitchen caters functions through Balaji Catering.</p>
             <p data-reveal className="mt-4 text-[17px] leading-relaxed text-[#70594A]">Festival sweets being prepared at home. Fresh mango pickle mixed with hot rice. Evening snacks served with tea. That is the food on this menu, and the feeling it is meant to bring back.</p>
             <div data-reveal className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => go('products')} className="btn btn-dark">Explore the menu <ArrowRight size={17} /></button>
+              <button onClick={() => go('products')} className="btn btn-dark">Explore the menu <ArrowRight size={17} className="btn-arrow" /></button>
               <button onClick={() => go('caterers')} className="btn btn-ghost">Catering enquiry</button>
             </div>
           </div>

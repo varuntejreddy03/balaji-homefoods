@@ -84,3 +84,138 @@ details p{transition:opacity .28s ease}
 }
 
 .grid>*{min-width:0}
+
+/* Buttons v5.1 — premium traditional: brass-label / letterpress.
+   Flat two-tone fill sweep (no SaaS gradient), double inset line,
+   solid offset shadow, press-down state. Hierarchy by colour + weight. */
+.btn{
+  position:relative;border-radius:8px;border-width:1.5px;font-weight:650;letter-spacing:.012em;
+  background-size:210% 100%;background-position:100% 0;
+  transition:background-position .38s cubic-bezier(.22,.61,.21,1),color .22s ease,border-color .22s ease,transform .16s ease,box-shadow .16s ease;
+}
+.btn:hover{background-position:0 0;transform:translate(-1px,-2px)}
+.btn:active{transform:translate(1px,1px);transition-duration:.07s}
+.btn svg{flex-shrink:0}
+.btn-arrow{transition:transform .22s cubic-bezier(.22,.61,.21,1)}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+.btn:active .btn-arrow{transform:translateX(2px)}
+
+/* Primary — deep maroon, gold pinstripe inside, cocoa letterpress edge */
+.btn-dark{
+  background-color:#501B17;color:#FFFCF6;border-color:#3A120E;
+  background-image:linear-gradient(90deg,#6E2A20 50%,#501B17 50%);
+  box-shadow:inset 0 0 0 1px rgba(220,164,59,.45),inset 0 1px 0 rgba(255,252,246,.16),3px 3px 0 #2C1712,0 10px 22px -12px rgba(44,23,18,.55);
+}
+.btn-dark:hover{box-shadow:inset 0 0 0 1px rgba(220,164,59,.75),inset 0 1px 0 rgba(255,252,246,.2),4px 5px 0 #2C1712,0 14px 26px -12px rgba(44,23,18,.6)}
+.btn-dark:active{box-shadow:inset 0 0 0 1px rgba(220,164,59,.5),1px 1px 0 #2C1712}
+
+/* WhatsApp — leaf green, cream pinstripe, deep-green edge */
+.btn-wa{
+  background-color:#21583D;color:#fff;border-color:#143826;
+  background-image:linear-gradient(90deg,#17402C 50%,#21583D 50%);
+  box-shadow:inset 0 0 0 1px rgba(252,247,237,.4),inset 0 1px 0 rgba(255,255,255,.18),3px 3px 0 #10281B,0 10px 22px -12px rgba(16,40,27,.6);
+}
+.btn-wa:hover{box-shadow:inset 0 0 0 1px rgba(252,247,237,.7),inset 0 1px 0 rgba(255,255,255,.22),4px 5px 0 #10281B,0 14px 26px -12px rgba(16,40,27,.65)}
+.btn-wa:active{box-shadow:inset 0 0 0 1px rgba(252,247,237,.45),1px 1px 0 #10281B}
+
+/* Gold — brass plate on dark sections, maroon edge */
+.btn-gold{
+  background-color:#DCA43B;color:#2C1712;border-color:#A97A24;
+  background-image:linear-gradient(90deg,#C9932F 50%,#DCA43B 50%);
+  box-shadow:inset 0 0 0 1px rgba(255,252,246,.55),inset 0 1px 0 rgba(255,255,255,.45),3px 3px 0 #501B17,0 10px 22px -12px rgba(44,23,18,.55);
+}
+.btn-gold:hover{box-shadow:inset 0 0 0 1px rgba(255,252,246,.8),inset 0 1px 0 rgba(255,255,255,.5),4px 5px 0 #501B17,0 14px 26px -12px rgba(44,23,18,.6)}
+.btn-gold:active{box-shadow:inset 0 0 0 1px rgba(255,252,246,.55),1px 1px 0 #501B17}
+
+/* Secondary / Call — cream label, maroon frame, tan edge, maroon sweep */
+.btn-ghost{
+  background-color:#FFFCF6;color:#501B17;border-color:#501B17;
+  background-image:linear-gradient(90deg,#501B17 50%,#FFFCF6 50%);
+  box-shadow:inset 0 0 0 1px rgba(182,75,45,.35),2px 3px 0 #D8C3A5,0 8px 18px -12px rgba(80,27,23,.45);
+}
+.btn-ghost:hover{color:#FFFCF6;box-shadow:inset 0 0 0 1px rgba(220,164,59,.6),3px 5px 0 #C9AC82,0 12px 22px -12px rgba(80,27,23,.5)}
+.btn-ghost:active{box-shadow:inset 0 0 0 1px rgba(220,164,59,.5),1px 1px 0 #C9AC82}
+
+/* On dark photo/maroon — cream frame, cream sweep */
+.btn-ghost-light{
+  background-color:rgba(44,23,18,.25);color:#FCF7ED;border-color:rgba(252,247,237,.85);
+  background-image:linear-gradient(90deg,#FCF7ED 50%,rgba(44,23,18,.25) 50%);
+  box-shadow:inset 0 0 0 1px rgba(252,247,237,.3),3px 3px 0 rgba(28,13,10,.85);
+}
+.btn-ghost-light:hover{color:#501B17;box-shadow:inset 0 0 0 1px rgba(182,75,45,.4),4px 5px 0 rgba(28,13,10,.85)}
+.btn-ghost-light:active{box-shadow:inset 0 0 0 1px rgba(182,75,45,.4),1px 1px 0 rgba(28,13,10,.85)}
+
+/* Small header WhatsApp keeps presence without dominating */
+.btn-sm{border-radius:7px;padding:12px 20px}
+.btn-sm.btn-wa{box-shadow:inset 0 0 0 1px rgba(252,247,237,.4),2px 2px 0 #10281B}
+.btn-sm.btn-wa:hover{box-shadow:inset 0 0 0 1px rgba(252,247,237,.7),3px 4px 0 #10281B}
+.btn-sm.btn-wa:active{box-shadow:inset 0 0 0 1px rgba(252,247,237,.45),1px 1px 0 #10281B}
+
+/* Icon buttons — stamped cream tile */
+.icon-btn{
+  border-radius:8px;border:1.5px solid #DFD1BC;background:#FFFCF6;
+  box-shadow:inset 0 0 0 1px rgba(182,75,45,.18),2px 2px 0 #E4D5BC;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .16s ease,box-shadow .16s ease;
+}
+.icon-btn:hover{border-color:#B64B2D;transform:translate(-1px,-1px);box-shadow:inset 0 0 0 1px rgba(182,75,45,.3),3px 3px 0 #D8C3A5}
+.icon-btn:active{transform:translate(1px,1px);box-shadow:inset 0 0 0 1px rgba(182,75,45,.3),1px 1px 0 #D8C3A5}
+
+/* Category chips — menu-tab labels */
+.chip-btn{
+  border-radius:8px;border:1.5px solid #DFD1BC;font-weight:650;letter-spacing:.01em;
+  background-size:210% 100%;background-position:100% 0;
+  transition:background-position .32s cubic-bezier(.22,.61,.21,1),color .2s ease,border-color .2s ease,transform .16s ease,box-shadow .16s ease;
+}
+.chip-idle{background-color:#FFFCF6;color:#501B17;background-image:linear-gradient(90deg,#F3E8D5 50%,#FFFCF6 50%);box-shadow:inset 0 0 0 1px rgba(182,75,45,.16),2px 2px 0 #E9DBC2}
+.chip-idle:hover{border-color:#501B17;transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(182,75,45,.3),2px 3px 0 #D8C3A5}
+.chip-active{
+  background-color:#501B17;color:#FFFCF6;border-color:#3A120E;
+  background-image:linear-gradient(90deg,#6E2A20 50%,#501B17 50%);
+  box-shadow:inset 0 0 0 1px rgba(220,164,59,.55),2px 3px 0 #2C1712;
+}
+.chip-btn:hover{background-position:0 0}
+.chip-btn:active{transform:translate(1px,1px)}
+
+/* Add — small brass-edged label; fills maroon on hover/tap */
+.add-btn{
+  border-radius:8px;border:1.5px solid #BFA898;font-weight:650;letter-spacing:.01em;
+  background-color:#FFFCF6;color:#501B17;
+  background-image:linear-gradient(90deg,#501B17 50%,#FFFCF6 50%);
+  background-size:210% 100%;background-position:100% 0;
+  box-shadow:inset 0 0 0 1px rgba(182,75,45,.22),2px 2px 0 #E4D5BC;
+  transition:background-position .3s cubic-bezier(.22,.61,.21,1),color .2s ease,border-color .2s ease,transform .14s ease,box-shadow .14s ease;
+}
+.add-btn:hover{background-position:0 0;color:#FFFCF6;border-color:#3A120E;transform:translate(-1px,-1px);box-shadow:inset 0 0 0 1px rgba(220,164,59,.55),3px 3px 0 #D8C3A5}
+.add-btn:active{transform:translate(1px,1px) scale(.98);box-shadow:inset 0 0 0 1px rgba(220,164,59,.5),1px 1px 0 #D8C3A5}
+.add-btn-dark{
+  background-color:#FCF7ED;color:#501B17;border-color:#DCA43B;
+  background-image:linear-gradient(90deg,#DCA43B 50%,#FCF7ED 50%);
+  box-shadow:inset 0 0 0 1px rgba(182,75,45,.3),2px 2px 0 rgba(28,13,10,.8);
+}
+.add-btn-dark:hover{color:#2C1712;border-color:#DCA43B;box-shadow:inset 0 0 0 1px rgba(255,252,246,.6),3px 3px 0 rgba(28,13,10,.8)}
+
+/* Quantity stepper — maroon stamp with gold pinstripe */
+.qty{
+  border-radius:8px;border:1.5px solid #3A120E;background:#501B17;color:#FFFCF6;
+  box-shadow:inset 0 0 0 1px rgba(220,164,59,.5),2px 2px 0 #2C1712;overflow:hidden;
+}
+.qty button{transition:background-color .16s ease,transform .12s ease}
+.qty button:hover{background:#6E2A20}
+.qty button:active{background:#3A120E;transform:scale(.92)}
+
+/* Compact phones: keep depth, never clip */
+@media(max-width:480px){
+  .btn{padding:14px 18px;gap:.55rem}
+  .btn-dark,.btn-wa,.btn-gold{box-shadow:inset 0 0 0 1px rgba(220,164,59,.45),2px 3px 0 #2C1712,0 8px 18px -12px rgba(44,23,18,.55)}
+  .btn-wa{box-shadow:inset 0 0 0 1px rgba(252,247,237,.4),2px 3px 0 #10281B,0 8px 18px -12px rgba(16,40,27,.6)}
+  .btn-gold{box-shadow:inset 0 0 0 1px rgba(255,252,246,.55),2px 3px 0 #501B17,0 8px 18px -12px rgba(44,23,18,.55)}
+}
+@media(max-width:359px){
+  .btn{padding:13px 14px;font-size:14.5px}
+  .chip-btn{padding:0 .8rem;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.chip-btn,.add-btn,.icon-btn,.qty button,.btn-arrow{transition:none}
+  .btn:hover,.btn:active,.chip-btn:hover,.chip-btn:active,.add-btn:hover,.add-btn:active,.icon-btn:hover,.icon-btn:active{transform:none}
+  .btn:hover .btn-arrow{transform:none}
+}
