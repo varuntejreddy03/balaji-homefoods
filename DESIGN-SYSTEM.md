@@ -84,3 +84,13 @@ immediately.
   Public Sans; Lora has no ₹, falls back to Public Sans in stack).
   Noto Sans Telugu/Kannada fallback unchanged. Self-hosted via Fontsource.
 - Buttons, layout, content unchanged from v3.1. Font-options board removed.
+
+## v5 — ChatGPT V4 review (7.8) implemented (26 Dec)
+- 320 menu overflow root fix: grid minmax(0,1fr) max-content max-content, dots hidden <360, 14/15px, Add 64x44 outline, qty fits; body overflow-x clip removed; grid children min-w-0; 55/45 fr fix.
+- Hero 50/50 clamp(72,6.2vw,92), mobile equal buttons, deduped FSSAI/hours strip.
+- Categories: mobile 2-col 4:3, <360 horizontal 92px thumb cards.
+- Brand SVG line art: mango branch hero/about, muggu border dark menu, chilli-leaf footer/no-results.
+- Menu compact 84px headers, sticky chips scroll-into-view, no-results state, home 6 items mobile.
+- Copy: From our kitchen / How to order / shipping confirmed on WhatsApp; no-surprises removed.
+- Sticky bar hides during hero actions/cart/keyboard; cart bar replaces it.
+- Tested 320-1920 x 6 pages x EN/TE/KN (Playwright headless shell): overflow/clipped/broken/console; functional cart/search/filter/WhatsApp verified.

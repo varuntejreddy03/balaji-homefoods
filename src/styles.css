@@ -40,3 +40,47 @@ html[lang="te"] .font-display,html[lang="kn"] .font-display,html[lang="te"] .fon
 .hidden{display:none!important}
 @media(min-width:1024px){.lg\:hidden{display:none!important}.lg\:inline-flex{display:inline-flex!important}.lg\:flex{display:flex!important}.lg\:block{display:block!important}}
 @media(min-width:640px){.sm\:block{display:block!important}}
+
+/* V5 */
+html,body{overflow-x:visible}
+.menu-row{grid-template-columns:minmax(0,1fr) max-content max-content}
+.menu-row>*{min-width:0}
+.ledger-dots{min-width:8px;flex:1}
+.add-btn{min-height:44px;min-width:64px;background:transparent;color:#501B17;border:1px solid #BFA898;border-radius:10px;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.add-btn:hover{background:#501B17;color:#FFFCF6}
+.add-btn:active{transform:scale(.96)}
+.add-btn-dark{background:#FCF7ED;color:#501B17;border-color:#FCF7ED}
+.add-btn-dark:hover{background:#DCA43B;color:#2C1712}
+.qty{min-height:44px}
+.qty button{height:44px;width:36px}
+@media(max-width:359px){.qty button{width:32px}.add-btn{min-width:64px;padding:0 .5rem;font-size:14px}}
+.btn-arrow{transition:transform .18s ease}
+.btn:hover .btn-arrow{transform:translateX(4px)}
+.cart-pop{animation:cartpop .2s ease}
+@keyframes cartpop{from{transform:scale(.92)}to{transform:scale(1)}}
+.brand-draw path,.brand-draw circle{stroke-dasharray:300;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){
+  .brand-draw path{animation:drawline 1.6s ease both}
+  @keyframes drawline{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+}
+.img-zoom img{transition:transform .45s ease}
+.img-zoom:hover img{transform:scale(1.045)}
+details summary{transition:background-color .28s ease}
+details p{transition:opacity .28s ease}
+/* category grid */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px}
+.cat-card{display:block;min-width:0}
+.cat-card .cat-text{margin-top:12px;display:block}
+@media(max-width:359px){
+  .cat-grid{grid-template-columns:1fr;gap:14px}
+  .cat-card{display:flex;align-items:center;gap:14px}
+  .cat-card .cat-img{width:92px;height:92px;flex-shrink:0}
+  .cat-card .cat-img img{height:100%}
+  .cat-card .cat-text{margin-top:0;flex:1}
+}
+@media(min-width:1024px){
+  .cat-grid{grid-template-columns:repeat(4,1fr);gap:24px}
+  .cat-card .cat-text{margin-top:16px}
+}
+
+.grid>*{min-width:0}
