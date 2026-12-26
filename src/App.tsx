@@ -29,10 +29,18 @@ function useMotion(page: Page) {
     const ctx = gsap.context(() => {
       gsap.from('[data-hero-fade]', { y: 16, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out', delay: 0.05 })
       gsap.from('[data-hero-img]', { scale: 1.045, duration: 0.9, ease: 'power3.out' })
-      gsap.set('[data-reveal]', { opacity: 0, y: 16 })
+      gsap.set('[data-reveal]', { opacity: 0, y: 24 })
+      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach(el => {
+        gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none',
+          scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
+      })
+      gsap.utils.toArray<HTMLElement>('[data-clip]').forEach(el => {
+        gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.05, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%' } })
+      })
       ScrollTrigger.batch('[data-reveal]', {
         start: 'top 92%',
-        onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', overwrite: true }),
+        onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', overwrite: true }),
       })
     })
     const id = setTimeout(() => ScrollTrigger.refresh(), 350)
@@ -77,7 +85,7 @@ function ChilliLeaf({ className = '' }: { className?: string }) {
 }
 
 function Label({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-  return <p className={`text-[12px] font-semibold uppercase tracking-[0.10em] ${dark ? 'text-[#DCA43B]' : 'text-[#B64B2D]'}`}>{children}</p>
+  return <p className={`label-rule text-[12px] font-semibold uppercase tracking-[0.14em] ${dark ? 'text-[#DCA43B]' : 'text-[#B64B2D]'}`}><span className="label-line" aria-hidden />{children}</p>
 }
 
 export default function App() {
@@ -206,6 +214,7 @@ export default function App() {
             </ul>
           </div>
         </div>
+        <div className="footer-wordmark" aria-hidden>BALAJI</div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-[13px] text-[#F3E8D5]/65 lg:px-10">
             <span>Images are for illustration only. Photos: Pexels.</span>
@@ -319,10 +328,10 @@ function Occasions({ lang }: { lang: Lang }) {
       <h2 data-reveal className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[54px]">{lang === 'te' ? 'ప్రతి సందర్భానికి ఇంటి రుచి.' : lang === 'kn' ? 'ಪ್ರತಿ ಸಂದರ್ಭಕ್ಕೂ ಮನೆಯ ರುಚಿ.' : 'Home taste, for every occasion.'}</h2>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {OCCASIONS.map((o, i) => (
-          <div key={i} data-reveal className="rounded-2xl border border-[#DFD1BC] bg-[#FFFCF6] p-6">
-            <p className="text-[13px] font-bold tracking-[0.10em] text-[#B64B2D]">0{i + 1}</p>
-            <h3 className="font-display mt-2 text-[24px] text-[#501B17]">{o.h.en}</h3>
-            <p className="mt-2 text-[15.5px] leading-relaxed text-[#70594A]">{o.b[lang]}</p>
+          <div key={i} data-reveal className="occasion-card">
+            <p className="occasion-num" aria-hidden>0{i + 1}</p>
+            <h3 className="font-display relative mt-2 text-[24px]">{o.h.en}</h3>
+            <p className="relative mt-2 text-[15.5px] leading-relaxed opacity-80">{o.b[lang]}</p>
           </div>
         ))}
       </div>
@@ -364,12 +373,13 @@ function Home({ lang, go, add, cart }: Ctx) {
   return (
     <>
       {/* HERO — one focal point */}
-      <section className="pt-[68px] lg:pt-20">
-        <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-14 pt-10 lg:min-h-[700px] lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-16">
+      <section className="hero-stage pt-[68px] lg:pt-20">
+        <div className="hero-ghost" aria-hidden>Balaji</div>
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-14 pt-10 lg:min-h-[760px] lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-20">
           <div>
             <div data-hero-fade><Label>Andhra Home Foods &amp; Catering</Label></div>
             <h1 data-hero-fade className="font-display font-hero mt-5 text-[36px] min-[390px]:text-[48px] min-[430px]:text-[52px] lg:text-[clamp(72px,6.2vw,92px)] text-[#501B17]">
-              Andhra flavours.<br /><span className="text-[#B64B2D]">Made like home.</span>
+              Andhra flavours.<br /><span className="font-accent text-[#B64B2D]">Made like home.</span>
             </h1>
             <p data-hero-fade className="mt-6 max-w-[440px] text-[17px] leading-[1.6] text-[#70594A] lg:text-[18px]">
               Traditional sweets, savouries, pickles and podies. Explore our menu or speak to us about catering for your next gathering.
@@ -380,10 +390,17 @@ function Home({ lang, go, add, cart }: Ctx) {
             </div>
             <p data-hero-fade className="mt-7 text-[14px] font-semibold text-[#70594A]">FSSAI Licensed · Open 24/7 · English, Telugu, Kannada</p>
           </div>
-          <div data-hero-fade className="relative">
-            <MangoBranch className="pointer-events-none absolute -left-3 -top-8 z-10 h-20 w-28 text-[#B64B2D] opacity-[0.16] lg:-left-8" />
-            <div className="img-zoom overflow-hidden rounded-[18px] lg:rounded-3xl">
-              <img data-hero-img src="/media/food/hero-laddu.webp" alt="Hands holding a plate of bondhi laddu" width={900} height={1350} fetchPriority="high" decoding="async" className="h-[330px] w-full object-cover object-[50%_42%] min-[430px]:h-[420px] lg:h-[600px]" />
+          <div data-hero-fade className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
+            <div className="hero-arch-frame" aria-hidden />
+            <MangoBranch className="pointer-events-none absolute -left-2 -top-10 z-20 h-24 w-32 text-[#B64B2D] opacity-[0.22] lg:-left-10 lg:h-32 lg:w-44" />
+            <div className="hero-arch img-zoom relative overflow-hidden">
+              <img data-hero-img src="/media/food/hero-laddu.webp" alt="Hands holding a plate of bondhi laddu" width={900} height={1350} fetchPriority="high" decoding="async" className="h-[400px] w-full object-cover object-[50%_42%] min-[430px]:h-[500px] lg:h-[660px]" />
+              <div className="hero-vignette" aria-hidden />
+            </div>
+            <div className="hero-plate">
+              <span className="font-display text-[30px] leading-none text-[#501B17]">37</span>
+              <span className="text-[12.5px] font-semibold leading-snug text-[#70594A]">items on the shelf<br />sweets · hots · pickles · podies</span>
+              <span className="hero-plate-price tnum">from ₹400</span>
             </div>
           </div>
         </div>
@@ -397,6 +414,12 @@ function Home({ lang, go, add, cart }: Ctx) {
         </div>
       </section>
 
+      <div className="item-marquee" aria-hidden>
+        <div className="item-marquee-track">
+          {[0,1].map(k => <span key={k} className="item-marquee-seq">{PRODUCTS.map(p => <span key={p.name}>{p.name}<i>✦</i></span>)}</span>)}
+        </div>
+      </div>
+
       {/* CATEGORIES — aligned grid, all four visible */}
       <section className="mx-auto max-w-[1280px] px-5 py-16 lg:px-10 lg:py-[104px]">
         <div className="flex flex-wrap items-end justify-between gap-5">
@@ -407,12 +430,14 @@ function Home({ lang, go, add, cart }: Ctx) {
           <button data-reveal onClick={() => go('products')} className="btn btn-ghost">Full menu <ArrowRight size={17} className="btn-arrow" /></button>
         </div>
         <div className="cat-grid mt-10">
-          {CATS.map(c => {
+          {CATS.map((c, ci) => {
             const items = PRODUCTS.filter(p => p.cat === c.id)
             return (
               <button key={c.id} data-reveal onClick={() => go('products', c.id)} className="cat-card group text-left">
-                <span className="cat-img img-zoom block overflow-hidden rounded-[14px] lg:rounded-2xl">
-                  <img src={CAT_IMG[c.id]} alt={`${c.en} at Balaji Homefoods`} width={900} height={1100} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover lg:aspect-[3/4]" />
+                <span className="cat-img img-zoom relative block overflow-hidden">
+                  <img src={CAT_IMG[c.id]} alt={`${c.en} at Balaji Homefoods`} width={900} height={1100} loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover lg:aspect-[3/4.1]" />
+                  <span className="cat-index" aria-hidden>0{ci + 1}</span>
+                  <span className="cat-hoverline">{CAT_LINE[c.id]}</span>
                 </span>
                 <span className="cat-text min-w-0">
                   <span className="flex items-baseline justify-between gap-3">
@@ -439,7 +464,30 @@ function Home({ lang, go, add, cart }: Ctx) {
             <div data-reveal className="mt-7"><button onClick={() => go('products')} className="btn btn-gold">View all 37 items <ArrowRight size={17} className="btn-arrow" /></button></div>
           </div>
           <div>
-            <div className="grid gap-x-12 min-[1240px]:grid-cols-2">
+            <div className="sig-grid">
+              {([
+                ['Bondhi Laddu', '/media/food/laddu-pile.webp'],
+                ['Chicken Pickle', '/media/food/pickle-jar.webp'],
+                ['Karaposa', '/media/food/karaposa.webp'],
+                ['Sp. Arisilu (Pure Ghee)', '/media/food/sweet-platter.webp'],
+              ] as [string, string][]).map(([name, img]) => {
+                const p = PRODUCTS.find(x => x.name === name)!
+                const qty = cart[p.name] || 0
+                return (
+                  <div key={name} data-reveal className="sig-card">
+                    <div className="img-zoom overflow-hidden"><img src={img} alt={name} width={600} height={750} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" /></div>
+                    <div className="sig-body">
+                      <p className="min-w-0 text-[14.5px] font-semibold leading-snug">{p.name}</p>
+                      <p className="tnum mt-1 text-[14px] font-semibold text-[#DCA43B]">{inr(p.price)}{p.perKg ? '/kg' : ''}</p>
+                      <div className="mt-3">{qty === 0
+                        ? <button onClick={() => add(p)} className="add-btn add-btn-dark" aria-label={`Add ${p.name}`}><Plus size={15} /> Add</button>
+                        : <Qty qty={qty} onMinus={() => add(p, -1)} onPlus={() => add(p)} name={p.name} />}</div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+            <div className="mt-10 grid gap-x-12 min-[1240px]:grid-cols-2">
               {featured.map((p, i) => <MenuRow key={p.name} p={p} add={add} cart={cart} dark className={i >= 6 ? 'max-lg:hidden' : ''} />)}
             </div>
             <p data-reveal className="mt-5 text-[14.5px] font-medium text-[#FCF7ED]/70">Bondhi Laddu, Gavvalu and Chicken Pickle are priced per kg. Pack size for other items is confirmed on WhatsApp.</p>
@@ -467,10 +515,24 @@ function Home({ lang, go, add, cart }: Ctx) {
       </section>
 
       <Occasions lang={lang} />
+      {/* EDITORIAL INTERLUDE — scroll set-piece */}
+      <section className="interlude">
+        <div className="interlude-media">
+          <img data-parallax src="/media/food/pickles.webp" alt="Andhra pickle with spices" width={900} height={1385} loading="lazy" decoding="async" />
+          <div className="interlude-shade" aria-hidden />
+        </div>
+        <div className="interlude-copy">
+          <p data-reveal className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#DCA43B]">The Andhra way</p>
+          <h2 data-reveal className="font-display">Hot rice.<br /><span className="font-accent text-[#DCA43B]">Ghee.</span> Pickle.</h2>
+          <p data-reveal>One spoonful can carry the whole meal. That is why the pickle jar and the karam podi tin never leave an Andhra shelf.</p>
+          <div data-reveal><button onClick={() => go('products', 'pickles')} className="btn btn-gold">See the pickles <ArrowRight size={17} className="btn-arrow" /></button></div>
+        </div>
+      </section>
+
       {/* CATERING FEATURE */}
       <section className="mx-auto max-w-[1280px] px-5 pb-16 lg:px-10 lg:pb-[104px]">
         <div data-reveal className="relative overflow-hidden rounded-3xl bg-[#2C1712]">
-          <img src="/media/food/catering.webp" alt="South Indian meal served on a banana leaf" width={1000} height={1393} loading="lazy" className="h-[520px] w-full object-cover object-[50%_32%] lg:h-[540px]" />
+          <img data-parallax src="/media/food/catering.webp" alt="South Indian meal served on a banana leaf" width={1000} height={1393} loading="lazy" className="h-[560px] w-full scale-[1.14] object-cover object-[50%_32%] lg:h-[620px]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#2C1712]/95 via-[#2C1712]/55 to-[#2C1712]/10 lg:bg-gradient-to-r lg:from-[#2C1712]/85 lg:via-[#2C1712]/35 lg:to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 lg:p-12">
             <Label dark>Balaji Catering</Label>
@@ -486,8 +548,14 @@ function Home({ lang, go, add, cart }: Ctx) {
       {/* ABOUT TEASER */}
       <section className="border-t border-[#DFD1BC] bg-[#F3E8D5]/50">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-[104px]">
-          <div data-reveal className="img-zoom overflow-hidden rounded-3xl">
-            <img src="/media/food/sweets-box.webp" alt="A box of traditional sweets" width={1000} height={667} loading="lazy" className="h-[340px] w-full object-cover lg:h-[460px]" />
+          <div data-reveal className="collage">
+            <div className="img-zoom overflow-hidden rounded-3xl">
+              <img src="/media/food/sweets-box.webp" alt="A box of traditional sweets" width={1000} height={667} loading="lazy" className="h-[340px] w-full object-cover lg:h-[460px]" />
+            </div>
+            <div className="collage-small img-zoom overflow-hidden">
+              <img src="/media/food/chakkalu.webp" alt="Chakkalu, a savoury hot item" width={900} height={700} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            </div>
+            <p className="collage-caption">Festival shelf · evening tea</p>
           </div>
           <div>
             <div data-reveal><Label>The kitchen</Label></div>
@@ -559,8 +627,9 @@ function Faq({ lang }: { lang: Lang }) {
 
 function FinalCta() {
   return (
-    <section className="bg-[#501B17] text-center text-[#FCF7ED]">
-      <div className="mx-auto max-w-[900px] px-5 py-16 lg:py-20">
+    <section className="final-cta text-center text-[#FCF7ED]">
+      <MugguBorder className="h-6 w-full text-[#DCA43B] opacity-[0.2]" />
+      <div className="relative mx-auto max-w-[900px] px-5 py-16 lg:py-24">
         <p data-reveal className="text-[12px] font-semibold uppercase tracking-[0.10em] text-[#DCA43B]">Order any time · Open 24/7</p>
         <a data-reveal href={`tel:+91${PHONE}`} className="tnum font-display mt-4 block text-[clamp(38px,11.5vw,96px)] leading-none text-[#FFFCF6] transition hover:text-[#DCA43B]">+91 83103 39167</a>
         <div data-reveal className="mt-8 flex flex-wrap justify-center gap-3">
@@ -618,7 +687,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
         {shown.map(({ c, items }) => (
           <section key={c.id} className="grid gap-5 border-t border-[#DFD1BC] py-10 first:border-t-0 first:pt-0 lg:grid-cols-[340px_1fr] lg:gap-14">
             <div className="flex flex-wrap items-center gap-4 lg:sticky lg:top-40 lg:block lg:self-start">
-              <div data-reveal className="img-zoom h-[84px] w-[84px] shrink-0 overflow-hidden rounded-[14px] lg:h-auto lg:w-auto lg:rounded-2xl">
+              <div data-reveal className="cat-head-img img-zoom h-[84px] w-[84px] shrink-0 overflow-hidden lg:h-auto lg:w-auto">
                 <img src={CAT_IMG[c.id]} alt={`${c.en} at Balaji Homefoods`} width={900} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover lg:aspect-[4/3]" />
               </div>
               <div className="min-w-0">

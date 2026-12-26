@@ -219,3 +219,118 @@ details p{transition:opacity .28s ease}
   .btn:hover,.btn:active,.chip-btn:hover,.chip-btn:active,.add-btn:hover,.add-btn:active,.icon-btn:hover,.icon-btn:active{transform:none}
   .btn:hover .btn-arrow{transform:none}
 }
+
+/* ===== V6 — premium layers (Varun: still feels basic) =====
+   Why basic: flat cream, equal cards, contained images, same rhythm.
+   Fix: cinematic arch hero + depth, marquee signature, arch categories
+   with hover story, signature product cards, parallax interlude,
+   collage, occasion hover-fill, footer wordmark. Buttons/font kept. */
+.label-rule{display:flex;align-items:center;gap:.7rem}
+.label-line{display:inline-block;width:34px;height:1.5px;background:currentColor;opacity:.75;flex-shrink:0}
+.text-center .label-rule{justify-content:center}
+
+/* Hero stage */
+.hero-stage{position:relative;overflow:hidden;
+ background:
+  radial-gradient(720px 460px at 88% 8%,rgba(220,164,59,.20),transparent 62%),
+  radial-gradient(640px 520px at -8% 88%,rgba(182,75,45,.13),transparent 60%),
+  linear-gradient(180deg,#F7EBD3 0%,#FCF7ED 58%,#FCF7ED 100%)}
+.hero-ghost{position:absolute;top:64px;left:50%;transform:translateX(-50%);font-family:"Lora Variable",serif;font-style:italic;font-weight:600;
+ font-size:clamp(120px,22vw,330px);line-height:1;letter-spacing:-.04em;color:transparent;
+ -webkit-text-stroke:1px rgba(80,27,23,.08);pointer-events:none;white-space:nowrap;user-select:none}
+.hero-arch{border-radius:999px 999px 22px 22px;box-shadow:0 44px 80px -34px rgba(44,23,18,.55),0 18px 34px -18px rgba(44,23,18,.4)}
+.hero-arch-frame{position:absolute;inset:-14px -14px auto auto;width:100%;height:calc(100% - 26px);
+ border:1.5px solid rgba(182,75,45,.5);border-radius:999px 999px 22px 22px;pointer-events:none}
+@media(max-width:1023px){.hero-arch-frame{inset:-10px -10px auto auto}}
+.hero-vignette{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(44,23,18,.34));pointer-events:none}
+.hero-plate{position:absolute;left:14px;bottom:18px;z-index:20;display:flex;align-items:center;gap:.8rem;
+ background:rgba(255,252,246,.96);border:1.5px solid #DFD1BC;border-radius:14px;padding:.8rem 1rem;
+ box-shadow:inset 0 0 0 1px rgba(182,75,45,.2),3px 4px 0 #D8C3A5,0 18px 34px -16px rgba(44,23,18,.5);max-width:calc(100% - 28px)}
+.hero-plate-price{margin-left:.4rem;padding-left:.8rem;border-left:1px solid #DFD1BC;font-weight:700;color:#B64B2D;white-space:nowrap}
+@media(max-width:389px){.hero-plate{gap:.6rem;padding:.65rem .8rem}.hero-plate-price{display:none}}
+
+/* Marquee signature */
+.item-marquee{overflow:hidden;background:#2C1712;border-block:1px solid #501B17;padding:.85rem 0}
+.item-marquee-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
+.item-marquee:hover .item-marquee-track{animation-play-state:paused}
+.item-marquee-seq{display:flex;align-items:center}
+.item-marquee-seq>span{display:inline-flex;align-items:center;gap:1.6rem;padding-right:1.6rem;white-space:nowrap;
+ font-family:"Lora Variable",serif;font-style:italic;font-size:19px;color:#F3E8D5}
+.item-marquee-seq i{font-style:normal;font-size:11px;color:#DCA43B}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Categories: arch + hover story + stagger */
+.cat-card .cat-img{border-radius:999px 999px 16px 16px;box-shadow:0 26px 44px -24px rgba(44,23,18,.5)}
+.cat-index{position:absolute;top:14px;left:16px;z-index:2;font-family:"Lora Variable",serif;font-style:italic;
+ font-size:26px;color:#FFFCF6;text-shadow:0 2px 14px rgba(44,23,18,.75)}
+.cat-hoverline{position:absolute;inset:auto 0 0 0;z-index:2;padding:2.6rem 1rem .9rem;color:#FCF7ED;
+ font-size:14px;font-weight:600;line-height:1.45;background:linear-gradient(180deg,transparent,rgba(44,23,18,.88));
+ opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.cat-card:hover .cat-hoverline,.cat-card:focus-visible .cat-hoverline{opacity:1;transform:none}
+@media(min-width:1024px){
+ .cat-card:nth-child(2),.cat-card:nth-child(4){transform:translateY(34px)}
+ .cat-grid{padding-bottom:34px}
+}
+@media(max-width:359px){
+ .cat-card .cat-img{border-radius:16px}
+ .cat-index{font-size:17px;top:7px;left:9px}
+ .cat-hoverline{display:none}
+}
+
+/* Signature product cards on dark */
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:768px){.sig-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.sig-card{background:#FFFCF6;color:#2C1712;border-radius:16px;overflow:hidden;min-width:0;
+ box-shadow:0 24px 40px -22px rgba(0,0,0,.65);transition:transform .3s ease,box-shadow .3s ease}
+.sig-card:hover{transform:translateY(-5px);box-shadow:0 32px 48px -22px rgba(0,0,0,.7)}
+.sig-card .img-zoom{border-radius:0}
+.sig-body{padding:14px}
+.sig-body .add-btn{min-width:0;width:100%}
+.sig-body .qty{width:100%;justify-content:space-between}
+
+/* Editorial interlude */
+.interlude{position:relative;overflow:hidden;background:#2C1712;color:#FCF7ED}
+.interlude-media{position:absolute;inset:0;overflow:hidden}
+.interlude-media img{width:100%;height:118%;object-fit:cover;object-position:50% 38%;transform:scale(1.12)}
+.interlude-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,10,.92) 8%,rgba(28,13,10,.62) 52%,rgba(28,13,10,.18))}
+.interlude-copy{position:relative;max-width:1280px;margin:0 auto;padding:84px 20px}
+.interlude-copy h2{font-size:clamp(46px,11vw,110px);line-height:1.02;letter-spacing:-.035em;margin-top:14px}
+.interlude-copy p{max-width:470px;margin-top:20px;font-size:17px;line-height:1.65;color:rgba(252,247,237,.9)}
+.interlude-copy .btn{margin-top:30px}
+@media(min-width:1024px){.interlude-copy{padding:150px 40px}}
+
+/* Occasion hover-fill cards */
+.occasion-card{position:relative;overflow:hidden;border-radius:18px;border:1.5px solid #DFD1BC;background:#FFFCF6;
+ padding:26px;color:#501B17;transition:background-color .35s ease,color .35s ease,transform .3s ease,box-shadow .3s ease}
+.occasion-card:hover{background:#501B17;color:#FCF7ED;transform:translateY(-5px);box-shadow:0 28px 44px -24px rgba(44,23,18,.55)}
+.occasion-num{position:absolute;right:10px;top:6px;font-family:"Lora Variable",serif;font-style:italic;font-size:52px;line-height:1;
+ color:transparent;-webkit-text-stroke:1px rgba(182,75,45,.4);pointer-events:none}
+.occasion-card:hover .occasion-num{-webkit-text-stroke-color:rgba(220,164,59,.55)}
+
+/* About collage */
+.collage{position:relative}
+.collage-small{position:absolute;right:14px;bottom:-34px;width:38%;max-width:210px;border-radius:999px 999px 14px 14px;
+ border:5px solid #FCF7ED;box-shadow:0 30px 48px -22px rgba(44,23,18,.55)}
+.collage-caption{margin-top:44px;font-family:"Lora Variable",serif;font-style:italic;font-size:16px;color:#70594A}
+@media(min-width:1024px){.collage-small{right:-18px;bottom:-44px}.collage-caption{margin-top:56px}}
+
+/* Final CTA + footer drama */
+.final-cta{position:relative;overflow:hidden;background:radial-gradient(760px 420px at 50% -10%,rgba(220,164,59,.28),transparent 62%),#501B17}
+.footer-wordmark{overflow:hidden;text-align:center;font-family:"Lora Variable",serif;font-weight:600;letter-spacing:.02em;
+ font-size:clamp(84px,17.5vw,248px);line-height:.82;color:transparent;-webkit-text-stroke:1px rgba(220,164,59,.34);
+ transform:translateY(18%);pointer-events:none;user-select:none;white-space:nowrap}
+
+/* Menu category head arch (desktop) + row hover */
+.cat-head-img{border-radius:14px;box-shadow:0 20px 36px -20px rgba(44,23,18,.5)}
+@media(min-width:1024px){.cat-head-img{border-radius:999px 999px 18px 18px}}
+.menu-row{border-radius:10px;padding-inline:8px;margin-inline:-8px;transition:background-color .22s ease}
+.menu-row:hover{background:rgba(243,232,213,.75)}
+section.bg-\[\#501B17\] .menu-row:hover{background:rgba(255,252,246,.07)}
+
+@media(prefers-reduced-motion:reduce){
+ .item-marquee-track{animation:none}
+ .sig-card,.occasion-card,.cat-hoverline{transition:none}
+ .sig-card:hover,.occasion-card:hover{transform:none}
+}
+
+.occasion-card h3{padding-right:58px}

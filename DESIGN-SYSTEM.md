@@ -94,3 +94,14 @@ immediately.
 - Copy: From our kitchen / How to order / shipping confirmed on WhatsApp; no-surprises removed.
 - Sticky bar hides during hero actions/cart/keyboard; cart bar replaces it.
 - Tested 320-1920 x 6 pages x EN/TE/KN (Playwright headless shell): overflow/clipped/broken/console; functional cart/search/filter/WhatsApp verified.
+
+## v6 — premium layers (26 Dec, Varun: still feels basic)
+- Diagnosis: flat cream, equal cards, contained images, same rhythm.
+- Hero: warm gradient stage, ghost italic Balaji outline, arch-masked
+  taller image + offset frame + vignette + floating 37-items plate card.
+- Item-name marquee signature; arch categories, index numerals, hover
+  story line, desktop stagger; signature product cards with images in
+  dark menu; full-bleed parallax interlude "Hot rice. Ghee. Pickle.";
+  occasion hover-fill cards; about collage; footer BALAJI wordmark;
+  label rules; row hover. Lora/buttons/content/V5 fixes kept.
+- QA: 320-1440 x 5 pages overflow 0, 37 rows, broken images 0, console 0.
