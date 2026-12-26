@@ -35,12 +35,23 @@ export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string;
   { id: 'podies', en: 'Podies', te: 'పొడులు', kn: 'ಪುಡಿಗಳು', blurb: 'Karam podies to mix with hot rice and ghee.', color: '#8A5A12' },
 ]
 
-// Client-confirmed star items (26 Dec, after preview) with their own photos.
-const STAR_IMG: Record<string, string> = {
-  'Bondhi Laddu': '/media/food/star-boondi-laddu.jpg',
-  'Madatha Kaja': '/media/food/star-madatha-kaja.jpg',
-  'Chethi Chakkalu': '/media/food/star-chakkalu.jpg',
-  'Karaposa': '/media/food/star-karapusa.jpg',
+// Star items named by client; licensed Pexels illustrative photos (not client-sent images).
+const ITEM_IMG: Record<string, string> = {
+  'Bondhi Laddu': '/media/food/item-boondi-laddu.webp',
+  'Madatha Kaja': '/media/food/item-madatha-kaja.webp',
+  'Chethi Chakkalu': '/media/food/item-chakkalu.webp',
+  'Karaposa': '/media/food/item-karapusa.webp',
+  'Venna Undalu': '/media/food/item-venna-undalu.webp',
+  'Kobbari Laddu': '/media/food/item-kobbari-laddu.webp',
+  'Cauliflower Pickle': '/media/food/item-cauliflower-pickle.webp',
+  'Pandu Mirchi Gongura Pickle': '/media/food/item-pandu-mirchi-pickle.webp',
+  'Magayi Pickle': '/media/food/item-magayi-pickle.webp',
+  'Idli Karam': '/media/food/item-idli-karam.webp',
+  'Avasa Ginjala Karam': '/media/food/item-avasagingala-karam.webp',
+  'Munagaku Karam': '/media/food/item-munagaku-karam.webp',
+  'Masala Karam': '/media/food/item-masala-karam.webp',
+  'Kandi Karam': '/media/food/item-kandi-karam.webp',
 }
-for (const p of PRODUCTS) if (STAR_IMG[p.name]) { p.star = true; p.img = STAR_IMG[p.name] }
+const STAR = new Set(['Bondhi Laddu', 'Madatha Kaja', 'Chethi Chakkalu', 'Karaposa'])
+for (const p of PRODUCTS) if (ITEM_IMG[p.name]) { p.img = ITEM_IMG[p.name]; if (STAR.has(p.name)) p.star = true }
 export const STAR_ITEMS = PRODUCTS.filter(p => p.star)

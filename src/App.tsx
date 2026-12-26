@@ -241,7 +241,7 @@ export default function App() {
         <div className="footer-wordmark" aria-hidden>BALAJI</div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-[13px] text-[#F3E8D5]/65 lg:px-10">
-            <span>Star item photos are from our kitchen. Other images are for illustration only. Photos: Pexels.</span>
+            <span>Food images are for illustration only. Photos: Pexels.</span>
             <a href="https://www.staffarc.in/" target="_blank" rel="noreferrer" className="font-semibold text-[#F3E8D5]">Made with ❤️ by <span className="text-[#E8873A]">StaffArc</span></a>
           </div>
         </div>
@@ -301,7 +301,7 @@ function MenuRow({ p, add, cart, dark = false, className = '' }: { p: Product; a
   const qty = cart[p.name] || 0
   return (
     <div data-reveal className={`menu-row grid min-h-[60px] items-center gap-2 py-2 min-[360px]:gap-3 ${dark ? 'text-[#FCF7ED]' : 'text-[#2C1712]'} ${className}`}>
-      <span className="flex min-w-0 items-baseline text-[14px] font-medium leading-snug min-[360px]:text-[16.5px]">
+      <span className="flex min-w-0 items-center gap-2.5 text-[14px] font-medium leading-snug min-[360px]:text-[16.5px]">{p.img && <img src={p.img} alt="" width={96} height={96} loading="lazy" decoding="async" className="h-11 w-11 shrink-0 rounded-lg object-cover min-[360px]:h-12 min-[360px]:w-12" />}
         <span className="min-w-0">{p.name}{p.star && <span className="ml-2 inline-flex translate-y-[-1px] items-center gap-1 rounded-full bg-[#DCA43B] px-2 py-0.5 align-middle text-[10.5px] font-bold uppercase tracking-wide text-[#2C1712]"><Star size={11} fill="currentColor" /> Star item</span>}</span>
         <span className="ledger-dots hidden min-[360px]:block" aria-hidden />
       </span>
@@ -445,13 +445,13 @@ function Home({ lang, go, add, cart }: Ctx) {
       </div>
 
 
-      {/* STAR ITEMS — client photos, client-named */}
+      {/* STAR ITEMS — client-named, licensed illustrative photos */}
       <section id="star-items" className="mx-auto max-w-[1280px] px-5 pt-16 lg:px-10 lg:pt-[104px]">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div data-reveal>
             <Label>Star items</Label>
             <h2 className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">The ones everyone asks for.</h2>
-            <p className="mt-3 max-w-[560px] text-[16.5px] leading-relaxed text-[#70594A]">Boondi laddu, madatha kaja, chakkalu and karapusa — our star items, photographed in our own kitchen.</p>
+            <p className="mt-3 max-w-[560px] text-[16.5px] leading-relaxed text-[#70594A]">Boondi laddu, madatha kaja, chakkalu and karapusa — the star items everyone asks for.</p>
           </div>
           <button data-reveal onClick={() => go('products')} className="btn btn-ghost">Full menu <ArrowRight size={17} className="btn-arrow" /></button>
         </div>
@@ -519,10 +519,10 @@ function Home({ lang, go, add, cart }: Ctx) {
           <div>
             <div className="sig-grid">
               {([
-                ['Bondhi Laddu', '/media/food/star-boondi-laddu.jpg'],
+                ['Bondhi Laddu', '/media/food/item-boondi-laddu.webp'],
                 ['Chicken Pickle', '/media/food/pickle-jar.webp'],
-                ['Karaposa', '/media/food/star-karapusa.jpg'],
-                ['Madatha Kaja', '/media/food/star-madatha-kaja.jpg'],
+                ['Karaposa', '/media/food/item-karapusa.webp'],
+                ['Madatha Kaja', '/media/food/item-madatha-kaja.webp'],
               ] as [string, string][]).map(([name, img]) => {
                 const p = PRODUCTS.find(x => x.name === name)!
                 const qty = cart[p.name] || 0
