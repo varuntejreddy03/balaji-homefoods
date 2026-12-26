@@ -1,10 +1,38 @@
-# Balaji Homefoods and Caterers — Design System
-Research (live, 2026-12-26): Little Andhra (littleandhra.com) — category-first shop, FSSAI in footer, Telugu line, trust strip; take category structure + trust placement, not claims. GSK Foods (gskfoods.in) — price-forward product cards, collections, 24/7 + custom orders; take price clarity, not ratings. Andhra Store (andhrastore.com) — story, numbered "way", FAQ before order; take story/FAQ rhythm. Sweet Karam Coffee — homely nostalgia, sweets->karam ritual; take warmth/language. Catering guides — enquiry needs date/guests/venue/veg; take form fields only.
-Palette from client logo: cream #FFF6E8, deep maroon #5B1F16, rust #B44A1F, turmeric gold #D99A2B, leaf green #3F6B35, ink #2B160E.
-Type: Fraunces (display, warm serif) + Public Sans (body); Noto Sans Telugu/Kannada for translations. Never Inter/Roboto/Poppins.
-Buttons: pill, maroon solid / gold for WhatsApp-adjacent order, 48px targets, arrow chip secondary.
-Cards: cream-white, 1px maroon/10 border, radius 20, price in Fraunces rust.
-Motion: CSS reveal on scroll, slow logo-seal rotation, marquee strip, videos muted loop; prefers-reduced-motion static. No scroll hijack.
-Conversion: WhatsApp order (8310339167) + call. Order list builds a WhatsApp message; shipping confirmed after order (client wording).
-Media: client logo + client animated videos only. No product photos were sent — do NOT use stock/AI food photos as their products; typographic category cards until client sends real photos.
-Languages: English / Telugu / Kannada toggle for UI copy; product names stay as client gave them.
+# Balaji Homefoods — Design System v2 (26 Dec 2026, redesign after rejection)
+
+Varun rejected v1 as "ai sloppy": dotted cream background, pill badge, stats row,
+typographic cards, no food photography in hero. v2 scraps that layout entirely.
+Only real content kept: 37 items exact prices, phone 8310339167, FSSAI
+21226031000191, logo, 6 pages, EN/TE/KN, WhatsApp order.
+
+## Research (live, 26 Dec 2026)
+- Little Andhra: place-led headline, Telugu-English category nav, FSSAI footer,
+  WhatsApp bulk quote. Take specificity + category nav, not claims/ratings.
+- GSK Foods: price + pack visible on card, category counts, Open 24/7 early.
+  Take price-forward, not star ratings.
+- Andhra Store: food-in-use photo (pickle with rice, banana leaf), numbered
+  "way" 01-04, FAQ before order, plain copy. Take numbered process + FAQ.
+- Sweet Karam Coffee: occasion collections, one repeatable proof claim.
+  Take warmth, not SEO keyword wall.
+- Farmveda / Two Brothers / Millet Amma: trust = verifiable fact with limits;
+  plain sentences, numbers, no overclaim. Take tone only.
+Pattern: specific item names, price visible, FSSAI/delivery terms early,
+WhatsApp first-class. No gradient, glass, or invented stats.
+
+## System
+- Concept: printed Andhra menu ledger + brass-and-banana-leaf photography.
+  Price lists use dotted leaders like a printed rate card, not SaaS cards.
+- Palette (logo): ink #2E0D0B, maroon #571C14, rust #B44A22, gold #C99A2B
+  (rules only), cream #FBF3E2, paper #FFF9EE, leaf #2F5D3A, banana #1E4028.
+- Type: Rozha One display (replaces Fraunces), Mukta body (replaces Public
+  Sans), Noto Sans Telugu/Kannada fallback. Headlines item-led, concrete.
+- Buttons: sharp rectangle 3px, uppercase, letter-spaced, 48px. No pills.
+- Nav: maroon strip (FSSAI, Open 24/7, phone), cream header, logo seal +
+  stacked wordmark, category links, EN/TE/KN text toggle, basket.
+- Hero: split maroon panel + full-bleed real laddu photo; mobile photo first.
+  Gold marquee of real item names below.
+- Photography: real Pexels food photos, unique per placement, illustrative
+  until client photos arrive (footer note). No AI food.
+- Motion: fade-up reveal, item marquee, hover scale. Reduced-motion safe.
+- Anti-slop: no filler eyebrows, buzzwords, stats row, glass, purple-blue,
+  symmetrical filler cards, invented ratings/testimonials/prices.

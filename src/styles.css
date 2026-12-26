@@ -1,14 +1,14 @@
 @import "tailwindcss";
-@theme { --font-sans: "Public Sans Variable","Noto Sans Telugu","Noto Sans Kannada",system-ui,sans-serif; }
+@theme { --font-sans: "Mukta","Noto Sans Telugu","Noto Sans Kannada",system-ui,sans-serif; }
 html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
-.font-display{font-family:"Fraunces Variable","Noto Sans Telugu","Noto Sans Kannada",serif;letter-spacing:-0.01em}
-.pattern-bg{background-color:#FFF6E8;background-image:radial-gradient(rgba(180,74,31,.14) 1.2px,transparent 1.3px),radial-gradient(rgba(217,154,43,.16) 1.2px,transparent 1.3px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased;background:#FBF3E2}
+.font-display{font-family:"Rozha One","Noto Sans Telugu","Noto Sans Kannada",serif;font-weight:400;letter-spacing:.01em}
+.ledger-dots{flex:1;border-bottom:2px dotted rgba(87,28,20,.35);margin:0 .6rem;transform:translateY(-4px);min-width:24px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
-.marquee{animation:marq 26s linear infinite}
+.marquee{animation:marq 32s linear infinite}
 @keyframes marq{to{transform:translateX(-50%)}}
-.spin-slow{animation:spin 16s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-:focus-visible{outline:3px solid #B44A1F;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marquee,.spin-slow{animation:none}html{scroll-behavior:auto}}
+.img-zoom img{transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.img-zoom:hover img{transform:scale(1.04)}
+:focus-visible{outline:3px solid #B44A22;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marquee{animation:none}html{scroll-behavior:auto}.img-zoom img{transition:none}}

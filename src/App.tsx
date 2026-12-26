@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock, Instagram, Mail, Menu, MessageCircle, Minus, Phone, Plus, Search, ShieldCheck, ShoppingBasket, Trash2, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowRight, Check, Clock, Instagram, Mail, Menu, MessageCircle, Minus, Phone, Plus, Search, ShoppingBasket, X } from 'lucide-react'
 import { CATS, EMAIL, FSSAI, INSTA, PHONE, PRODUCTS, waLink, type Cat, type Product } from './data'
 import { t, type Lang } from './i18n'
 
@@ -8,14 +8,23 @@ const PAGES: Page[] = ['home', 'about', 'products', 'caterers', 'testimonials', 
 const pathOf = (p: Page) => (p === 'home' ? '/' : `/${p}`)
 const pageOf = (): Page => { const s = location.pathname.replace(/\//g, '') as Page; return PAGES.includes(s) ? s : 'home' }
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
+const CAT_IMG: Record<Cat, string> = { sweets: '/media/food/sweets.webp', hots: '/media/food/hots.webp', pickles: '/media/food/pickles.webp', podies: '/media/food/podies.webp' }
+const CAT_LINE: Record<Cat, string> = {
+  sweets: 'Bondhi laddu, arisilu, madatha kaja, chikki, pala kova.',
+  hots: 'Chakkalu, karaposa, kara boondi, ribbon pakodi.',
+  pickles: 'Chicken, mango, gongura, lemon, tomato, usirikayi.',
+  podies: 'Kobbari, nalla, karivepaku, kakarikayi karam.',
+}
 
 function useReveal() {
   useEffect(() => {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.12 })
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.1 })
     document.querySelectorAll('.rv').forEach(el => io.observe(el))
     return () => io.disconnect()
   })
 }
+
+type Ctx = { lang: Lang; go: (p: Page, c?: Cat) => void; add: (p: Product, d?: number) => void; cart: Record<string, number> }
 
 export default function App() {
   const [page, setPage] = useState<Page>(pageOf)
@@ -24,451 +33,517 @@ export default function App() {
   const [cart, setCart] = useState<Record<string, number>>({})
   const [cartOpen, setCartOpen] = useState(false)
   const [catFilter, setCatFilter] = useState<Cat | 'all'>('all')
-
-  useEffect(() => { localStorage.setItem('balaji-lang', lang); document.documentElement.lang = lang === 'te' ? 'te' : lang === 'kn' ? 'kn' : 'en' }, [lang])
+  useEffect(() => { localStorage.setItem('balaji-lang', lang); document.documentElement.lang = lang }, [lang])
   useEffect(() => { const on = () => setPage(pageOf()); addEventListener('popstate', on); return () => removeEventListener('popstate', on) }, [])
-  useEffect(() => { document.title = `${t(page, lang)} — Balaji Homefoods and Caterers`; scrollTo({ top: 0 }) }, [page])
+  useEffect(() => { document.title = `${t(page, lang)} — Balaji Homefoods and Caterers`; scrollTo({ top: 0 }) }, [page, lang])
   useReveal()
-
   const go = (p: Page, cat?: Cat) => { if (cat) setCatFilter(cat); history.pushState({}, '', pathOf(p)); setPage(p); setMenu(false) }
   const cartItems = Object.entries(cart).map(([name, qty]) => ({ product: PRODUCTS.find(p => p.name === name)!, qty })).filter(i => i.product && i.qty > 0)
   const cartCount = cartItems.reduce((a, i) => a + i.qty, 0)
   const cartTotal = cartItems.reduce((a, i) => a + i.qty * i.product.price, 0)
   const add = (p: Product, d = 1) => setCart(c => ({ ...c, [p.name]: Math.max(0, (c[p.name] || 0) + d) }))
-
-  const orderMsg = () => `Hello Balaji Homefoods, I would like to order:\n${cartItems.map(i => `• ${i.product.name} × ${i.qty} — ${inr(i.qty * i.product.price)}`).join('\n')}\nTotal (before shipping): ${inr(cartTotal)}\nName:\nDelivery address:`
+  const ctx: Ctx = { lang, go, add, cart }
+  const orderMsg = `Hello Balaji Homefoods, I would like to order:\n${cartItems.map(i => `• ${i.product.name} × ${i.qty} — ${inr(i.qty * i.product.price)}`).join('\n')}\nTotal (before shipping): ${inr(cartTotal)}\nName:\nDelivery address:`
 
   return (
-    <div className="min-h-screen bg-[#FFF6E8] text-[#2B160E]">
-      <div className="bg-[#5B1F16] text-[#FFE9C7] text-[13px]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 py-2 text-center sm:justify-between">
-          <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {t('open247', lang)} · Andhra Home Foods</span>
-          <span className="inline-flex items-center gap-4">
-            <a className="inline-flex items-center gap-1.5 font-semibold hover:text-white" href={`tel:+91${PHONE}`}><Phone size={14} /> {PHONE}</a>
-            <span className="hidden sm:inline">FSSAI Lic. No. {FSSAI}</span>
-          </span>
+    <div className="min-h-screen bg-[#FBF3E2] text-[#2E0D0B]">
+      <div className="bg-[#2E0D0B] text-[#F3E3C3] text-[13px] font-semibold tracking-wide">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2">
+          <span className="inline-flex items-center gap-1.5"><Clock size={14} className="text-[#C99A2B]" /> {t('open247', lang)}</span>
+          <span className="hidden md:inline">FSSAI Lic. No. {FSSAI}</span>
+          <a href={`tel:+91${PHONE}`} className="inline-flex items-center gap-1.5 text-white"><Phone size={14} className="text-[#C99A2B]" /> {PHONE}</a>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-[#5B1F16]/10 bg-[#FFF6E8]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5">
+      <header className="sticky top-0 z-40 border-b-2 border-[#571C14] bg-[#FFF9EE]">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-2.5">
           <button onClick={() => go('home')} className="flex min-w-0 items-center gap-3 text-left" aria-label="Balaji Homefoods home">
-            <img src="/media/logo.webp" alt="Balaji Home Foods and Caterers logo" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-full object-cover ring-2 ring-[#D99A2B]/60" />
-            <span className="min-w-0">
-              <span className="font-display block whitespace-nowrap text-[17px] font-bold leading-tight text-[#5B1F16] sm:text-[19px]">Balaji<span className="hidden min-[480px]:inline"> Homefoods</span></span>
-              <span className="hidden whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B44A1F] min-[480px]:block">and Caterers · Andhra Taste</span>
+            <img src="/media/logo.webp" alt="Balaji Home Foods and Caterers logo" width={54} height={54} className="h-[54px] w-[54px] shrink-0 rounded-full object-cover ring-2 ring-[#C99A2B]" />
+            <span className="leading-none">
+              <span className="font-display block text-[24px] text-[#571C14]">Balaji</span>
+              <span className="mt-1 block whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#B44A22]">Homefoods &amp; Caterers</span>
             </span>
           </button>
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
             {PAGES.map(p => (
-              <button key={p} onClick={() => go(p)} className={`rounded-full px-3.5 py-2 text-[15px] font-semibold transition ${page === p ? 'bg-[#5B1F16] text-[#FFE9C7]' : 'text-[#5B1F16] hover:bg-[#5B1F16]/8'}`}>{t(p, lang)}</button>
+              <button key={p} onClick={() => go(p)} className={`border-b-[3px] pb-1 text-[15px] font-bold uppercase tracking-[0.08em] ${page === p ? 'border-[#B44A22] text-[#571C14]' : 'border-transparent text-[#571C14]/70 hover:text-[#571C14]'}`}>{t(p, lang)}</button>
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
-            <div className="flex rounded-full border border-[#5B1F16]/20 p-0.5 text-[13px] font-bold" role="group" aria-label="Language">
-              {(['en', 'te', 'kn'] as Lang[]).map(l => (
-                <button key={l} onClick={() => setLang(l)} className={`rounded-full px-2.5 py-1.5 ${lang === l ? 'bg-[#B44A1F] text-white' : 'text-[#5B1F16]'}`}>{l === 'en' ? 'EN' : l === 'te' ? 'తె' : 'ಕ'}</button>
+            <div className="hidden items-center gap-1 text-[14px] font-extrabold min-[420px]:flex" role="group" aria-label="Language">
+              {(['en', 'te', 'kn'] as Lang[]).map((l, i) => (
+                <span key={l} className="flex items-center gap-1">{i > 0 && <span className="text-[#571C14]/30">/</span>}
+                  <button onClick={() => setLang(l)} className={`px-1 py-2 ${lang === l ? 'text-[#B44A22] underline underline-offset-4' : 'text-[#571C14]/60'}`}>{l === 'en' ? 'EN' : l === 'te' ? 'తెలుగు' : 'ಕನ್ನಡ'}</button></span>
               ))}
             </div>
-            <button onClick={() => setCartOpen(true)} className="relative grid h-11 w-11 place-items-center rounded-full bg-[#5B1F16] text-[#FFE9C7]" aria-label={t('yourOrder', lang)}>
+            <button onClick={() => setCartOpen(true)} className="relative grid h-11 w-11 place-items-center rounded-[3px] bg-[#571C14] text-[#FBF3E2]" aria-label={t('yourOrder', lang)}>
               <ShoppingBasket size={20} />
-              {cartCount > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#D99A2B] px-1 text-[11px] font-bold text-[#2B160E]">{cartCount}</span>}
+              {cartCount > 0 && <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#C99A2B] px-1 text-[11px] font-extrabold text-[#2E0D0B]">{cartCount}</span>}
             </button>
-            <button onClick={() => setMenu(!menu)} className="grid h-11 w-11 place-items-center rounded-full border border-[#5B1F16]/20 text-[#5B1F16] lg:hidden" aria-label="Menu" aria-expanded={menu}>{menu ? <X /> : <Menu />}</button>
+            <button onClick={() => setMenu(!menu)} className="grid h-11 w-11 place-items-center rounded-[3px] border-2 border-[#571C14] text-[#571C14] lg:hidden" aria-label="Menu" aria-expanded={menu}>{menu ? <X /> : <Menu />}</button>
           </div>
         </div>
         {menu && (
-          <nav className="border-t border-[#5B1F16]/10 px-4 py-3 lg:hidden" aria-label="Mobile">
-            {PAGES.map(p => <button key={p} onClick={() => go(p)} className={`block w-full rounded-xl px-4 py-3 text-left text-[16px] font-semibold ${page === p ? 'bg-[#5B1F16] text-[#FFE9C7]' : 'text-[#5B1F16]'}`}>{t(p, lang)}</button>)}
+          <nav className="border-t border-[#571C14]/15 bg-[#FFF9EE] px-4 py-2 lg:hidden" aria-label="Mobile">
+            {PAGES.map(p => <button key={p} onClick={() => go(p)} className={`block w-full border-b border-[#571C14]/10 px-2 py-3.5 text-left font-display text-[20px] last:border-0 ${page === p ? 'text-[#B44A22]' : 'text-[#571C14]'}`}>{t(p, lang)}</button>)}
+            <div className="flex gap-4 px-2 py-3 text-[15px] font-extrabold">
+              {(['en', 'te', 'kn'] as Lang[]).map(l => <button key={l} onClick={() => setLang(l)} className={lang === l ? 'text-[#B44A22] underline underline-offset-4' : 'text-[#571C14]/60'}>{l === 'en' ? 'English' : l === 'te' ? 'తెలుగు' : 'ಕನ್ನಡ'}</button>)}
+            </div>
           </nav>
         )}
       </header>
 
       <main>
-        {page === 'home' && <Home lang={lang} go={go} add={add} cart={cart} />}
-        {page === 'about' && <About lang={lang} go={go} />}
-        {page === 'products' && <Products lang={lang} add={add} cart={cart} catFilter={catFilter} setCatFilter={setCatFilter} openCart={() => setCartOpen(true)} />}
-        {page === 'caterers' && <Caterers lang={lang} />}
-        {page === 'testimonials' && <Testimonials lang={lang} />}
-        {page === 'contact' && <Contact lang={lang} />}
+        {page === 'home' && <Home {...ctx} />}
+        {page === 'about' && <About {...ctx} />}
+        {page === 'products' && <Products {...ctx} catFilter={catFilter} setCatFilter={setCatFilter} openCart={() => setCartOpen(true)} />}
+        {page === 'caterers' && <Caterers {...ctx} />}
+        {page === 'testimonials' && <Testimonials {...ctx} />}
+        {page === 'contact' && <Contact {...ctx} />}
       </main>
 
-      <footer className="bg-[#3D130C] text-[#F5DFC0]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <footer className="bg-[#2E0D0B] text-[#F3E3C3]">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-14 md:grid-cols-[1.5fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-3">
-              <img src="/media/logo.webp" alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
-              <p className="font-display text-xl font-bold text-white">Balaji Homefoods<br /><span className="text-sm font-semibold text-[#D99A2B]">and Caterers</span></p>
+              <img src="/media/logo.webp" alt="" width={58} height={58} className="h-[58px] w-[58px] rounded-full object-cover ring-2 ring-[#C99A2B]" />
+              <p className="font-display text-[26px] leading-tight text-white">Balaji<br /><span className="text-[13px] font-sans font-extrabold uppercase tracking-[0.22em] text-[#C99A2B]">Homefoods &amp; Caterers</span></p>
             </div>
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#F5DFC0]/85">Andhra taste in every home food — sweets, hot items, pickles and podies, made hygienic and tasty. Catering for functions and gatherings.</p>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm"><ShieldCheck size={16} className="text-[#D99A2B]" /> FSSAI Lic. No. {FSSAI}</p>
+            <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-[#F3E3C3]/85">Sweets, hot items, pickles and podies with Andhra taste, and catering for functions. Order by phone or WhatsApp — open 24/7.</p>
+            <p className="mt-4 text-sm font-bold tracking-wide">FSSAI Lic. No. {FSSAI}</p>
           </div>
           <nav aria-label="Footer">
-            <p className="font-display text-lg font-bold text-white">Explore</p>
-            <ul className="mt-3 space-y-2">{PAGES.map(p => <li key={p}><button onClick={() => go(p)} className="hover:text-white">{t(p, lang)}</button></li>)}</ul>
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#C99A2B]">Pages</p>
+            <ul className="mt-4 space-y-2.5 text-[16px] font-semibold">{PAGES.map(p => <li key={p}><button onClick={() => go(p)} className="hover:text-white">{t(p, lang)}</button></li>)}</ul>
           </nav>
           <div>
-            <p className="font-display text-lg font-bold text-white">Reach us</p>
-            <ul className="mt-3 space-y-2.5 text-[15px]">
-              <li><a href={`tel:+91${PHONE}`} className="inline-flex items-center gap-2 hover:text-white"><Phone size={16} /> +91 {PHONE}</a></li>
-              <li><a href={waLink('Hello Balaji Homefoods, I would like to order.')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-white"><MessageCircle size={16} /> WhatsApp order</a></li>
-              <li><a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 break-all hover:text-white"><Mail size={16} className="shrink-0" /> {EMAIL}</a></li>
-              <li><a href={`https://www.instagram.com/${INSTA}/`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-white"><Instagram size={16} /> @{INSTA}</a></li>
-              <li className="inline-flex items-center gap-2"><Clock size={16} /> {t('open247', lang)}</li>
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-[#C99A2B]">Order</p>
+            <ul className="mt-4 space-y-3 text-[16px] font-semibold">
+              <li><a href={`tel:+91${PHONE}`} className="inline-flex items-center gap-2.5 hover:text-white"><Phone size={17} /> +91 {PHONE}</a></li>
+              <li><a href={waLink('Hello Balaji Homefoods, I would like to order.')} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 hover:text-white"><MessageCircle size={17} /> WhatsApp order</a></li>
+              <li><a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2.5 break-all hover:text-white"><Mail size={17} className="shrink-0" /> {EMAIL}</a></li>
+              <li><a href={`https://www.instagram.com/${INSTA}/`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 hover:text-white"><Instagram size={17} /> @{INSTA}</a></li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-[13px] text-[#F5DFC0]/75">
-            <span>© {new Date().getFullYear()} Balaji Homefoods and Caterers. {t('shippingNote', lang)}</span>
-            <span>Website by <strong className="text-[#D99A2B]">StaffArc</strong></span>
+          <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[13px] text-[#F3E3C3]/70">
+            <span>Food photos are illustrative until the kitchen's own photos are added. Photos: Pexels.</span>
+            <a href="https://www.staffarc.in/" target="_blank" rel="noreferrer" className="font-bold text-[#F3E3C3]">Made with ❤️ by <span className="text-[#E8873A]">StaffArc</span></a>
           </div>
         </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#5B1F16]/15 bg-[#FFF6E8]/97 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
-        <a href={`tel:+91${PHONE}`} className="flex h-12 items-center justify-center gap-2 rounded-full border-2 border-[#5B1F16] font-bold text-[#5B1F16]"><Phone size={18} /> {t('callNow', lang)}</a>
-        <a href={waLink('Hello Balaji Homefoods, I would like to order.')} target="_blank" rel="noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#3F6B35] font-bold text-white"><MessageCircle size={18} /> WhatsApp</a>
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t-2 border-[#2E0D0B] lg:hidden">
+        <a href={`tel:+91${PHONE}`} className="flex h-[54px] items-center justify-center gap-2 bg-[#FFF9EE] text-[15px] font-extrabold uppercase tracking-wider text-[#571C14]"><Phone size={18} /> {t('callNow', lang)}</a>
+        <a href={waLink('Hello Balaji Homefoods, I would like to order.')} target="_blank" rel="noreferrer" className="flex h-[54px] items-center justify-center gap-2 bg-[#2F5D3A] text-[15px] font-extrabold uppercase tracking-wider text-white"><MessageCircle size={18} /> WhatsApp</a>
       </div>
-      <div className="h-[72px] sm:hidden" />
+      <div className="h-[54px] lg:hidden" />
 
       {cartOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 sm:items-center" role="dialog" aria-modal="true" aria-label={t('yourOrder', lang)} onClick={() => setCartOpen(false)}>
-          <div className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-[#FFFBF2] p-5 sm:rounded-3xl" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-2xl font-bold text-[#5B1F16]">{t('yourOrder', lang)}</h2>
-              <button onClick={() => setCartOpen(false)} className="grid h-10 w-10 place-items-center rounded-full border border-[#5B1F16]/20" aria-label="Close"><X size={19} /></button>
+        <div className="fixed inset-0 z-50 bg-black/60" onClick={() => setCartOpen(false)}>
+          <aside className="absolute right-0 top-0 flex h-full w-[min(420px,92vw)] flex-col bg-[#FFF9EE]" onClick={e => e.stopPropagation()} aria-label={t('yourOrder', lang)}>
+            <div className="flex items-center justify-between border-b-2 border-[#571C14] px-5 py-4">
+              <h2 className="font-display text-[24px] text-[#571C14]">{t('yourOrder', lang)}</h2>
+              <button onClick={() => setCartOpen(false)} aria-label="Close" className="grid h-10 w-10 place-items-center border-2 border-[#571C14] rounded-[3px]"><X /></button>
             </div>
-            {cartItems.length === 0 ? (
-              <p className="py-8 text-center text-[#6B4A38]">Your order list is empty. Add sweets, hots, pickles or podies from Products.</p>
-            ) : (
-              <>
-                <ul className="mt-4 divide-y divide-[#5B1F16]/10">
-                  {cartItems.map(({ product, qty }) => (
-                    <li key={product.name} className="flex items-center gap-3 py-3">
-                      <div className="min-w-0 flex-1"><p className="font-semibold">{product.name}</p><p className="text-sm text-[#6B4A38]">{inr(product.price)}{product.perKg ? ' / kg' : ''}</p></div>
-                      <div className="flex items-center gap-1">
-                        <button onClick={() => add(product, -1)} className="grid h-9 w-9 place-items-center rounded-full border border-[#5B1F16]/25" aria-label="Less"><Minus size={15} /></button>
-                        <span className="w-7 text-center font-bold">{qty}</span>
-                        <button onClick={() => add(product, 1)} className="grid h-9 w-9 place-items-center rounded-full border border-[#5B1F16]/25" aria-label="More"><Plus size={15} /></button>
-                      </div>
-                      <span className="w-16 text-right font-bold">{inr(qty * product.price)}</span>
-                      <button onClick={() => setCart(c => ({ ...c, [product.name]: 0 }))} className="text-[#B44A1F]" aria-label={`Remove ${product.name}`}><Trash2 size={17} /></button>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex justify-between border-t border-[#5B1F16]/15 pt-4 text-lg font-bold"><span>Total</span><span>{inr(cartTotal)}</span></div>
-                <p className="mt-1 text-sm text-[#6B4A38]">{t('shippingNote', lang)}</p>
-                <a href={waLink(orderMsg())} target="_blank" rel="noreferrer" className="mt-5 flex h-[52px] items-center justify-center gap-2 rounded-full bg-[#3F6B35] text-[16px] font-bold text-white"><MessageCircle size={20} /> {t('sendOrder', lang)}</a>
-              </>
-            )}
-          </div>
+            <div className="flex-1 overflow-y-auto px-5 py-4">
+              {cartItems.length === 0 ? <p className="text-[16px] text-[#571C14]/70">Nothing added yet. Pick items from the price list.</p> :
+                cartItems.map(({ product, qty }) => (
+                  <div key={product.name} className="flex items-center gap-3 border-b border-[#571C14]/12 py-3.5">
+                    <div className="min-w-0 flex-1"><p className="font-bold leading-tight">{product.name}</p><p className="text-sm text-[#571C14]/65">{inr(product.price)}{product.perKg ? ' / kg' : ''}</p></div>
+                    <div className="flex items-center border-2 border-[#571C14] rounded-[3px]">
+                      <button onClick={() => add(product, -1)} className="grid h-9 w-9 place-items-center" aria-label={`Remove one ${product.name}`}><Minus size={16} /></button>
+                      <span className="w-7 text-center font-extrabold">{qty}</span>
+                      <button onClick={() => add(product)} className="grid h-9 w-9 place-items-center" aria-label={`Add one ${product.name}`}><Plus size={16} /></button>
+                    </div>
+                    <p className="w-16 text-right font-extrabold">{inr(qty * product.price)}</p>
+                  </div>
+                ))}
+            </div>
+            <div className="border-t-2 border-[#571C14] px-5 py-5">
+              <p className="flex justify-between text-[18px] font-extrabold"><span>Total</span><span>{inr(cartTotal)}</span></p>
+              <p className="mt-1 text-sm text-[#571C14]/70">{t('shippingNote', lang)}</p>
+              <a href={cartItems.length ? waLink(orderMsg) : undefined} target="_blank" rel="noreferrer" aria-disabled={!cartItems.length}
+                className={`mt-4 flex h-[52px] items-center justify-center gap-2 rounded-[3px] text-[15px] font-extrabold uppercase tracking-wider text-white ${cartItems.length ? 'bg-[#2F5D3A]' : 'pointer-events-none bg-[#571C14]/30'}`}>
+                <MessageCircle size={19} /> {t('sendOrder', lang)}</a>
+            </div>
+          </aside>
         </div>
       )}
     </div>
   )
 }
 
-function ProductCard({ p, lang, add, qty }: { p: Product; lang: Lang; add: (p: Product) => void; qty: number }) {
-  const cat = CATS.find(c => c.id === p.cat)!
+function LedgerRow({ p, add, cart }: { p: Product; add: Ctx['add']; cart: Ctx['cart'] }) {
+  const qty = cart[p.name] || 0
   return (
-    <article className="rv group flex flex-col rounded-[20px] border border-[#5B1F16]/12 bg-[#FFFBF2] p-5 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(91,31,22,0.13)]">
-      <span className="w-fit rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white" style={{ background: cat.color }}>{lang === 'te' ? cat.te : lang === 'kn' ? cat.kn : cat.en}</span>
-      <h3 className="font-display mt-3 text-[20px] font-bold leading-snug text-[#3D130C]">{p.name}</h3>
-      <div className="mt-auto flex items-end justify-between gap-3 pt-4">
-        <p className="font-display text-[24px] font-bold text-[#B44A1F]">{inr(p.price)}<span className="text-sm font-semibold text-[#6B4A38]">{p.perKg ? ' / kg' : ''}</span></p>
-        <button onClick={() => add(p)} className={`flex h-11 items-center gap-1.5 rounded-full px-4 font-bold transition ${qty ? 'bg-[#3F6B35] text-white' : 'bg-[#5B1F16] text-[#FFE9C7] hover:bg-[#B44A1F]'}`}>
-          {qty ? <><Check size={17} /> {qty}</> : <><Plus size={17} /> {t('add', lang)}</>}
-        </button>
-      </div>
-    </article>
+    <div className="flex items-baseline py-[11px]">
+      <span className="text-[17px] font-semibold leading-snug">{p.name}</span>
+      <span className="ledger-dots" aria-hidden />
+      <span className="whitespace-nowrap text-[17px] font-extrabold text-[#571C14]">{inr(p.price)}{p.perKg && <span className="text-[13px] font-bold text-[#B44A22]"> /kg</span>}</span>
+      {qty === 0 ? (
+        <button onClick={() => add(p)} className="ml-3 grid h-9 w-9 shrink-0 translate-y-1 place-items-center self-center rounded-[3px] border-2 border-[#571C14] text-[#571C14] transition hover:bg-[#571C14] hover:text-[#FBF3E2]" aria-label={`Add ${p.name}`}><Plus size={17} /></button>
+      ) : (
+        <span className="ml-3 flex shrink-0 translate-y-1 items-center self-center rounded-[3px] bg-[#571C14] text-[#FBF3E2]">
+          <button onClick={() => add(p, -1)} className="grid h-9 w-8 place-items-center" aria-label={`Remove one ${p.name}`}><Minus size={15} /></button>
+          <span className="w-6 text-center text-sm font-extrabold">{qty}</span>
+          <button onClick={() => add(p)} className="grid h-9 w-8 place-items-center" aria-label={`Add one ${p.name}`}><Plus size={15} /></button>
+        </span>
+      )}
+    </div>
   )
 }
 
-function Home({ lang, go, add, cart }: { lang: Lang; go: (p: Page, c?: Cat) => void; add: (p: Product) => void; cart: Record<string, number> }) {
-  const featured = ['Bondhi Laddu', 'Sp. Arisilu (Pure Ghee)', 'Chicken Pickle', 'Kaju Chikki', 'Chethi Chakkalu', 'Karivepaku Karam'].map(n => PRODUCTS.find(p => p.name === n)!)
+function Home({ lang, go, add, cart }: Ctx) {
+  const featured = ['Bondhi Laddu', 'Sp. Arisilu (Pure Ghee)', 'Kaju Chikki', 'Madatha Kaja', 'Chakkidalu', 'Karaposa', 'Ribbon Pakodi', 'Kara Boondi', 'Chicken Pickle', 'Gongura Pickle', 'Mango Pickle', 'Nalla Karam'].map(n => PRODUCTS.find(p => p.name === n)!)
+  const marquee = PRODUCTS.map(p => p.name)
   return (
     <>
-      <section className="pattern-bg overflow-hidden">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-16">
-          <div>
-            <p className="rv inline-flex items-center gap-2 rounded-full border border-[#B44A1F]/35 bg-white/60 px-3.5 py-1.5 text-[13px] font-bold text-[#9A3412]"><ShieldCheck size={15} /> FSSAI Lic. No. {FSSAI} · {t('open247', lang)}</p>
-            <h1 className="font-display rv mt-5 text-[44px] font-black leading-[1.04] text-[#3D130C] sm:text-[62px] lg:text-[72px]">{t('heroTitle', lang)}</h1>
-            <p className="rv mt-5 max-w-xl text-[18px] leading-relaxed text-[#5C3A2A]">{t('heroSub', lang)}</p>
-            <div className="rv mt-8 flex flex-wrap gap-3">
-              <a href={waLink('Hello Balaji Homefoods, I would like to order.')} target="_blank" rel="noreferrer" className="flex h-[54px] items-center gap-2 rounded-full bg-[#3F6B35] px-7 text-[16px] font-bold text-white shadow-[0_10px_24px_rgba(63,107,53,0.35)]"><MessageCircle size={20} /> {t('orderWa', lang)}</a>
-              <button onClick={() => go('products')} className="flex h-[54px] items-center gap-2 rounded-full bg-[#5B1F16] px-7 text-[16px] font-bold text-[#FFE9C7]">{t('viewProducts', lang)} <span className="grid h-7 w-7 place-items-center rounded-full bg-[#D99A2B] text-[#2B160E]"><ArrowRight size={16} /></span></button>
-            </div>
-            <dl className="rv mt-10 grid max-w-lg grid-cols-3 divide-x divide-[#5B1F16]/15">
-              {[['37', 'items listed'], ['4', 'categories'], ['24/7', 'order time']].map(([n, l]) => (
-                <div key={l} className="px-4 first:pl-0"><dt className="sr-only">{l}</dt><dd className="font-display text-3xl font-black text-[#B44A1F]">{n}</dd><dd className="text-[13px] font-semibold text-[#6B4A38]">{l}</dd></div>
-              ))}
-            </dl>
+      <section className="grid lg:grid-cols-[1.05fr_1fr]">
+        <div className="order-2 flex flex-col justify-center bg-[#571C14] px-5 py-12 text-[#FBF3E2] sm:px-10 lg:order-1 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+1rem))]">
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.28em] text-[#E8B54D]">Andhra Home Foods · Open 24/7</p>
+          <h1 className="font-display mt-5 text-[44px] leading-[1.08] sm:text-[58px] xl:text-[68px]">Bondhi laddu.<br />Gongura pickle.<br /><span className="text-[#E8B54D]">Hot rice, ghee.</span></h1>
+          <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed text-[#FBF3E2]/88">{t('heroSub', lang)}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={waLink('Hello Balaji Homefoods, I would like to order.')} target="_blank" rel="noreferrer" className="flex h-[52px] items-center gap-2.5 rounded-[3px] bg-[#2F5D3A] px-6 text-[14px] font-extrabold uppercase tracking-[0.12em] text-white"><MessageCircle size={19} /> {t('orderWa', lang)}</a>
+            <button onClick={() => go('products')} className="flex h-[52px] items-center gap-2.5 rounded-[3px] border-2 border-[#FBF3E2]/70 px-6 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#FBF3E2] hover:bg-[#FBF3E2] hover:text-[#571C14]">{t('viewProducts', lang)} <ArrowRight size={18} /></button>
           </div>
-          <div className="rv relative mx-auto w-full max-w-[520px]">
-            <div className="overflow-hidden rounded-t-[999px] rounded-b-[28px] border-[6px] border-[#5B1F16] shadow-[0_28px_60px_rgba(61,19,12,0.28)]">
-              <img src="/media/logo.webp" alt="Balaji Home Foods and Caterers — Andhra Home Foods" width={900} height={844} className="aspect-[15/14] w-full object-cover" fetchPriority="high" />
-            </div>
-            <div className="spin-slow absolute -left-3 top-8 grid h-24 w-24 place-items-center rounded-full bg-[#D99A2B] text-center text-[11px] font-black uppercase leading-tight text-[#3D130C] shadow-lg sm:-left-8">Andhra<br />Home<br />Foods</div>
-            <div className="absolute -bottom-5 left-1/2 w-[92%] -translate-x-1/2 rounded-2xl bg-[#3D130C] px-5 py-4 text-center text-[#FFE9C7] shadow-xl">
-              <p className="font-display text-lg font-bold">Sweets · Hots · Pickles · Podies</p>
-              <p className="text-sm text-[#F5DFC0]/85">Everything Andhra taste and spices</p>
-            </div>
-          </div>
+          <p className="mt-8 border-t border-[#FBF3E2]/20 pt-5 text-[15px] font-semibold text-[#FBF3E2]/80">
+            37 items on the list · Sweets from ₹400 · Pickles ₹500 · FSSAI {FSSAI}
+          </p>
+        </div>
+        <div className="img-zoom order-1 overflow-hidden lg:order-2">
+          <img src="/media/food/hero-laddu.webp" alt="Hands holding a plate of laddu" width={900} height={1350} fetchPriority="high" className="h-[46vh] w-full object-cover object-[50%_38%] lg:h-full lg:min-h-[640px]" />
         </div>
       </section>
 
-      <div className="overflow-hidden bg-[#B44A1F] py-3 text-[#FFF1D6]" aria-hidden="true">
-        <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-lg font-bold">
-          {[0, 1].map(i => <span key={i} className="flex gap-8">{['Bondhi Laddu', 'Arisilu', 'Gongura Pickle', 'Chethi Chakkalu', 'Nalla Karam', 'Kaju Chikki', 'Chicken Pickle', 'Madatha Kaja'].map(x => <span key={x}>{x} ✦</span>)}</span>)}
+      <div className="overflow-hidden bg-[#C99A2B] py-2.5" aria-hidden>
+        <div className="marquee flex w-max whitespace-nowrap">
+          {[0, 1].map(k => <span key={k} className="font-display text-[17px] text-[#2E0D0B]">{marquee.map(n => `${n}  ✦  `).join('')}</span>)}
         </div>
       </div>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 lg:py-20">
+      <section className="mx-auto max-w-[1240px] px-4 py-16 lg:py-24">
         <div className="rv flex flex-wrap items-end justify-between gap-4">
-          <div><h2 className="font-display text-4xl font-black text-[#3D130C] sm:text-5xl">Four shelves, one kitchen</h2><p className="mt-2 text-[17px] text-[#6B4A38]">Pick a category, add items, send the order on WhatsApp.</p></div>
-          <button onClick={() => go('products')} className="inline-flex items-center gap-1.5 font-bold text-[#B44A1F]">All 37 items <ArrowUpRight size={18} /></button>
+          <h2 className="font-display text-[38px] leading-tight text-[#571C14] sm:text-[48px]">Four shelves,<br />one kitchen.</h2>
+          <button onClick={() => go('products')} className="mb-2 inline-flex items-center gap-2 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#B44A22]">Full price list <ArrowRight size={17} /></button>
         </div>
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATS.map((c, i) => {
             const items = PRODUCTS.filter(p => p.cat === c.id)
             return (
-              <button key={c.id} onClick={() => go('products', c.id)} className="rv group rounded-[24px] p-6 text-left text-white transition hover:-translate-y-1" style={{ background: c.color }}>
-                <span className="font-display text-5xl font-black opacity-35">0{i + 1}</span>
-                <h3 className="font-display mt-6 text-[28px] font-bold">{lang === 'te' ? c.te : lang === 'kn' ? c.kn : c.en}</h3>
-                <p className="mt-2 min-h-[66px] text-[15px] leading-relaxed text-white/88">{c.blurb}</p>
-                <p className="mt-4 flex items-center justify-between font-bold"><span>{items.length} items · from {inr(Math.min(...items.map(x => x.price)))}</span><span className="grid h-9 w-9 place-items-center rounded-full bg-white/20 transition group-hover:bg-white group-hover:text-[#3D130C]"><ArrowRight size={17} /></span></p>
+              <button key={c.id} onClick={() => go('products', c.id)} className={`rv img-zoom group relative block overflow-hidden rounded-[3px] text-left ${i % 2 ? 'lg:mt-10' : ''}`}>
+                <img src={CAT_IMG[c.id]} alt={`${c.en} at Balaji Homefoods`} width={900} height={1100} loading="lazy" className="h-[380px] w-full object-cover lg:h-[440px]" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2E0D0B]/92 via-[#2E0D0B]/55 to-transparent p-5 pt-16 text-[#FBF3E2]">
+                  <span className="font-display block text-[30px] leading-none">{lang === 'en' ? c.en : lang === 'te' ? c.te : c.kn}</span>
+                  <span className="mt-2 block text-[14.5px] leading-snug text-[#FBF3E2]/85">{CAT_LINE[c.id]}</span>
+                  <span className="mt-3 block text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#E8B54D]">{items.length} items · from {inr(Math.min(...items.map(p => p.price)))}</span>
+                </span>
               </button>
             )
           })}
         </div>
       </section>
 
-      <section className="bg-[#F7E8CF]/70">
-        <div className="mx-auto max-w-7xl px-4 py-16 lg:py-20">
-          <h2 className="font-display rv text-4xl font-black text-[#3D130C] sm:text-5xl">From the Balaji list</h2>
-          <p className="rv mt-2 text-[17px] text-[#6B4A38]">Prices exactly as shared by Balaji. {t('shippingNote', lang)}</p>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map(p => <ProductCard key={p.name} p={p} lang={lang} add={add} qty={cart[p.name] || 0} />)}
+      <section className="bg-[#FFF9EE] border-y-2 border-[#571C14]/12">
+        <div className="mx-auto max-w-[1240px] px-4 py-16 lg:py-24">
+          <div className="rv grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <div>
+              <h2 className="font-display text-[38px] leading-tight text-[#571C14] sm:text-[48px]">From the<br />price list.</h2>
+              <p className="mt-4 max-w-[320px] text-[16.5px] leading-relaxed text-[#571C14]/75">Tap + to build your order, then send it on WhatsApp. {t('shippingNote', lang)}</p>
+              <img src="/media/food/sweets-box.webp" alt="Box of laddu" width={900} height={600} loading="lazy" className="mt-8 hidden w-full rounded-[3px] object-cover lg:block" />
+            </div>
+            <div className="grid gap-x-12 md:grid-cols-2">
+              {featured.map(p => <LedgerRow key={p.name} p={p} add={add} cart={cart} />)}
+            </div>
           </div>
-          <div className="rv mt-9 text-center"><button onClick={() => go('products')} className="h-[52px] rounded-full bg-[#5B1F16] px-8 font-bold text-[#FFE9C7]">See full price list</button></div>
+          <div className="rv mt-10 flex flex-wrap gap-3">
+            <button onClick={() => go('products')} className="flex h-[52px] items-center gap-2.5 rounded-[3px] bg-[#571C14] px-6 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#FBF3E2]">See all 37 items <ArrowRight size={18} /></button>
+            <a href={`tel:+91${PHONE}`} className="flex h-[52px] items-center gap-2.5 rounded-[3px] border-2 border-[#571C14] px-6 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#571C14]"><Phone size={18} /> Call {PHONE}</a>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 lg:grid-cols-2 lg:py-20">
-        <div className="rv overflow-hidden rounded-[28px] border border-[#5B1F16]/12 shadow-[0_20px_44px_rgba(61,19,12,0.16)]">
-          <video src="/media/order.mp4" poster="/media/pot-poster.webp" autoPlay muted loop playsInline className="aspect-video w-full object-cover" aria-label="Ordering by phone animation from Balaji Homefoods" />
-        </div>
-        <div>
-          <h2 className="font-display rv text-4xl font-black text-[#3D130C] sm:text-5xl">Ordering is one message</h2>
-          <ol className="mt-8 space-y-5">
-            {[['Choose your items', 'Add sweets, hots, pickles and podies from the price list.'], ['Send on WhatsApp', 'Your list opens as a ready message to 8310339167. Add your name and address.'], ['Confirm and receive', 'Balaji confirms the order and informs shipping charges after the order.']].map(([h, b], i) => (
-              <li key={h} className="rv flex gap-4"><span className="font-display grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#D99A2B] text-lg font-black text-[#3D130C]">{i + 1}</span><span><strong className="font-display text-xl text-[#3D130C]">{h}</strong><span className="block text-[#6B4A38]">{b}</span></span></li>
-            ))}
-          </ol>
-          <a href={`tel:+91${PHONE}`} className="rv mt-8 inline-flex h-[52px] items-center gap-2 rounded-full border-2 border-[#5B1F16] px-7 font-bold text-[#5B1F16]"><Phone size={19} /> Call {PHONE}</a>
+      <section className="mx-auto max-w-[1240px] px-4 py-16 lg:py-24">
+        <h2 className="rv font-display text-[38px] text-[#571C14] sm:text-[48px]">How ordering works</h2>
+        <div className="mt-10 grid gap-0 md:grid-cols-3">
+          {[
+            ['01', 'Send your list', 'Add items here, or message the names straight on WhatsApp. Call any time — open 24/7.'],
+            ['02', 'Confirm weight & shipping', 'Pack sizes and shipping charges are confirmed with you after the order, before dispatch.'],
+            ['03', 'Food reaches home', 'Sweets for the festival shelf, hots for tea time, pickle and podi for hot rice and ghee.'],
+          ].map(([n, h, b]) => (
+            <div key={n} className="rv border-t-[3px] border-[#571C14] py-7 pr-8 md:border-l md:border-t-0 md:pl-8 md:first:border-l-0 md:first:pl-0">
+              <p className="font-display text-[40px] text-[#B44A22]">{n}</p>
+              <h3 className="mt-2 text-[20px] font-extrabold text-[#571C14]">{h}</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-[#571C14]/75">{b}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="bg-[#5B1F16] text-[#FFE9C7]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 lg:grid-cols-[1.2fr_0.8fr]">
+      <section className="relative overflow-hidden">
+        <img src="/media/food/catering.webp" alt="South Indian meal served on a banana leaf" width={1000} height={1393} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
+        <div className="absolute inset-0 bg-[#1E4028]/78" />
+        <div className="relative mx-auto max-w-[1240px] px-4 py-20 text-[#FBF3E2] lg:py-28">
+          <p className="rv text-[12px] font-extrabold uppercase tracking-[0.28em] text-[#E8B54D]">Balaji Caterers</p>
+          <h2 className="rv font-display mt-4 max-w-[640px] text-[40px] leading-[1.12] sm:text-[56px]">A function at home?<br />We cook for the crowd.</h2>
+          <p className="rv mt-5 max-w-[520px] text-[18px] leading-relaxed text-[#FBF3E2]/88">Tell us the date, guests and venue. Menu and pricing are discussed with you directly — nothing is fixed without your word.</p>
+          <button onClick={() => go('caterers')} className="rv mt-8 flex h-[52px] items-center gap-2.5 rounded-[3px] bg-[#C99A2B] px-6 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#2E0D0B]">Ask about catering <ArrowRight size={18} /></button>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1240px] px-4 py-16 lg:py-24">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="rv img-zoom overflow-hidden rounded-[3px]"><img src="/media/food/podies.webp" alt="Bowls of ground spices and karam podies" width={1000} height={667} loading="lazy" className="h-[340px] w-full object-cover lg:h-[440px]" /></div>
           <div className="rv">
-            <h2 className="font-display text-4xl font-black text-white sm:text-5xl">Catering for your function</h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#F5DFC0]/90">Balaji Homefoods and Caterers — home food taste for gatherings, functions and celebrations. Tell us the date, place and guest count, and we will talk through the menu.</p>
-            <button onClick={() => go('caterers')} className="mt-7 flex h-[52px] items-center gap-2 rounded-full bg-[#D99A2B] px-7 font-bold text-[#3D130C]">Plan catering <ArrowRight size={18} /></button>
+            <h2 className="font-display text-[38px] leading-tight text-[#571C14] sm:text-[48px]">Andhra taste,<br />made like home.</h2>
+            <p className="mt-5 text-[17.5px] leading-relaxed text-[#571C14]/80">Balaji Homefoods and Caterers makes the foods Andhra homes keep ready — laddu and arisilu for festivals, chakkalu and pakodi for evenings, pickles that carry a whole meal, and karam podies for hot rice with ghee. Hygienic, tasty, and priced on the list for everyone to see.</p>
+            <ul className="mt-6 space-y-3 text-[16.5px] font-semibold text-[#571C14]">
+              {['Prices printed openly — 37 items, no surprises', `FSSAI Lic. No. ${FSSAI}`, 'English, Telugu and Kannada — order in your language'].map(s => <li key={s} className="flex gap-3"><Check size={20} className="mt-0.5 shrink-0 text-[#2F5D3A]" /> {s}</li>)}
+            </ul>
+            <button onClick={() => go('about')} className="mt-8 inline-flex items-center gap-2 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#B44A22]">About Balaji <ArrowRight size={17} /></button>
           </div>
-          <video src="/media/pot.mp4" poster="/media/pot-poster.webp" autoPlay muted loop playsInline className="rv aspect-video w-full rounded-[24px] object-cover" aria-label="Clay pot cooking animation from Balaji Homefoods" />
         </div>
       </section>
+
       <Faq lang={lang} />
+      <FinalCta />
     </>
   )
 }
 
 function Faq({ lang }: { lang: Lang }) {
   const faqs: [string, string][] = [
-    ['How do I order?', `Add items on the Products page and send the list on WhatsApp, or call ${PHONE}. We are open 24/7.`],
-    ['What are the shipping charges?', 'Shipping charges will be informed after the order, based on your delivery place.'],
-    ['Are prices per kg?', 'Items marked /kg are priced per kilogram. For other items, confirm the pack size on WhatsApp before ordering — prices on this site are exactly as shared by Balaji.'],
-    ['Do you take catering orders?', 'Yes — Balaji Homefoods and Caterers. Share your event date, venue and guest count on the Caterers page or WhatsApp.'],
-    ['Where can I see new items?', `Follow @${INSTA} on Instagram for updates from the kitchen.`],
+    ['How do I order?', `Add items on this site and send the list on WhatsApp, or call ${PHONE}. We are open 24/7.`],
+    ['What are the shipping charges?', 'Shipping charges will be informed after the order — confirmed with you before dispatch.'],
+    ['Prices are per kg or per pack?', 'Bondhi Laddu, Gavvalu and Chicken Pickle are priced per kg. For other items, pack size is confirmed on WhatsApp when you order.'],
+    ['Do you take catering orders?', 'Yes. Share your event date, guest count and venue on the Caterers page or WhatsApp, and the menu is discussed directly.'],
   ]
-  const [open, setOpen] = useState(0)
   return (
-    <section className="mx-auto max-w-4xl px-4 py-16 lg:py-20">
-      <h2 className="font-display rv text-center text-4xl font-black text-[#3D130C]">Before you order</h2>
-      <div className="mt-9 space-y-3">
-        {faqs.map(([q, a], i) => (
-          <div key={q} className="rv overflow-hidden rounded-2xl border border-[#5B1F16]/12 bg-[#FFFBF2]">
-            <button onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left font-bold text-[#3D130C]" aria-expanded={open === i}>{q}<ChevronDown size={19} className={`shrink-0 transition ${open === i ? 'rotate-180' : ''}`} /></button>
-            {open === i && <p className="px-5 pb-5 leading-relaxed text-[#6B4A38]">{a}</p>}
-          </div>
-        ))}
-      </div>
-      <p className="sr-only">{t('shippingNote', lang)}</p>
-    </section>
-  )
-}
-
-function PageHero({ title, sub }: { title: string; sub: string }) {
-  return (
-    <section className="pattern-bg">
-      <div className="mx-auto max-w-7xl px-4 pb-12 pt-12 lg:pt-16">
-        <h1 className="font-display rv max-w-3xl text-[42px] font-black leading-[1.05] text-[#3D130C] sm:text-[58px]">{title}</h1>
-        <p className="rv mt-4 max-w-2xl text-[18px] leading-relaxed text-[#5C3A2A]">{sub}</p>
-      </div>
-    </section>
-  )
-}
-
-function About({ lang, go }: { lang: Lang; go: (p: Page) => void }) {
-  return (
-    <>
-      <PageHero title="Welcome to Balaji Homefoods and Caterers" sub="We serve Andhra taste in all home foods — with quality, hygiene and the best taste. Sweets, hots, pickles and podies: four categories, everything Andhra taste and spices." />
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 lg:grid-cols-2">
-        <img src="/media/logo.webp" alt="Balaji Home Foods and Caterers logo with Andhra home foods" width={900} height={844} className="rv w-full rounded-[28px] border border-[#5B1F16]/12 object-cover shadow-[0_20px_44px_rgba(61,19,12,0.16)]" />
-        <div>
-          <h2 className="font-display rv text-4xl font-black text-[#3D130C]">Hygienic and tasty, like home</h2>
-          <p className="rv mt-4 text-[17px] leading-relaxed text-[#5C3A2A]">“Thank you for choosing Balaji Homefoods and Caterers. Glad to see you searching for home foods — we are here to convey our hygienic and tasty home foods ahead. Let me know what you would like to have.”</p>
-          <ul className="mt-7 space-y-4">
-            {[['Andhra taste and spices', 'Bondhi laddu to gongura pickle — recipes from the Andhra home kitchen.'], ['Four categories, 37 items', 'Sweets, hot items, pickles and podies with clear prices.'], ['Home foods and catering', 'Daily orders on WhatsApp, and catering for functions. Open 24/7.'], [`FSSAI Lic. No. ${FSSAI}`, 'Licence number shown on our logo and across this site.']].map(([h, b]) => (
-              <li key={h} className="rv flex gap-3"><span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#3F6B35] text-white"><Check size={16} /></span><span><strong className="font-display text-lg text-[#3D130C]">{h}</strong><span className="block text-[#6B4A38]">{b}</span></span></li>
-            ))}
-          </ul>
-          <div className="rv mt-8 flex flex-wrap gap-3">
-            <button onClick={() => go('products')} className="h-[52px] rounded-full bg-[#5B1F16] px-7 font-bold text-[#FFE9C7]">{t('viewProducts', lang)}</button>
-            <a href={waLink('Hello Balaji Homefoods, I would like to know more.')} target="_blank" rel="noreferrer" className="flex h-[52px] items-center gap-2 rounded-full bg-[#3F6B35] px-7 font-bold text-white"><MessageCircle size={19} /> WhatsApp</a>
-          </div>
+    <section className="border-t-2 border-[#571C14]/12 bg-[#FFF9EE]">
+      <div className="mx-auto max-w-[880px] px-4 py-16 lg:py-20">
+        <h2 className="rv font-display text-[36px] text-[#571C14] sm:text-[44px]">Before you order</h2>
+        <div className="mt-8">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="rv group border-b border-[#571C14]/15 py-5">
+              <summary className="cursor-pointer list-none text-[18px] font-extrabold text-[#571C14] marker:hidden">{q}<span className="float-right text-[#B44A22] group-open:rotate-45 transition-transform inline-block"><Plus size={20} /></span></summary>
+              <p className="mt-2.5 max-w-[680px] text-[16.5px] leading-relaxed text-[#571C14]/78">{a}</p>
+            </details>
+          ))}
         </div>
-      </section>
-      <section className="bg-[#F7E8CF]/70"><div className="mx-auto max-w-7xl px-4 py-14">
-        <video src="/media/pot.mp4" poster="/media/pot-poster.webp" autoPlay muted loop playsInline className="rv mx-auto aspect-video w-full max-w-3xl rounded-[28px] object-cover" aria-label="Clay pot cooking animation" />
-        <p className="rv mt-4 text-center text-[#6B4A38]">From our kitchen to your home.</p>
-      </div></section>
-    </>
+        <p className="sr-only">{lang}</p>
+      </div>
+    </section>
   )
 }
 
-function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: { lang: Lang; add: (p: Product) => void; cart: Record<string, number>; catFilter: Cat | 'all'; setCatFilter: (c: Cat | 'all') => void; openCart: () => void }) {
+function FinalCta() {
+  return (
+    <section className="bg-[#571C14] text-center text-[#FBF3E2]">
+      <div className="mx-auto max-w-[900px] px-4 py-16 lg:py-24">
+        <p className="rv text-[12px] font-extrabold uppercase tracking-[0.28em] text-[#E8B54D]">Order any time · Open 24/7</p>
+        <a href={`tel:+91${PHONE}`} className="rv font-display mt-4 block text-[46px] leading-none text-white sm:text-[72px]">{PHONE}</a>
+        <div className="rv mt-9 flex flex-wrap justify-center gap-3">
+          <a href={waLink('Hello Balaji Homefoods, I would like to order.')} target="_blank" rel="noreferrer" className="flex h-[52px] items-center gap-2.5 rounded-[3px] bg-[#2F5D3A] px-7 text-[14px] font-extrabold uppercase tracking-[0.12em] text-white"><MessageCircle size={19} /> Order on WhatsApp</a>
+          <a href={`tel:+91${PHONE}`} className="flex h-[52px] items-center gap-2.5 rounded-[3px] border-2 border-[#FBF3E2]/70 px-7 text-[14px] font-extrabold uppercase tracking-[0.12em]"><Phone size={18} /> Call now</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function PageHead({ title, line, img, alt }: { title: string; line: string; img: string; alt: string }) {
+  return (
+    <section className="grid bg-[#571C14] text-[#FBF3E2] lg:grid-cols-[1.1fr_1fr]">
+      <div className="flex flex-col justify-center px-5 py-12 sm:px-10 lg:py-16 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+1rem))]">
+        <h1 className="font-display text-[42px] leading-[1.1] sm:text-[56px]">{title}</h1>
+        <p className="mt-4 max-w-[520px] text-[17.5px] leading-relaxed text-[#FBF3E2]/88">{line}</p>
+      </div>
+      <img src={img} alt={alt} width={1000} height={800} className="h-[260px] w-full object-cover lg:h-full lg:min-h-[360px]" />
+    </section>
+  )
+}
+
+function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & { catFilter: Cat | 'all'; setCatFilter: (c: Cat | 'all') => void; openCart: () => void }) {
   const [q, setQ] = useState('')
-  const list = useMemo(() => PRODUCTS.filter(p => (catFilter === 'all' || p.cat === catFilter) && p.name.toLowerCase().includes(q.toLowerCase())), [catFilter, q])
+  const shown = useMemo(() => CATS.filter(c => catFilter === 'all' || c.id === catFilter)
+    .map(c => ({ c, items: PRODUCTS.filter(p => p.cat === c.id && p.name.toLowerCase().includes(q.toLowerCase())) }))
+    .filter(g => g.items.length), [catFilter, q])
   const count = Object.values(cart).reduce((a, b) => a + b, 0)
   return (
     <>
-      <PageHero title="Products & price list" sub={`37 items across sweets, hot items, pickles and podies. Prices exactly as shared by Balaji. ${t('shippingNote', lang)}`} />
-      <section className="mx-auto max-w-7xl px-4 pb-20">
-        <div className="rv flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Category filter">
-            <button onClick={() => setCatFilter('all')} className={`h-11 rounded-full px-5 font-bold ${catFilter === 'all' ? 'bg-[#5B1F16] text-[#FFE9C7]' : 'border border-[#5B1F16]/25 text-[#5B1F16]'}`}>All ({PRODUCTS.length})</button>
-            {CATS.map(c => <button key={c.id} onClick={() => setCatFilter(c.id)} className="h-11 rounded-full px-5 font-bold text-white" style={{ background: catFilter === c.id ? c.color : 'transparent', color: catFilter === c.id ? '#fff' : c.color, border: `2px solid ${c.color}` }}>{lang === 'te' ? c.te : lang === 'kn' ? c.kn : c.en} ({PRODUCTS.filter(p => p.cat === c.id).length})</button>)}
-          </div>
-          <label className="flex h-12 items-center gap-2 rounded-full border border-[#5B1F16]/25 bg-[#FFFBF2] px-4 lg:w-72">
-            <Search size={18} className="shrink-0 text-[#6B4A38]" />
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search laddu, pickle, karam…" className="w-full bg-transparent outline-none placeholder:text-[#6B4A38]/70" aria-label="Search products" />
+      <PageHead title={t('products', lang)} line="All 37 items with prices, exactly as the kitchen lists them. Add what you want and send the order on WhatsApp." img="/media/food/laddu-pile.webp" alt="A large tray of laddu" />
+      <div className="sticky top-[78px] z-30 border-b-2 border-[#571C14]/12 bg-[#FBF3E2]/97 backdrop-blur">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-2 px-4 py-3">
+          {(['all', ...CATS.map(c => c.id)] as (Cat | 'all')[]).map(id => (
+            <button key={id} onClick={() => setCatFilter(id)} className={`h-11 rounded-[3px] px-4 text-[13.5px] font-extrabold uppercase tracking-[0.08em] ${catFilter === id ? 'bg-[#571C14] text-[#FBF3E2]' : 'border-2 border-[#571C14]/25 text-[#571C14]'}`}>
+              {id === 'all' ? 'All 37' : CATS.find(c => c.id === id)![lang === 'en' ? 'en' : lang]}
+            </button>
+          ))}
+          <label className="ml-auto flex h-11 items-center gap-2 rounded-[3px] border-2 border-[#571C14]/25 bg-[#FFF9EE] px-3">
+            <Search size={17} className="text-[#571C14]/60" />
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search laddu, pickle…" className="w-[150px] bg-transparent text-[15px] font-semibold outline-none placeholder:text-[#571C14]/45 sm:w-[190px]" aria-label="Search products" />
           </label>
+          {count > 0 && <button onClick={openCart} className="flex h-11 items-center gap-2 rounded-[3px] bg-[#2F5D3A] px-4 text-[13.5px] font-extrabold uppercase tracking-[0.08em] text-white"><ShoppingBasket size={17} /> Order ({count})</button>}
         </div>
-        {list.length === 0 ? <p className="py-16 text-center text-lg text-[#6B4A38]">No item matches “{q}”. Try another name, or ask on WhatsApp.</p> : (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {list.map(p => <ProductCard key={p.name} p={p} lang={lang} add={add} qty={cart[p.name] || 0} />)}
-          </div>
-        )}
-        <p className="rv mt-8 rounded-2xl bg-[#F7E8CF] px-5 py-4 text-[15px] text-[#5C3A2A]">Items marked <strong>/kg</strong> are priced per kilogram. For other items, confirm pack size on WhatsApp. {t('shippingNote', lang)}</p>
-        {count > 0 && <button onClick={openCart} className="fixed bottom-24 right-4 z-40 flex h-[54px] items-center gap-2 rounded-full bg-[#3F6B35] px-6 font-bold text-white shadow-xl sm:bottom-6"><ShoppingBasket size={20} /> {t('yourOrder', lang)} ({count})</button>}
-      </section>
+      </div>
+      <div className="mx-auto max-w-[1240px] px-4 py-12 lg:py-16">
+        {shown.length === 0 && <p className="py-10 text-center text-[18px] font-semibold text-[#571C14]/70">No item matches “{q}”. Call {PHONE} and ask — the kitchen may still make it.</p>}
+        {shown.map(({ c, items }, gi) => (
+          <section key={c.id} className={`grid gap-8 py-10 first:pt-0 lg:grid-cols-[380px_1fr] lg:gap-14 ${gi > 0 ? 'border-t-2 border-[#571C14]/12' : ''}`}>
+            <div className="rv">
+              <div className="img-zoom overflow-hidden rounded-[3px]"><img src={CAT_IMG[c.id]} alt={`${c.en} at Balaji Homefoods`} width={900} height={1100} loading="lazy" className="h-[280px] w-full object-cover lg:h-[420px]" /></div>
+              <h2 className="font-display mt-5 text-[36px] leading-none text-[#571C14]">{lang === 'en' ? c.en : lang === 'te' ? c.te : c.kn}</h2>
+              <p className="mt-2.5 text-[16px] leading-relaxed text-[#571C14]/75">{CAT_LINE[c.id]}</p>
+              <p className="mt-2 text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#B44A22]">{items.length} items · from {inr(Math.min(...items.map(p => p.price)))}</p>
+            </div>
+            <div className="rv grid content-start gap-x-12 md:grid-cols-2">
+              {items.map(p => <LedgerRow key={p.name} p={p} add={add} cart={cart} />)}
+            </div>
+          </section>
+        ))}
+        <p className="mt-6 border-t-2 border-[#571C14]/12 pt-6 text-[15.5px] font-semibold text-[#571C14]/75">{t('shippingNote', lang)} Pack size for items not marked /kg is confirmed on WhatsApp.</p>
+      </div>
+      <FinalCta />
     </>
   )
 }
 
-function Caterers({ lang }: { lang: Lang }) {
-  const [f, setF] = useState({ name: '', phone: '', event: 'Wedding / Reception', date: '', guests: '', venue: '', pref: 'Veg', notes: '' })
+function About({ lang, go }: Ctx) {
+  return (
+    <>
+      <PageHead title={t('about', lang)} line="Balaji Homefoods and Caterers — Andhra taste in sweets, hot items, pickles and podies, with catering for functions." img="/media/food/sweet-platter.webp" alt="A platter of Indian sweets" />
+      <section className="mx-auto max-w-[1240px] px-4 py-16 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <div className="rv">
+            <img src="/media/logo.webp" alt="Balaji Home Foods and Caterers logo" width={420} height={420} className="mx-auto w-[min(340px,80vw)] rounded-full object-cover ring-4 ring-[#C99A2B]/60" />
+            <div className="mt-10 grid grid-cols-3 border-y-2 border-[#571C14] py-5 text-center">
+              {[['37', 'items listed'], ['4', 'shelves'], ['24/7', 'open']].map(([n, l]) => (
+                <div key={l}><p className="font-display text-[34px] text-[#571C14]">{n}</p><p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#B44A22]">{l}</p></div>
+              ))}
+            </div>
+          </div>
+          <div className="rv">
+            <h2 className="font-display text-[38px] leading-tight text-[#571C14] sm:text-[48px]">The foods a home<br />keeps ready.</h2>
+            <div className="mt-6 space-y-5 text-[17.5px] leading-relaxed text-[#571C14]/82">
+              <p>Every Andhra home has a shelf that is never empty — laddu and arisilu when guests come, chakkalu and pakodi with evening tea, a pickle jar that can carry plain rice, and karam podi for the days nothing else is ready.</p>
+              <p>Balaji Homefoods makes that shelf for you: 16 sweets, 8 hot items, 9 pickles and 4 podies, priced openly on this site. The same kitchen caters functions through Balaji Caterers.</p>
+              <p>Order in English, Telugu or Kannada, by phone or WhatsApp, at any hour.</p>
+            </div>
+            <ul className="mt-8 space-y-3 text-[16.5px] font-semibold text-[#571C14]">
+              {[`FSSAI Lic. No. ${FSSAI}`, `Call / WhatsApp ${PHONE} — open 24/7`, 'Shipping charges informed after the order'].map(s => <li key={s} className="flex gap-3"><Check size={20} className="mt-0.5 shrink-0 text-[#2F5D3A]" /> {s}</li>)}
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <button onClick={() => go('products')} className="flex h-[52px] items-center gap-2.5 rounded-[3px] bg-[#571C14] px-6 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#FBF3E2]">See the price list <ArrowRight size={18} /></button>
+              <button onClick={() => go('caterers')} className="flex h-[52px] items-center gap-2.5 rounded-[3px] border-2 border-[#571C14] px-6 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#571C14]">Catering enquiry</button>
+            </div>
+          </div>
+        </div>
+        <div className="mt-16 grid gap-4 sm:grid-cols-3">
+          {[['/media/food/chakkalu.webp', 'Chakkalu on a wooden board'], ['/media/food/pickle-jar.webp', 'A jar of mango pickle'], ['/media/food/spices.webp', 'Spices in small bowls']].map(([src, alt]) => (
+            <div key={src} className="rv img-zoom overflow-hidden rounded-[3px]"><img src={src} alt={alt} width={1000} height={700} loading="lazy" className="h-[260px] w-full object-cover" /></div>
+          ))}
+        </div>
+      </section>
+      <FinalCta />
+    </>
+  )
+}
+
+function Caterers({ lang }: Ctx) {
+  const [f, setF] = useState({ name: '', date: '', guests: '', venue: '', type: 'Veg', notes: '' })
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value })
-  const msg = `Hello Balaji Homefoods and Caterers, I need catering.\nName: ${f.name}\nPhone: ${f.phone}\nEvent: ${f.event}\nDate: ${f.date}\nGuests: ${f.guests}\nVenue / area: ${f.venue}\nFood preference: ${f.pref}\nNotes: ${f.notes}`
-  const input = 'h-12 w-full rounded-xl border border-[#5B1F16]/25 bg-[#FFFBF2] px-4 outline-none focus:border-[#B44A1F]'
+  const msg = `Hello Balaji Caterers, I have a catering enquiry.\nName: ${f.name}\nEvent date: ${f.date}\nGuests: ${f.guests}\nVenue: ${f.venue}\nFood: ${f.type}\nNotes: ${f.notes}`
+  const input = 'h-[52px] w-full rounded-[3px] border-2 border-[#571C14]/25 bg-[#FFF9EE] px-4 text-[16px] font-semibold outline-none focus:border-[#B44A22]'
+  const label = 'mb-2 block text-[12.5px] font-extrabold uppercase tracking-[0.16em] text-[#571C14]'
   return (
     <>
-      <PageHero title="Catering with home-food taste" sub="Functions, gatherings and celebrations — tell us about your event and Balaji will talk through the menu, quantity and price with you directly. No fixed packages are listed here, because every function is different." />
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <video src="/media/pot.mp4" poster="/media/pot-poster.webp" autoPlay muted loop playsInline className="rv aspect-video w-full rounded-[28px] object-cover" aria-label="Clay pot cooking animation" />
-          <ul className="mt-7 space-y-4">
-            {[['Tell us the occasion', 'Wedding, house function, birthday, office or community gathering.'], ['Date, venue, guest count', 'These three decide the menu and quantity — share them first.'], ['Veg, non-veg or both', 'Chicken pickle is on our list; tell us what your guests eat.'], ['Menu and price on call', `Call ${PHONE} or WhatsApp — open 24/7.`]].map(([h, b], i) => (
-              <li key={h} className="rv flex gap-4"><span className="font-display grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#D99A2B] text-lg font-black text-[#3D130C]">{i + 1}</span><span><strong className="font-display text-xl text-[#3D130C]">{h}</strong><span className="block text-[#6B4A38]">{b}</span></span></li>
-            ))}
-          </ul>
-        </div>
-        <form className="rv h-fit rounded-[28px] border border-[#5B1F16]/12 bg-[#FFFBF2] p-6 shadow-[0_20px_44px_rgba(61,19,12,0.10)]" onSubmit={e => { e.preventDefault(); open(waLink(msg), '_blank') }}>
-          <h2 className="font-display text-3xl font-black text-[#3D130C]">Catering enquiry</h2>
-          <p className="mt-1 text-[#6B4A38]">Fills a WhatsApp message to Balaji — nothing is stored on this site.</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-bold">Your name<input required value={f.name} onChange={set('name')} className={`${input} mt-1.5`} placeholder="Full name" /></label>
-            <label className="text-sm font-bold">Phone / WhatsApp<input required value={f.phone} onChange={set('phone')} className={`${input} mt-1.5`} placeholder="10-digit number" inputMode="tel" /></label>
-            <label className="text-sm font-bold">Event type<select value={f.event} onChange={set('event')} className={`${input} mt-1.5`}>{['Wedding / Reception', 'House function', 'Birthday', 'Office / Corporate', 'Temple / Community', 'Other'].map(x => <option key={x}>{x}</option>)}</select></label>
-            <label className="text-sm font-bold">Event date<input type="date" value={f.date} onChange={set('date')} className={`${input} mt-1.5`} /></label>
-            <label className="text-sm font-bold">Expected guests<input value={f.guests} onChange={set('guests')} className={`${input} mt-1.5`} placeholder="e.g. 200" inputMode="numeric" /></label>
-            <label className="text-sm font-bold">Venue / area<input value={f.venue} onChange={set('venue')} className={`${input} mt-1.5`} placeholder="Hall name, area, city" /></label>
-            <label className="text-sm font-bold sm:col-span-2">Food preference<select value={f.pref} onChange={set('pref')} className={`${input} mt-1.5`}>{['Veg', 'Non-veg', 'Both veg and non-veg'].map(x => <option key={x}>{x}</option>)}</select></label>
-            <label className="text-sm font-bold sm:col-span-2">Anything else<textarea value={f.notes} onChange={set('notes')} rows={3} className="mt-1.5 w-full rounded-xl border border-[#5B1F16]/25 bg-[#FFFBF2] px-4 py-3 outline-none focus:border-[#B44A1F]" placeholder="Dishes you want, timing, budget…" /></label>
+      <PageHead title={t('caterers', lang)} line="Functions, gatherings and family events. Share the date and guest count — menu and pricing are discussed with you directly." img="/media/food/catering-leaf.webp" alt="Meal served on a banana leaf" />
+      <section className="mx-auto max-w-[1240px] px-4 py-16 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+          <div className="rv">
+            <h2 className="font-display text-[38px] leading-tight text-[#571C14] sm:text-[46px]">Tell us about<br />the function.</h2>
+            <p className="mt-5 text-[17.5px] leading-relaxed text-[#571C14]/80">No fixed packages are printed here, because no two functions eat the same. Send the details and the kitchen will talk menu, quantities and price with you on WhatsApp or phone.</p>
+            <div className="mt-9 space-y-0">
+              {[['01', 'Date & guests', 'When, where, and how many people are eating.'], ['02', 'Menu discussion', 'Veg or non-veg, the dishes you want, sweets and hots included.'], ['03', 'Price confirmed', 'Agreed with you before the event. Nothing added later without your word.']].map(([n, h, b]) => (
+                <div key={n} className="flex gap-6 border-t-2 border-[#571C14]/12 py-6 last:border-b-2">
+                  <p className="font-display text-[32px] leading-none text-[#B44A22]">{n}</p>
+                  <div><h3 className="text-[19px] font-extrabold text-[#571C14]">{h}</h3><p className="mt-1 text-[16px] leading-relaxed text-[#571C14]/75">{b}</p></div>
+                </div>
+              ))}
+            </div>
+            <a href={`tel:+91${PHONE}`} className="mt-8 inline-flex items-center gap-2.5 text-[17px] font-extrabold text-[#B44A22]"><Phone size={19} /> Prefer to talk? {PHONE}</a>
           </div>
-          <button type="submit" className="mt-6 flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#3F6B35] text-[16px] font-bold text-white"><MessageCircle size={20} /> Send enquiry on WhatsApp</button>
-          <p className="sr-only">{t('open247', lang)}</p>
-        </form>
-      </section>
-    </>
-  )
-}
-
-function Testimonials({ lang }: { lang: Lang }) {
-  return (
-    <>
-      <PageHero title="Words from our customers" sub="This page will carry real words from Balaji customers — with their name and permission. We do not write reviews ourselves." />
-      <section className="mx-auto max-w-4xl px-4 pb-20">
-        <div className="rv rounded-[28px] border-2 border-dashed border-[#B44A1F]/40 bg-[#FFFBF2] px-6 py-14 text-center">
-          <img src="/media/logo.webp" alt="" width={96} height={96} className="mx-auto h-24 w-24 rounded-full object-cover" />
-          <h2 className="font-display mt-6 text-3xl font-black text-[#3D130C]">Tasted Balaji home food?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-[17px] leading-relaxed text-[#6B4A38]">Tell us what you ordered and how it tasted. With your permission, your words will appear here for the next family searching for Andhra home food.</p>
-          <a href={waLink('Hello Balaji Homefoods, my feedback: ')} target="_blank" rel="noreferrer" className="mt-7 inline-flex h-[52px] items-center gap-2 rounded-full bg-[#3F6B35] px-7 font-bold text-white"><MessageCircle size={19} /> Share feedback on WhatsApp</a>
-          <p className="mt-4 text-sm text-[#6B4A38]">Also follow <a className="font-bold text-[#B44A1F]" href={`https://www.instagram.com/${INSTA}/`} target="_blank" rel="noreferrer">@{INSTA}</a> on Instagram.</p>
-          <p className="sr-only">{t('testimonials', lang)}</p>
+          <form className="rv border-2 border-[#571C14] bg-[#FFF9EE] p-6 sm:p-8" onSubmit={e => { e.preventDefault(); open(waLink(msg), '_blank') }}>
+            <h2 className="font-display text-[28px] text-[#571C14]">Catering enquiry</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div><label className={label} htmlFor="c-name">Your name</label><input id="c-name" required value={f.name} onChange={set('name')} className={input} placeholder="Name" /></div>
+              <div><label className={label} htmlFor="c-date">Event date</label><input id="c-date" type="date" required value={f.date} onChange={set('date')} className={input} /></div>
+              <div><label className={label} htmlFor="c-guests">Guests</label><input id="c-guests" inputMode="numeric" required value={f.guests} onChange={set('guests')} className={input} placeholder="e.g. 150" /></div>
+              <div><label className={label} htmlFor="c-type">Food</label>
+                <select id="c-type" value={f.type} onChange={set('type')} className={input}><option>Veg</option><option>Non-veg</option><option>Veg + Non-veg</option></select></div>
+              <div className="sm:col-span-2"><label className={label} htmlFor="c-venue">Venue / area</label><input id="c-venue" required value={f.venue} onChange={set('venue')} className={input} placeholder="Hall, home, area…" /></div>
+              <div className="sm:col-span-2"><label className={label} htmlFor="c-notes">Anything else</label><textarea id="c-notes" value={f.notes} onChange={set('notes')} rows={3} className="w-full rounded-[3px] border-2 border-[#571C14]/25 bg-[#FFF9EE] px-4 py-3 text-[16px] font-semibold outline-none focus:border-[#B44A22]" placeholder="Dishes you have in mind, sweets, timing…" /></div>
+            </div>
+            <button type="submit" className="mt-6 flex h-[54px] w-full items-center justify-center gap-2.5 rounded-[3px] bg-[#2F5D3A] text-[14.5px] font-extrabold uppercase tracking-[0.12em] text-white"><MessageCircle size={19} /> Send enquiry on WhatsApp</button>
+            <p className="mt-3 text-center text-sm font-semibold text-[#571C14]/65">Opens WhatsApp with your details filled in.</p>
+          </form>
         </div>
       </section>
+      <FinalCta />
     </>
   )
 }
 
-function Contact({ lang }: { lang: Lang }) {
-  const [f, setF] = useState({ name: '', phone: '', message: '' })
-  const msg = `Hello Balaji Homefoods,\nName: ${f.name}\nPhone: ${f.phone}\nMessage: ${f.message}`
-  const input = 'h-12 w-full rounded-xl border border-[#5B1F16]/25 bg-[#FFFBF2] px-4 outline-none focus:border-[#B44A1F]'
-  const cards = [
-    { icon: Phone, h: 'Call us', b: `+91 ${PHONE}`, href: `tel:+91${PHONE}` },
-    { icon: MessageCircle, h: 'WhatsApp', b: 'Order and enquiries', href: waLink('Hello Balaji Homefoods, I would like to order.') },
-    { icon: Mail, h: 'Email', b: EMAIL, href: `mailto:${EMAIL}` },
-    { icon: Instagram, h: 'Instagram', b: `@${INSTA}`, href: `https://www.instagram.com/${INSTA}/` },
-    { icon: Clock, h: 'Business hours', b: t('open247', lang), href: undefined },
-    { icon: ShieldCheck, h: 'FSSAI Licence', b: `Lic. No. ${FSSAI}`, href: undefined },
+function Testimonials({ lang }: Ctx) {
+  return (
+    <>
+      <PageHead title={t('testimonials', lang)} line="This page will carry words from Balaji customers — with their names, and only with their permission." img="/media/food/karaposa.webp" alt="A bowl of karaposa" />
+      <section className="mx-auto max-w-[820px] px-4 py-16 text-center lg:py-24">
+        <img src="/media/logo.webp" alt="" width={110} height={110} className="rv mx-auto h-[110px] w-[110px] rounded-full object-cover ring-4 ring-[#C99A2B]/60" />
+        <h2 className="rv font-display mt-8 text-[38px] leading-tight text-[#571C14] sm:text-[48px]">Tasted Balaji?<br />Tell us how it was.</h2>
+        <p className="rv mx-auto mt-5 max-w-[560px] text-[17.5px] leading-relaxed text-[#571C14]/80">We would rather leave this page honest than fill it with words nobody said. If you ordered sweets, hots, pickles or catering from Balaji, send your feedback on WhatsApp — with your permission, it will appear here with your name.</p>
+        <a href={waLink('Hello Balaji Homefoods, my feedback: ')} target="_blank" rel="noreferrer" className="rv mt-9 inline-flex h-[54px] items-center gap-2.5 rounded-[3px] bg-[#2F5D3A] px-7 text-[14.5px] font-extrabold uppercase tracking-[0.12em] text-white"><MessageCircle size={19} /> Send feedback</a>
+      </section>
+      <FinalCta />
+    </>
+  )
+}
+
+function Contact({ lang }: Ctx) {
+  const rows: [string, string, string][] = [
+    ['Call / WhatsApp', `+91 ${PHONE}`, `tel:+91${PHONE}`],
+    ['Email', EMAIL, `mailto:${EMAIL}`],
+    ['Instagram', `@${INSTA}`, `https://www.instagram.com/${INSTA}/`],
+    ['Hours', t('open247', lang), ''],
+    ['FSSAI Lic. No.', FSSAI, ''],
   ]
   return (
     <>
-      <PageHero title="Contact Balaji Homefoods" sub={`Order, catering enquiries and questions — call or WhatsApp ${PHONE}. Open 24/7.`} />
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-20 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {cards.map(c => {
-            const inner = <><span className="grid h-12 w-12 place-items-center rounded-full bg-[#5B1F16] text-[#FFE9C7]"><c.icon size={21} /></span><h3 className="font-display mt-4 text-xl font-bold text-[#3D130C]">{c.h}</h3><p className="mt-1 break-all text-[#6B4A38]">{c.b}</p></>
-            return c.href
-              ? <a key={c.h} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="rv rounded-[22px] border border-[#5B1F16]/12 bg-[#FFFBF2] p-6 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(91,31,22,0.13)]">{inner}</a>
-              : <div key={c.h} className="rv rounded-[22px] border border-[#5B1F16]/12 bg-[#FFFBF2] p-6">{inner}</div>
-          })}
-          <p className="rv rounded-2xl bg-[#F7E8CF] px-5 py-4 text-[15px] text-[#5C3A2A] sm:col-span-2">Shop address will be added here once Balaji confirms it. Until then, orders are taken on call and WhatsApp, and shipping charges are informed after the order.</p>
-        </div>
-        <form className="rv h-fit rounded-[28px] border border-[#5B1F16]/12 bg-[#FFFBF2] p-6 shadow-[0_20px_44px_rgba(61,19,12,0.10)]" onSubmit={e => { e.preventDefault(); open(waLink(msg), '_blank') }}>
-          <h2 className="font-display text-3xl font-black text-[#3D130C]">Send a message</h2>
-          <div className="mt-6 grid gap-4">
-            <label className="text-sm font-bold">Your name<input required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} className={`${input} mt-1.5`} /></label>
-            <label className="text-sm font-bold">Phone<input value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} className={`${input} mt-1.5`} inputMode="tel" /></label>
-            <label className="text-sm font-bold">Message<textarea required value={f.message} onChange={e => setF({ ...f, message: e.target.value })} rows={4} className="mt-1.5 w-full rounded-xl border border-[#5B1F16]/25 bg-[#FFFBF2] px-4 py-3 outline-none focus:border-[#B44A1F]" placeholder="What would you like to have?" /></label>
+      <PageHead title={t('contact', lang)} line="Call or WhatsApp any time — the kitchen is open 24/7. Orders, catering and questions all start here." img="/media/food/hots-basket.webp" alt="Basket of chakkalu" />
+      <section className="mx-auto max-w-[1240px] px-4 py-16 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="rv">
+            {rows.map(([k, v, href]) => (
+              <div key={k} className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#571C14]/12 py-5 first:border-t-2">
+                <span className="text-[12.5px] font-extrabold uppercase tracking-[0.18em] text-[#B44A22]">{k}</span>
+                {href ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="break-all text-right text-[19px] font-extrabold text-[#571C14] hover:text-[#B44A22]">{v}</a>
+                  : <span className="text-right text-[19px] font-extrabold text-[#571C14]">{v}</span>}
+              </div>
+            ))}
+            <p className="mt-6 text-[16px] leading-relaxed text-[#571C14]/75">{t('shippingNote', lang)} Shop address will be added here once the kitchen confirms it.</p>
           </div>
-          <button type="submit" className="mt-6 flex h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#3F6B35] font-bold text-white"><MessageCircle size={20} /> Send on WhatsApp</button>
-        </form>
+          <div className="rv bg-[#571C14] p-8 text-[#FBF3E2] sm:p-10">
+            <h2 className="font-display text-[34px] leading-tight">Order in one message.</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-[#FBF3E2]/88">Write the item names and quantities. We confirm pack size, total and shipping before dispatch.</p>
+            <div className="mt-8 grid gap-3">
+              <a href={waLink('Hello Balaji Homefoods, I would like to order:\n')} target="_blank" rel="noreferrer" className="flex h-[54px] items-center justify-center gap-2.5 rounded-[3px] bg-[#2F5D3A] text-[14.5px] font-extrabold uppercase tracking-[0.12em] text-white"><MessageCircle size={19} /> WhatsApp {PHONE}</a>
+              <a href={`tel:+91${PHONE}`} className="flex h-[54px] items-center justify-center gap-2.5 rounded-[3px] border-2 border-[#FBF3E2]/70 text-[14.5px] font-extrabold uppercase tracking-[0.12em]"><Phone size={18} /> Call {PHONE}</a>
+            </div>
+            <p className="mt-6 text-[15px] font-semibold text-[#FBF3E2]/75">English · తెలుగు · ಕನ್ನಡ</p>
+          </div>
+        </div>
       </section>
     </>
   )
