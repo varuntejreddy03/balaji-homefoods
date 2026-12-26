@@ -153,7 +153,7 @@ export default function App() {
         </div>
       )}
       <header className="fixed inset-x-0 top-0 z-50 transition-all duration-[220ms] border-b border-[#DFD1BC] bg-[#FCF7ED]/95 backdrop-blur-md">
-        <div className="flex h-9 items-center justify-center gap-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70"><SacredEmblems /><span className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-[#70594A] sm:block">Hygiene · Quality · Andhra taste</span></div>
+        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-2 px-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70 min-[400px]:px-5 lg:px-10"><SacredEmblems /><span className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-[#70594A] md:block">Hygiene · Quality · Andhra taste</span><div className="flex shrink-0 items-center rounded-full border border-[#DFD1BC] bg-[#FFFCF6] p-0.5" role="group" aria-label="Language / భాష / ಭಾಷೆ">{([['en','English'],['te','తెలుగు'],['kn','ಕನ್ನಡ']] as [Lang,string][]).map(([l,label]) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={`rounded-full px-2 py-1 text-[12px] font-bold leading-none min-[400px]:px-2.5 min-[400px]:text-[13px] ${lang===l?'bg-[#501B17] text-[#FFFCF6]':'text-[#70594A]'}`}>{label}</button>)}</div></div>
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 min-[400px]:px-5 lg:h-20 lg:gap-3 lg:px-10">
           <button onClick={() => go('home')} className="flex min-w-0 items-center text-left" aria-label="Balaji Homefoods and Caterers — home">
             <img src="/media/logo-transparent.webp" alt="Balaji Home Foods and Caterers" width={72} height={76} className="h-[62px] w-auto shrink-0 object-contain lg:h-[76px]" />
@@ -167,13 +167,6 @@ export default function App() {
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
-            <label className="relative hidden sm:block">
-              <span className="sr-only">Language</span>
-              <select value={lang} onChange={e => setLang(e.target.value as Lang)} className="h-12 cursor-pointer appearance-none rounded-[10px] border border-[#DFD1BC] bg-[#FFFCF6] pl-3 pr-9 text-[16px] font-semibold text-[#501B17] outline-none">
-                <option value="en">EN</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option>
-              </select>
-              <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#70594A]" />
-            </label>
             <button onClick={() => setCartOpen(true)} className="icon-btn relative text-[#501B17] hover:bg-[#F3E8D5]" aria-label={t('yourOrder', lang)}>
               <ShoppingBag size={21} />
               {cartCount > 0 && <span key={cartCount} className="cart-pop absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#B64B2D] px-1 text-[11px] font-bold text-white">{cartCount}</span>}
