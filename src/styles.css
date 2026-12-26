@@ -1,11 +1,11 @@
 @import "tailwindcss";
-@theme { --font-sans: "Mukta","Noto Sans Telugu","Noto Sans Kannada",system-ui,sans-serif; }
+@theme { --font-sans: "Work Sans Variable","Noto Sans Telugu","Noto Sans Kannada",system-ui,sans-serif; }
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
-body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased;background:#FBF3E2;color:#2E0D0B}
+body{font-family:var(--font-sans);font-weight:500;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;background:#FBF3E2;color:#2E0D0B}
 ::selection{background:#B44A22;color:#FBF3E2}
-.font-display{font-family:"Rozha One","Noto Sans Telugu","Noto Sans Kannada",serif;font-weight:400}
-.font-accent{font-family:"Fraunces Variable","Noto Sans Telugu","Noto Sans Kannada",serif;font-style:italic;font-weight:500}
+.font-display{font-family:"Fraunces Variable","Work Sans Variable","Noto Sans Telugu","Noto Sans Kannada",serif;font-weight:600;font-optical-sizing:auto;font-variation-settings:"SOFT" 55,"WONK" 1;letter-spacing:-.015em}
+.font-accent{font-family:"Fraunces Variable","Work Sans Variable","Noto Sans Telugu","Noto Sans Kannada",serif;font-style:italic;font-weight:520;font-optical-sizing:auto;font-variation-settings:"SOFT" 70,"WONK" 1;letter-spacing:-.01em}
 .arch{border-radius:999px 999px 18px 18px}
 .arch-sm{border-radius:999px 999px 12px 12px}
 .outline-cream{-webkit-text-stroke:2px rgba(251,243,226,.28);color:transparent}
@@ -30,3 +30,27 @@ body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased;background:
   html{scroll-behavior:auto}
   .img-zoom img{transition:none}
 }
+
+/* Buttons v3.1 — premium split-chip system, 48px+ targets */
+.btn{position:relative;display:inline-flex;min-height:56px;max-width:100%;align-items:center;justify-content:center;gap:.7rem;border-radius:999px;padding:.45rem .45rem .45rem 1.65rem;font-size:14px;font-weight:700;letter-spacing:.045em;line-height:1.15;text-align:center;white-space:normal;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 28px -14px rgba(46,13,11,.55);transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,box-shadow .25s,color .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 34px -14px rgba(46,13,11,.6)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-wa{background:linear-gradient(180deg,#357047,#2F5D3A);color:#fff}.btn-wa:hover{background:linear-gradient(180deg,#2F5D3A,#1E4028)}
+.btn-dark{background:linear-gradient(180deg,#6B2418,#571C14);color:#FBF3E2}.btn-dark:hover{background:linear-gradient(180deg,#571C14,#3D120C)}
+.btn-gold{background:linear-gradient(180deg,#E8B54D,#C99A2B);color:#2E0D0B}.btn-gold:hover{background:linear-gradient(180deg,#F0C36B,#D9A83A)}
+.btn-ghost{background:rgba(255,249,238,.55);border:1.5px solid #571C14;color:#571C14;box-shadow:none}
+.btn-ghost:hover{background:#571C14;color:#FBF3E2}
+.btn-ghost-light{background:transparent;border:1.5px solid rgba(251,243,226,.75);color:#FBF3E2;box-shadow:none}
+.btn-ghost-light:hover{background:#FBF3E2;color:#571C14}
+.btn-full{width:100%;padding-left:1.25rem;padding-right:1.25rem}
+.btn-chip{display:grid;height:44px;width:44px;flex-shrink:0;place-items:center;border-radius:999px;background:rgba(251,243,226,.18);color:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .25s}
+.btn:hover .btn-chip,.group:hover .btn-chip{transform:rotate(45deg)}
+.btn-chip-solid{background:#FBF3E2;color:#571C14}
+.btn-ghost .btn-chip{background:#571C14;color:#FBF3E2}
+.btn-ghost:hover .btn-chip{background:#C99A2B;color:#2E0D0B}
+.icon-btn{display:grid;height:48px;width:48px;flex-shrink:0;place-items:center;border-radius:999px;cursor:pointer;transition:transform .25s,background-color .25s,color .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.icon-btn:hover{transform:translateY(-1px)}.icon-btn:active{transform:scale(.95)}
+.chip-btn{display:inline-flex;min-height:48px;flex-shrink:0;align-items:center;gap:.5rem;border-radius:999px;padding:0 1.35rem;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background-color .25s,color .25s,border-color .25s}
+.chip-btn:hover{transform:translateY(-1px)}.chip-btn:active{transform:scale(.97)}
+@media (max-width:480px){.btn{min-height:54px;padding-left:1.25rem;font-size:13.5px}.btn-chip{height:42px;width:42px}}
+@media (prefers-reduced-motion:reduce){.btn,.btn-chip,.icon-btn,.chip-btn{transition:none}.btn:hover,.icon-btn:hover,.chip-btn:hover{transform:none}}

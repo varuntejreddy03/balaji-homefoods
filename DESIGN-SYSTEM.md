@@ -57,3 +57,22 @@ immediately.
 - Photography: existing real Pexels WebP set, unique per placement, hero
   laddu platter, illustrative note in footer. No AI food.
 - Anti-slop: no buzzwords, glass, purple-blue, invented stats/testimonials.
+
+## v3.1 — Typography + buttons (26 Dec, Varun: "Font should more good and buttons")
+- Research: premium food/editorial brands pair a soft high-contrast serif
+  (Fraunces is the free standard for food/hospitality — SOFT/WONK axes,
+  optical sizing) with a quiet grotesque (Work Sans) for body/prices/buttons.
+  Rozha One (heavy, poster-like) + Mukta (condensed, cheap at small sizes) retired.
+- Display: Fraunces Variable full axes, weight 600, SOFT 55, WONK 1, opsz auto,
+  -0.015em. Accent italic Fraunces 520 SOFT 70. Body/nav/prices/buttons:
+  Work Sans Variable 500-700. Fallback Noto Sans Telugu/Kannada unchanged.
+  All weights font-extrabold -> font-bold (less shouty).
+- Buttons: one system (.btn/.btn-chip/.icon-btn/.chip-btn in styles.css).
+  56px pill (54 mobile), sentence-case-feel 14px/700, gradient + inset highlight
+  + soft shadow, hover lift -2px, active scale .98, split-arrow chip 44px
+  rotating 45deg on hover (solid cream chip on gold/ghost, maroon chip on ghost).
+  WhatsApp leaf gradient, call ghost/maroon, primary maroon, on-dark gold —
+  distinct at a glance. Every button audited: header phone/cart/menu, mobile
+  menu, hero, category cards, ledger, catering, FAQ, forms, cart drawer,
+  filter chips, add/qty (48px), sticky Call/WhatsApp, footer links.
+  All targets >=48px, focus-visible ring kept, reduced-motion safe.
