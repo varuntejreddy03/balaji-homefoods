@@ -419,7 +419,7 @@ function Offers({ lang }: { lang: Lang }) {
       tag: { en: 'Festival special', te: 'పండుగ ప్రత్యేకం', kn: 'ಹಬ್ಬದ ವಿಶೇಷ' },
       title: { en: 'Special offers on festivals', te: 'పండుగలకు ప్రత్యేక ఆఫర్లు', kn: 'ಹಬ್ಬಗಳಿಗೆ ವಿಶೇಷ ಆಫರ್‌ಗಳು' },
       body: { en: 'We will introduce special offers on festivals — quality, trusted sweets and hots for your celebration. Ask us on WhatsApp what is running this festival.', te: 'పండుగలకు ప్రత్యేక ఆఫర్లు ప్రవేశపెడతాము — మీ వేడుకకు నాణ్యత, నమ్మకమైన తీపి, కారం. ఈ పండుగకు ఏ ఆఫర్ ఉందో వాట్సాప్‌లో అడగండి.', kn: 'ಹಬ್ಬಗಳಿಗೆ ವಿಶೇಷ ಆಫರ್‌ಗಳನ್ನು ಪರಿಚಯಿಸುತ್ತೇವೆ — ನಿಮ್ಮ ಸಂಭ್ರಮಕ್ಕೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಸಿಹಿ, ಖಾರ. ಈ ಹಬ್ಬಕ್ಕೆ ಯಾವ ಆಫರ್ ಇದೆ ಎಂದು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ.' },
-      img: '/media/food/sweets-box.webp', alt: { en: 'A box of traditional sweets', te: 'సాంప్రదాయ తీపి పెట్టె', kn: 'ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿ ಪೆಟ್ಟಿಗೆ' }, bg: '#501B17',
+      img: '/media/food/boondi-laddu-v5.jpg', alt: { en: 'Boondi laddu with pistachio', te: 'పిస్తాతో బూందీ లడ్డు', kn: 'ಪಿಸ್ತಾದೊಂದಿಗೆ ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#501B17',
       cta: { en: 'Ask on WhatsApp', te: 'వాట్సాప్‌లో అడగండి', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ' },
       msg: 'Hello Balaji Homefoods, please tell me the festival special offers.',
     },
@@ -698,7 +698,7 @@ function Home({ lang, go, add, cart }: Ctx) {
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-[104px]">
           <div data-reveal className="collage">
             <div className="img-zoom overflow-hidden rounded-3xl">
-              <img src="/media/food/sweets-box.webp" alt={tr(lang,'A box of traditional sweets')} width={1000} height={667} loading="lazy" className="h-[340px] w-full object-cover lg:h-[460px]" />
+              <img src="/media/food/boondi-laddu-v5.jpg" alt={tr(lang,'Plate of boondi laddu with pistachio')} width={1200} height={1200} loading="lazy" className="h-[340px] w-full object-cover lg:h-[460px]" />
             </div>
             <div className="collage-small img-zoom overflow-hidden">
               <img src="/media/food/chakkalu.webp" alt={tr(lang,'Chakkalu, a savoury hot item')} width={900} height={700} loading="lazy" className="aspect-[4/5] w-full object-cover" />
