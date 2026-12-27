@@ -41,6 +41,7 @@ const ITEM_IMG: Record<string, string> = {
   'Madatha Kaja': '/media/food/item-madatha-kaja.webp',
   'Chethi Chakkalu': '/media/food/item-chakkalu.webp',
   'Karaposa': '/media/food/item-karapusa.webp',
+  'Chicken Pickle': '/media/food/item-chicken-pickle.webp',
   'Venna Undalu': '/media/food/item-venna-undalu.webp',
   'Kobbari Laddu': '/media/food/item-kobbari-laddu.webp',
   'Pandu Mirchi Gongura Pickle': '/media/food/item-pandu-mirchi-pickle.webp',

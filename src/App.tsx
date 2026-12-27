@@ -294,7 +294,7 @@ function MenuRow({ p, add, cart, lang, dark = false, className = '' }: { p: Prod
   const qty = cart[p.name] || 0
   return (
     <div data-reveal className={`menu-row grid min-h-[60px] items-center gap-2 py-2 min-[360px]:gap-3 ${dark ? 'text-[#FCF7ED]' : 'text-[#2C1712]'} ${className}`}>
-      <span className="flex min-w-0 items-center gap-2.5 text-[14px] font-medium leading-snug min-[360px]:text-[16.5px]">{p.img && <img src={p.img} alt="" width={96} height={96} loading="lazy" decoding="async" className="h-11 w-11 shrink-0 rounded-lg object-cover min-[360px]:h-12 min-[360px]:w-12" />}
+      <span className="flex min-w-0 items-center gap-2.5 text-[14px] font-medium leading-snug min-[360px]:text-[16.5px]">
         <span className="min-w-0">{tr(lang,p.name)}{p.star && <span className="ml-2 inline-flex translate-y-[-1px] items-center gap-1 rounded-full bg-[#DCA43B] px-2 py-0.5 align-middle text-[10.5px] font-bold uppercase tracking-wide text-[#2C1712]"><Star size={11} fill="currentColor" /> {tr(lang,'Star item')}</span>}</span>
         <span className="ledger-dots hidden min-[360px]:block" aria-hidden />
       </span>
@@ -513,7 +513,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <div className="sig-grid">
               {([
                 ['Bondhi Laddu', '/media/food/item-boondi-laddu.webp'],
-                ['Chicken Pickle', '/media/food/pickle-jar.webp'],
+                ['Chicken Pickle', '/media/food/item-chicken-pickle.webp'],
                 ['Karaposa', '/media/food/item-karapusa.webp'],
                 ['Madatha Kaja', '/media/food/item-madatha-kaja.webp'],
               ] as [string, string][]).map(([name, img]) => {
