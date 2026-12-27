@@ -86,10 +86,10 @@ function ChilliLeaf({ className = '' }: { className?: string }) {
 
 
 
-function MugguMotif({ size = 28, className = '' }: { size?: number; className?: string }) {
+function MugguMotif({ size = 28, className = '', style }: { size?: number; className?: string; style?: React.CSSProperties }) {
   // Muggu / rangoli motif: dot grid with petal loops, drawn either side of BALAJI.
   return (
-    <svg viewBox="0 0 48 48" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className={`shrink-0 ${className}`} aria-hidden>
+    <svg viewBox="0 0 48 48" width={size} height={size} style={style} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className={`shrink-0 ${className}`} aria-hidden>
       <circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none" />
       {Array.from({ length: 8 }).map((_, i) => (
         <path key={i} transform={`rotate(${i * 45} 24 24)`} d="M24 24 C19.5 18.5 19.5 11.5 24 6.5 C28.5 11.5 28.5 18.5 24 24 Z" />
@@ -98,13 +98,24 @@ function MugguMotif({ size = 28, className = '' }: { size?: number; className?: 
     </svg>
   )
 }
-function LogoMark({ lang, dark = false, height = 32, className = '' }: { lang: Lang; dark?: boolean; height?: number; className?: string }) {
-  const motif = Math.round(height * 0.92)
+function LogoMark({ lang, dark = false, height = 32, responsive = false, className = '' }: { lang: Lang; dark?: boolean; height?: number; responsive?: boolean; className?: string }) {
+  // BALAJI text is always rendered first; the logo image (versioned PNG, not
+  // WebP-only) covers it once loaded. If the image is slow, blocked, cached
+  // stale or fails on any device, the text wordmark stays visible — the logo
+  // can never be blank.
+  const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const h = responsive ? 'clamp(26px, 8vw, 40px)' : height
+  const motifStyle: React.CSSProperties = responsive ? { width: 'clamp(24px, 7.4vw, 37px)', height: 'clamp(24px, 7.4vw, 37px)' } : {}
   return (
     <span className={`inline-flex items-center gap-1.5 ${dark ? 'text-[#DCA43B]' : 'text-[#B64B2D]'} ${className}`}>
-      <MugguMotif size={motif} />
-      <img src={dark ? '/media/logo-balaji-text-cream.webp' : '/media/logo-balaji-text.webp'} alt={tr(lang,'Balaji Home Foods and Caterers')} width={355} height={110} style={{ height }} className="w-auto shrink-0 object-contain" />
-      <MugguMotif size={motif} className="-scale-x-100" />
+      <MugguMotif size={Math.round(height * 0.92)} style={motifStyle} />
+      <span className="relative inline-flex shrink-0 items-center justify-center" style={{ height: h, aspectRatio: '355 / 110' }}>
+        <span aria-hidden className="font-display whitespace-nowrap font-bold leading-none" style={{ fontSize: responsive ? 'clamp(20px, 6.2vw, 31px)' : height * 0.78, letterSpacing: '0.02em', color: dark ? '#FCF7ED' : '#8A3B1E', opacity: loaded && !failed ? 0 : 1 }}>BALAJI</span>
+        {!failed && <img src={dark ? '/media/logo-balaji-text-cream-v2.png' : '/media/logo-balaji-text-v2.png'} alt="" aria-hidden width={355} height={110} fetchPriority="high" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-contain" />}
+        <span className="sr-only">{tr(lang, 'Balaji Home Foods and Caterers')}</span>
+      </span>
+      <MugguMotif size={Math.round(height * 0.92)} style={motifStyle} className="-scale-x-100" />
     </span>
   )
 }
@@ -186,7 +197,7 @@ export default function App() {
         <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-2 px-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70 min-[400px]:px-5 lg:px-10"><SacredEmblems lang={lang} /><span className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-[#70594A] md:block">{tr(lang,'Authentic Indian Cuisine · Andhra Home Foods')}</span><div className="flex shrink-0 items-center rounded-full border border-[#DFD1BC] bg-[#FFFCF6] p-0.5" role="group" aria-label="Language / భాష / ಭಾಷೆ">{([['en','English'],['te','తెలుగు'],['kn','ಕನ್ನಡ']] as [Lang,string][]).map(([l,label]) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={`rounded-full px-2 py-1 text-[12px] font-bold leading-none min-[400px]:px-2.5 min-[400px]:text-[13px] ${lang===l?'bg-[#501B17] text-[#FFFCF6]':'text-[#70594A]'}`}>{label}</button>)}</div></div>
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 min-[400px]:px-5 lg:h-20 lg:gap-3 lg:px-10">
           <button onClick={() => go('home')} className="flex min-w-0 flex-col items-start justify-center text-left" aria-label="Balaji Homefoods and Caterers — Authentic Indian Cuisine, Andhra Home Foods — home">
-            <span className="hidden min-[400px]:inline-flex lg:hidden"><LogoMark lang={lang} height={30} /></span><span className="inline-flex min-[400px]:hidden"><LogoMark lang={lang} height={26} /></span><span className="hidden lg:inline-flex"><LogoMark lang={lang} height={40} /></span>
+            <LogoMark lang={lang} responsive />
             <span className="mt-1 flex flex-col gap-[3px] whitespace-nowrap text-[8.5px] font-bold uppercase leading-none tracking-[0.14em] text-[#B64B2D] min-[400px]:text-[9px] lg:flex-row lg:items-center lg:gap-1.5 lg:text-[10.5px] lg:tracking-[0.18em]"><span>{tr(lang,'Authentic Indian Cuisine')}</span><span className="hidden text-[#DCA43B] lg:inline">·</span><span>{tr(lang,'Andhra Home Foods')}</span></span>
           </button>
           <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label={tr(lang,'Main')}>
