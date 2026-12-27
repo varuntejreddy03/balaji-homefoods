@@ -7,11 +7,11 @@ export const ADDRESS = '15th Ward, Opp. Viswa Jyothi International School, Sirug
 export const MAPS = 'https://maps.app.goo.gl/ZtFjFD7VaAqEyRUN7?g_st=awb'
 export const waLink = (msg: string) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
 
-export type Cat = 'sweets' | 'hots' | 'pickles' | 'podies'
+export type Cat = 'sweets' | 'hots' | 'pickles' | 'podies' | 'rice'
 export interface Product { name: string; price: number; perKg?: boolean; cat: Cat; note?: string; star?: boolean; seasonal?: boolean; img?: string }
 
 const p = (cat: Cat) => (name: string, price: number, perKg = false, note?: string): Product => ({ name, price, perKg, cat, note })
-const s = p('sweets'), h = p('hots'), pk = p('pickles'), pd = p('podies')
+const s = p('sweets'), h = p('hots'), pk = p('pickles'), pd = p('podies'), r = p('rice')
 
 export const PRODUCTS: Product[] = [
   s('Bondhi Laddu', 400, true), s('Gavvalu', 400, true), s('Bondhi Achu', 400), s('Groundnut Chikki', 500),
@@ -26,6 +26,7 @@ export const PRODUCTS: Product[] = [
   pk('Usirikayi Pickle', 500), pk('Cauliflower Pickle', 500), pk('Pandu Mirchi Gongura Pickle', 500), pk('Magayi Pickle', 500),
   pd('Kobbari Karam', 750), pd('Nalla Karam', 750), pd('Karivepaku Karam', 750), pd('Kakarikayi Karam', 750),
   pd('Idli Karam', 750), pd('Avasa Ginjala Karam', 750), pd('Munagaku Karam', 750), pd('Masala Karam', 750), pd('Kandi Karam', 750),
+  r('Bagara Rice', 500, true), r('Coconut Rice', 500, true), r('Vegetable Pulao', 500, true), r('Pulihora', 500, true), r('Fried Rice', 500, true),
 ]
 
 export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string; color: string }[] = [
@@ -33,6 +34,7 @@ export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string;
   { id: 'hots', en: 'Hot Items', te: 'కారం పదార్థాలు', kn: 'ಖಾರ ತಿಂಡಿಗಳು', blurb: 'Chakkalu, pakodi and boondi for tea time and travel.', color: '#9A3412' },
   { id: 'pickles', en: 'Pickles', te: 'ఊరగాయలు', kn: 'ಉಪ್ಪಿನಕಾಯಿ', blurb: 'Mango, gongura, lemon, chicken and more — Andhra heat.', color: '#3F6B35' },
   { id: 'podies', en: 'Podies', te: 'పొడులు', kn: 'ಪುಡಿಗಳು', blurb: 'Karam podies to mix with hot rice and ghee.', color: '#8A5A12' },
+  { id: 'rice', en: 'Rice Items', te: 'అన్నం వంటకాలు', kn: 'ಅನ್ನದ ಖಾದ್ಯಗಳು', blurb: 'Bagara, coconut, pulao, pulihora and fried rice — hot boxes, order 2 hours before.', color: '#7A3B12' },
 ]
 
 // Star items named by client; licensed Pexels/Wikimedia Commons illustrative photos (not client-sent images).
@@ -54,6 +56,7 @@ const ITEM_IMG: Record<string, string> = {
   'Munagaku Karam': '/media/food/item-munagaku-karam.webp',
   'Masala Karam': '/media/food/item-masala-karam.webp',
   'Kandi Karam': '/media/food/item-kandi-karam.webp',
+  'Bagara Rice': '/media/food/bagara-rice.jpg',
 }
 const STAR = new Set(['Bondhi Laddu', 'Madatha Kaja', 'Chethi Chakkalu', 'Karaposa'])
 const SEASONAL = new Set(['Magayi Pickle', 'Mango Pickle'])

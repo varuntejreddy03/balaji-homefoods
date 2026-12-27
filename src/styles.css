@@ -80,7 +80,7 @@ details p{transition:opacity .28s ease}
   .cat-card .cat-text{margin-top:0;flex:1}
 }
 @media(min-width:1024px){
-  .cat-grid{grid-template-columns:repeat(4,1fr);gap:24px}
+  .cat-grid{grid-template-columns:repeat(5,1fr);gap:20px}
   .cat-card .cat-text{margin-top:16px}
 }
 
@@ -367,3 +367,23 @@ section.bg-\[\#501B17\] .menu-row:hover{background:rgba(255,252,246,.07)}
 @media(min-width:1024px){.menu-cat{scroll-margin-top:86px;padding-inline:1.75rem}}
 .menu-list .menu-row{border-bottom:1px solid rgba(223,209,188,.75)}
 .menu-list .menu-row:last-child{border-bottom:0}
+
+/* Hanging movie-banner offers — ropes, eyelets, marigold, gentle sway */
+.hanging-stage{padding-top:52px;transform-origin:50% 0;animation:hangingSway 7s ease-in-out infinite}
+.hanging-rope{position:absolute;top:0;width:9px;height:64px;border-radius:5px;z-index:1;
+ background:repeating-linear-gradient(48deg,#8A5A12 0 4px,#DCA43B 4px 7px,#6E4510 7px 10px);
+ box-shadow:2px 0 5px rgba(44,23,18,.35)}
+.hanging-rope::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+ width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6D98A,#A97A24 70%);
+ box-shadow:0 2px 6px rgba(44,23,18,.4)}
+.hanging-board{border-radius:6px;border:2px solid #A97A24;
+ background:#3D130F;box-shadow:0 34px 64px -28px rgba(44,23,18,.75),0 10px 22px -12px rgba(44,23,18,.5)}
+.hanging-board::after{content:"";position:absolute;inset:7px;border:1.5px solid rgba(220,164,59,.5);
+ border-radius:3px;pointer-events:none;z-index:10}
+.hanging-eyelet{position:absolute;top:-13px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;
+ border:5px solid #C9C9C9;background:transparent;z-index:20;
+ box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.8)}
+.hanging-eyelet.right-\[6\%\]{transform:translateX(50%)}
+@keyframes hangingSway{0%,100%{transform:rotate(.35deg)}50%{transform:rotate(-.35deg)}}
+@media(max-width:767px){.hanging-stage{padding-top:40px}.hanging-rope{height:52px;width:7px}}
+@media(prefers-reduced-motion:reduce){.hanging-stage{animation:none}}
