@@ -7,8 +7,8 @@ import { t, tr, type Lang } from './i18n'
 
 gsap.registerPlugin(ScrollTrigger)
 
-type Page = 'home' | 'about' | 'products' | 'caterers' | 'testimonials' | 'contact'
-const PAGES: Page[] = ['home', 'about', 'products', 'caterers', 'testimonials', 'contact']
+type Page = 'home' | 'about' | 'products' | 'caterers' | 'testimonials' | 'contact' | 'button-options'
+const PAGES: Page[] = ['home', 'about', 'products', 'caterers', 'testimonials', 'contact', 'button-options']
 const NAV: Page[] = ['home', 'products', 'caterers', 'about', 'contact']
 const pathOf = (p: Page) => (p === 'home' ? '/' : `/${p}`)
 const pageOf = (): Page => { const s = location.pathname.replace(/\//g, '') as Page; return PAGES.includes(s) ? s : 'home' }
@@ -133,10 +133,10 @@ export default function App() {
   const [catFilter, setCatFilter] = useState<Cat | 'all'>('all')
   const [heroVisible, setHeroVisible] = useState(true)
   const [kbOpen, setKbOpen] = useState(false)
-  const [langGate, setLangGate] = useState(() => !localStorage.getItem('balaji-lang') && !new URLSearchParams(location.search).get('lang'))
+  const [langGate, setLangGate] = useState(() => location.pathname !== '/button-options' && !localStorage.getItem('balaji-lang') && !new URLSearchParams(location.search).get('lang'))
   useEffect(() => { localStorage.setItem('balaji-lang', lang); document.documentElement.lang = lang }, [lang])
   useEffect(() => { const on = () => setPage(pageOf()); addEventListener('popstate', on); return () => removeEventListener('popstate', on) }, [])
-  useEffect(() => { document.title = `${t(page, lang)} — Balaji Homefoods and Caterers` }, [page, lang])
+  useEffect(() => { document.title = page === 'button-options' ? 'Button Options — Balaji Homefoods and Caterers' : `${t(page, lang)} — Balaji Homefoods and Caterers` }, [page, lang])
   useEffect(() => { scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior }) }, [page])
   useEffect(() => {
     const lock = menu || cartOpen || langGate
@@ -235,6 +235,7 @@ export default function App() {
         {page === 'caterers' && <Caterers {...ctx} />}
         {page === 'testimonials' && <FeedbackPage {...ctx} />}
         {page === 'contact' && <Contact {...ctx} />}
+        {page === 'button-options' && <ButtonOptions />}
       </main>
 
       <footer className="bg-[#2C1712] text-[#F3E8D5]">
@@ -275,7 +276,7 @@ export default function App() {
           <ShoppingBag size={18} /> {cartCount} {tr(lang, cartCount === 1 ? 'item' : 'items')} {tr(lang,'selected · Review order')} <ArrowRight size={17} className="btn-arrow" />
         </button>
       )}
-      <div aria-hidden={heroVisible || cartCount > 0 || kbOpen} className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-[560px] grid-cols-2 gap-2 transition-all duration-300 lg:hidden ${heroVisible || cartCount > 0 || kbOpen ? 'pointer-events-none translate-y-24 opacity-0' : ''}`}>
+      <div aria-hidden={heroVisible || cartCount > 0 || kbOpen} className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-[560px] grid-cols-2 gap-2 transition-all duration-300 lg:hidden ${heroVisible || cartCount > 0 || kbOpen || page === 'button-options' ? 'pointer-events-none translate-y-24 opacity-0' : ''}`}>
         <a href={`tel:+91${PHONE}`} className="btn btn-ghost !bg-[#FFFCF6]"><Phone size={17} /> {t('callNow', lang)}</a>
         <a href={WA_ORDER} target="_blank" rel="noreferrer" className="btn btn-wa"><MessageCircle size={17} /> WhatsApp</a>
       </div>
@@ -307,6 +308,52 @@ export default function App() {
         </div>
       )}
     </div>
+  )
+}
+
+/* Button samples for Varun approval — /button-options only.
+   Nothing here changes site-wide buttons until he picks A, B or C. */
+function ButtonOptions() {
+  const options = [
+    { id: 'a', letter: 'A', name: 'Brass Temple Arch', desc: 'Arch-shaped ends like the hero photo frame, double gold line and muggu dots. Most traditional, matches the logo.' },
+    { id: 'b', letter: 'B', name: 'Banana Leaf', desc: 'Leaf-shaped corners with a centre vein line. Fresh, soft and food-like — different from every other site.' },
+    { id: 'c', letter: 'C', name: 'Movie Board Plaque', desc: 'Cut-corner brass plaque like the hanging offer board, with eyelet dots. Bold and premium.' },
+  ] as const
+  return (
+    <section className="mx-auto max-w-[1180px] px-4 pb-20 pt-[132px] min-[400px]:px-5 lg:px-10 lg:pt-[150px]">
+      <Label>For approval only</Label>
+      <h1 className="font-display mt-3 text-[38px] leading-[1.05] text-[#501B17] sm:text-[52px]">Button options — pick A, B or C</h1>
+      <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#70594A]">Three new button styles, shown with the real labels used on the site. Nothing on the live pages changes until you approve one. Reply <strong className="text-[#501B17]">A</strong>, <strong className="text-[#501B17]">B</strong> or <strong className="text-[#501B17]">C</strong> and that style goes everywhere — hero, WhatsApp, call, Add and menu chips.</p>
+      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        {options.map(o => (
+          <article key={o.id} className="overflow-hidden rounded-[22px] border border-[#DFD1BC] bg-[#FFFCF6] shadow-[0_24px_48px_-34px_rgba(80,27,23,.55)]">
+            <div className="flex items-center gap-4 border-b border-[#DFD1BC] bg-[#F7EBD3] px-6 py-5">
+              <span className="font-display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#501B17] text-[22px] text-[#DCA43B]">{o.letter}</span>
+              <div><h2 className="font-display text-[23px] leading-tight text-[#501B17]">{o.name}</h2><p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#B64B2D]">Option {o.letter}</p></div>
+            </div>
+            <div className="grid gap-3 px-6 py-6">
+              <button type="button" className={`bopt bopt-${o.id} bopt-primary`}>Explore the menu <ArrowRight size={17} className="bopt-arrow" /></button>
+              <button type="button" className={`bopt bopt-${o.id} bopt-wa`}><MessageCircle size={17} /> Order on WhatsApp</button>
+              <div className="grid grid-cols-2 gap-3">
+                <button type="button" className={`bopt bopt-${o.id} bopt-ghost`}><Phone size={16} /> Call Now</button>
+                <button type="button" className={`bopt bopt-${o.id} bopt-gold`}>Full menu</button>
+              </div>
+              <div className="mt-1 flex flex-wrap items-center gap-2.5">
+                <button type="button" className={`bopt-chip bopt-${o.id} bopt-chip-active`}>Sweets</button>
+                <button type="button" className={`bopt-chip bopt-${o.id}`}>Pickles</button>
+                <button type="button" className={`bopt-add bopt-${o.id}`}><Plus size={15} /> Add</button>
+              </div>
+            </div>
+            <div className="grid gap-3 bg-[#501B17] px-6 py-6">
+              <button type="button" className={`bopt bopt-${o.id} bopt-gold`}>Order for Sankranti</button>
+              <button type="button" className={`bopt bopt-${o.id} bopt-light`}>Ask about catering</button>
+            </div>
+            <p className="px-6 py-5 text-[15px] leading-relaxed text-[#70594A]">{o.desc}</p>
+          </article>
+        ))}
+      </div>
+      <p className="mt-8 text-center text-[16px] font-semibold text-[#501B17]">Reply A, B or C — after your approval only, I will apply it to all buttons.</p>
+    </section>
   )
 }
 
