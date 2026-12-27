@@ -80,7 +80,7 @@ details p{transition:opacity .28s ease}
   .cat-card .cat-text{margin-top:0;flex:1}
 }
 @media(min-width:1024px){
-  .cat-grid{grid-template-columns:repeat(6,1fr);gap:18px}
+  .cat-grid{grid-template-columns:repeat(4,1fr);gap:22px 18px}
   .cat-card .cat-text{margin-top:16px}
 }
 
@@ -358,6 +358,7 @@ section.bg-\[\#501B17\] .menu-row:hover{background:rgba(255,252,246,.07)}
 .menu-close:active{transform:translate(1px,1px)}
 
 /* Menu premium + seasonal + uploaded emblems */
+.limited-badge{display:inline-flex;margin-left:.5rem;transform:translateY(-1px);align-items:center;border:1px solid #B64B2D;border-radius:999px;background:#FBE9DD;color:#8A2E14;padding:.14rem .55rem;vertical-align:middle;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .seasonal-badge{display:inline-flex;margin-left:.5rem;transform:translateY(-1px);align-items:center;border:1px solid #3F6B35;border-radius:999px;background:#EEF3E4;color:#2F5528;padding:.14rem .55rem;vertical-align:middle;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .menu-hero{background:radial-gradient(720px 300px at 85% 0%,rgba(220,164,59,.20),transparent 65%),linear-gradient(180deg,#F7EBD3,#FCF7ED)}
 /* scroll-margin = sticky filter bar height + 12px gap; html scroll-padding
