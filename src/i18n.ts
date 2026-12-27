@@ -164,6 +164,6 @@ export const DICT: Record<string, { te: string; kn: string }> = {
 'Kaju Katli':{te:'జీడిపప్పు కత్లీ',kn:'ಗೋಡಂಬಿ ಕತ್ಲಿ'},
 'Quality · Trusted · Hygiene · Open 24/7':{te:'నాణ్యత · నమ్మకం · శుచి · 24/7 తెరిచి ఉంటుంది',kn:'ಗುಣಮಟ್ಟ · ನಂಬಿಕೆ · ಶುಚಿತ್ವ · 24/7 ತೆರೆದಿರುತ್ತದೆ'},
 'Quality and trusted home taste':{te:'నాణ్యత, నమ్మకమైన ఇంటి రుచి',kn:'ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಮನೆಯ ರುಚಿ'},
-'Previous offer':{te:'మునుపటి ఆఫర్',kn:'ಹಿಂದಿನ ಆಫರ್'},'Next offer':{te:'తదుపరి ఆఫర్',kn:'ಮುಂದಿನ ಆಫರ್'},'Special offers':{te:'ప్రత్యేక ఆఫర్లు',kn:'ವಿಶೇಷ ಆಫರ್‌ಗಳು'},
+'Previous offer':{te:'మునుపటి ఆఫర్',kn:'ಹಿಂದಿನ ಆಫರ್'},'Next offer':{te:'తదుపరి ఆఫర్',kn:'ಮುಂದಿನ ಆಫರ್'},'Special offers':{te:'ప్రత్యేక ఆఫర్లు',kn:'ವಿಶೇಷ ಆಫರ್‌ಗಳು'},'Seasonal only':{te:'సీజన్‌లో మాత్రమే',kn:'ಋತುವಿನಲ್ಲಿ ಮಾತ್ರ'},'Seasonal':{te:'సీజనల్',kn:'ಋತುಮಾನದ'},
 }
 export const tr = (l: Lang, en: string) => (l === 'en' ? en : DICT[en]?.[l] ?? en)

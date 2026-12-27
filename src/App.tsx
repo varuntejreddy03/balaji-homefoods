@@ -117,14 +117,8 @@ function LogoMark({ lang, dark = false, height = 32, responsive = false, classNa
   )
 }
 
-function SacredEmblems({ className = '', lang = 'en' as Lang }: { className?: string; lang?: Lang }) {
-  return (
-    <span className={`inline-flex items-center gap-3 text-[#B64B2D] ${className}`} role="img" aria-label={tr(lang,'Namam, Shankha and Chakra')}>
-      <svg viewBox="0 0 24 32" className="h-7 w-auto" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M5 3v13c0 6 3 10 7 13 4-3 7-7 7-13V3"/><path d="M12 8v16" stroke="#DCA43B"/></svg>
-      <svg viewBox="0 0 32 32" className="h-7 w-auto" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M20 3c6 3 8.5 9 6.5 15C24.8 23 20 26.5 15 27l-3.5 3c-.6.5-1.5 0-1.4-.8L11 24C6.5 21.5 4 16.5 5.5 11.5 7.3 5.8 13 2.6 20 3Z"/><path d="M19.5 8c3.4 2 4.8 5.6 3.6 9.4-1 3.2-4 5.4-7.4 5.6M10 12.5c2.8-2.6 7-3.4 10.6-2M11.5 24.5c3 .8 6.4.2 9-1.6"/></svg>
-      <svg viewBox="0 0 32 32" className="h-7 w-auto" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3.2" fill="#DCA43B" stroke="none"/>{Array.from({length:12}).map((_,i)=>{const t=i*Math.PI/6;return <line key={i} x1={16+4.5*Math.cos(t)} y1={16+4.5*Math.sin(t)} x2={16+11*Math.cos(t)} y2={16+11*Math.sin(t)}/>})}</svg>
-    </span>
-  )
+function SacredEmblems({ className = '', lang = 'en' as Lang, large = false }: { className?: string; lang?: Lang; large?: boolean }) {
+  return <img src="/media/emblems-v2.png" alt={tr(lang,'Namam, Shankha and Chakra')} width={900} height={406} decoding="async" className={`${large ? 'h-16' : 'h-7'} w-auto object-contain ${className}`} />
 }
 
 function Label({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -177,7 +171,7 @@ export default function App() {
       {langGate && (
         <div className="fixed inset-0 z-[80] grid place-items-center bg-[#FCF7ED] px-5" role="dialog" aria-label="Choose your language">
           <div className="w-full max-w-[440px] text-center">
-            <SacredEmblems lang={lang} className="justify-center" />
+            <SacredEmblems lang={lang} large className="mx-auto" />
             <span className="mt-5 flex justify-center"><LogoMark lang={lang} height={52} /></span><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.22em] text-[#B64B2D]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-2 font-display text-[19px] text-[#501B17]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#70594A]">{tr(lang,'Andhra Home Foods')}</p>
             <h2 className="font-display mt-2 text-[34px] text-[#501B17]">Choose your language</h2>
             <p className="mt-2 text-[15.5px] text-[#70594A]">మీ భాష ఎంచుకోండి · ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</p>
@@ -334,7 +328,7 @@ function MenuRow({ p, add, cart, lang, dark = false, className = '' }: { p: Prod
   return (
     <div data-reveal className={`menu-row grid min-h-[60px] items-center gap-2 py-2 min-[360px]:gap-3 ${dark ? 'text-[#FCF7ED]' : 'text-[#2C1712]'} ${className}`}>
       <span className="flex min-w-0 items-center gap-2.5 text-[14px] font-medium leading-snug min-[360px]:text-[16.5px]">
-        <span className="min-w-0">{tr(lang,p.name)}{p.star && <span className="ml-2 inline-flex translate-y-[-1px] items-center gap-1 rounded-full bg-[#DCA43B] px-2 py-0.5 align-middle text-[10.5px] font-bold uppercase tracking-wide text-[#2C1712]"><Star size={11} fill="currentColor" /> {tr(lang,'Star item')}</span>}</span>
+        <span className="min-w-0">{tr(lang,p.name)}{p.star && <span className="ml-2 inline-flex translate-y-[-1px] items-center gap-1 rounded-full bg-[#DCA43B] px-2 py-0.5 align-middle text-[10.5px] font-bold uppercase tracking-wide text-[#2C1712]"><Star size={11} fill="currentColor" /> {tr(lang,'Star item')}</span>}{p.seasonal && <span className="seasonal-badge">{tr(lang,'Seasonal only')}</span>}</span>
         <span className="ledger-dots hidden min-[360px]:block" aria-hidden />
       </span>
       <span className={`tnum whitespace-nowrap text-[15px] font-semibold min-[360px]:text-[17px] ${dark ? 'text-[#DCA43B]' : 'text-[#501B17]'}`}>{inr(p.price)}{p.perKg && <span className={`text-[12.5px] font-semibold ${dark ? 'text-[#FCF7ED]/70' : 'text-[#70594A]'}`}>/kg</span>}</span>
@@ -447,7 +441,7 @@ function Offers({ lang }: { lang: Lang }) {
       tag: { en: 'Combo offer', te: 'కాంబో ఆఫర్', kn: 'ಕಾಂಬೋ ಆಫರ್' },
       title: { en: 'Boondi Laddu + Kara Boondi', te: 'బూందీ లడ్డు + కారా బూందీ', kn: 'ಬೂಂದಿ ಲಡ್ಡು + ಕಾರಾ ಬೂಂದಿ' },
       body: { en: 'Sweet boondi laddu with spicy kara boondi together at one combo price — quality, trusted favourites for festivals and tea time. Pack size confirmed on WhatsApp.', te: 'తీపి బూందీ లడ్డు, కారం బూందీ కలిపి ఒకే కాంబో ధరకు — పండుగలు, టీ సమయానికి నాణ్యత, నమ్మకమైన ఇష్టాలు. ప్యాక్ సైజు వాట్సాప్‌లో నిర్ధారిస్తాము.', kn: 'ಸಿಹಿ ಬೂಂದಿ ಲಡ್ಡು, ಖಾರ ಬೂಂದಿ ಒಟ್ಟಿಗೆ ಒಂದೇ ಕಾಂಬೋ ಬೆಲೆಗೆ — ಹಬ್ಬ, ಚಹಾ ಸಮಯಕ್ಕೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಇಷ್ಟಗಳು. ಪ್ಯಾಕ್ ಗಾತ್ರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.' },
-      price: '₹750', img: '/media/food/item-boondi-laddu-v3.jpg', alt: { en: 'Boondi laddu', te: 'బూందీ లడ్డు', kn: 'ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#7A3B12',
+      price: '₹750', img: '/media/food/item-boondi-laddu-v4.jpg', alt: { en: 'Boondi laddu', te: 'బూందీ లడ్డు', kn: 'ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#7A3B12',
       cta: { en: 'Order combo on WhatsApp', te: 'వాట్సాప్‌లో కాంబో ఆర్డర్ చేయండి', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಾಂಬೋ ಆರ್ಡರ್ ಮಾಡಿ' },
       msg: 'Hello Balaji Homefoods, I would like the Boondi Laddu + Kara Boondi combo at ₹750.\nName:\nDelivery address:',
     },
@@ -626,7 +620,7 @@ function Home({ lang, go, add, cart }: Ctx) {
           <div>
             <div className="sig-grid">
               {([
-                ['Arisilu', '/media/food/item-arisilu.webp'],
+                ['Arisilu', '/media/food/item-arisilu-v2.jpg'],
                 ['Chicken Pickle', '/media/food/item-chicken-pickle.webp'],
                 ['Palli Pakodi', '/media/food/item-pakodi.webp'],
                 ['Mango Pickle', '/media/food/item-mango-pickle.webp'],
@@ -637,7 +631,7 @@ function Home({ lang, go, add, cart }: Ctx) {
                   <div key={name} data-reveal className="sig-card">
                     <div className="img-zoom overflow-hidden"><img src={img} alt={tr(lang,name)} width={600} height={750} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" /></div>
                     <div className="sig-body">
-                      <p className="min-w-0 text-[14.5px] font-semibold leading-snug">{tr(lang,p.name)}</p>
+                      <p className="min-w-0 text-[14.5px] font-semibold leading-snug">{tr(lang,p.name)}{p.seasonal && <span className="seasonal-badge">{tr(lang,'Seasonal only')}</span>}</p>
                       <p className="tnum mt-1 text-[14px] font-semibold text-[#DCA43B]">{inr(p.price)}{p.perKg ? '/kg' : ''}</p>
                       <div className="mt-3">{qty === 0
                         ? <button onClick={() => add(p)} className="add-btn add-btn-dark" aria-label={`${tr(lang,'Add')} ${tr(lang,p.name)}`}><Plus size={15} /> {tr(lang,'Add')}</button>
@@ -818,9 +812,9 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
   const count = Object.values(cart).reduce((a, b) => a + b, 0)
   return (
     <>
-      <section className="pt-[105px] lg:pt-[117px]">
+      <section className="menu-hero pt-[105px] lg:pt-[117px]">
         <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-10 lg:px-10 lg:pb-10 lg:pt-14">
-          <div data-hero-fade><Label>{tr(lang,'Balaji Homefoods')}</Label></div>
+          <div data-hero-fade className="flex items-center justify-between gap-4"><Label>{tr(lang,'Balaji Homefoods')}</Label><SacredEmblems lang={lang} className="hidden min-[430px]:block" /></div>
           <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">{tr(lang,'Our menu')}</h1>
           <p data-hero-fade className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Explore all 48 items and build your WhatsApp order. Pack sizes for items not marked /kg, and shipping charges, are confirmed on WhatsApp.')}</p>
         </div>
@@ -854,7 +848,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
           </div>
         )}
         {shown.map(({ c, items }) => (
-          <section key={c.id} className="grid gap-5 border-t border-[#DFD1BC] py-10 first:border-t-0 first:pt-0 lg:grid-cols-[340px_1fr] lg:gap-14">
+          <section key={c.id} className="menu-cat grid gap-5 py-8 lg:grid-cols-[340px_1fr] lg:gap-14 lg:py-10">
             <div className="flex flex-wrap items-center gap-4 lg:sticky lg:top-40 lg:block lg:self-start">
               <div data-reveal className="cat-head-img img-zoom h-[84px] w-[84px] shrink-0 overflow-hidden lg:h-auto lg:w-auto">
                 <img src={CAT_IMG[c.id]} alt={lang==='en'?c.en:lang==='te'?c.te:c.kn} width={900} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover lg:aspect-[4/3]" />
@@ -868,7 +862,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
                 <p data-reveal className="basis-full mt-1.5 text-[14.5px] leading-relaxed text-[#70594A]"><span className="font-semibold text-[#501B17]">{lang === 'te' ? 'నిల్వ: ' : lang === 'kn' ? 'ಸಂಗ್ರಹ: ' : 'Store: '}</span>{CAT_INFO[c.id].tip[lang]}</p>
               </div>
             </div>
-            <div className="grid content-start gap-x-12 min-[1240px]:grid-cols-2">
+            <div className="menu-list grid content-start gap-x-12 min-[1240px]:grid-cols-2">
               {items.map(p => <MenuRow key={p.name} p={p} add={add} cart={cart}  lang={lang} />)}
             </div>
           </section>

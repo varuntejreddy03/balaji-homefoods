@@ -8,7 +8,7 @@ export const MAPS = 'https://maps.app.goo.gl/ZtFjFD7VaAqEyRUN7?g_st=awb'
 export const waLink = (msg: string) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
 
 export type Cat = 'sweets' | 'hots' | 'pickles' | 'podies'
-export interface Product { name: string; price: number; perKg?: boolean; cat: Cat; note?: string; star?: boolean; img?: string }
+export interface Product { name: string; price: number; perKg?: boolean; cat: Cat; note?: string; star?: boolean; seasonal?: boolean; img?: string }
 
 const p = (cat: Cat) => (name: string, price: number, perKg = false, note?: string): Product => ({ name, price, perKg, cat, note })
 const s = p('sweets'), h = p('hots'), pk = p('pickles'), pd = p('podies')
@@ -37,12 +37,12 @@ export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string;
 
 // Star items named by client; licensed Pexels/Wikimedia Commons illustrative photos (not client-sent images).
 const ITEM_IMG: Record<string, string> = {
-  'Bondhi Laddu': '/media/food/item-boondi-laddu-v3.jpg',
+  'Bondhi Laddu': '/media/food/item-boondi-laddu-v4.jpg',
   'Madatha Kaja': '/media/food/item-madatha-kaja.webp',
   'Chethi Chakkalu': '/media/food/item-chakkalu.webp',
   'Karaposa': '/media/food/item-karapusa.webp',
   'Chicken Pickle': '/media/food/item-chicken-pickle.webp',
-  'Arisilu': '/media/food/item-arisilu.webp',
+  'Arisilu': '/media/food/item-arisilu-v2.jpg',
   'Mango Pickle': '/media/food/item-mango-pickle.webp',
   'Palli Pakodi': '/media/food/item-pakodi.webp',
   'Venna Undalu': '/media/food/item-venna-undalu.webp',
@@ -56,5 +56,6 @@ const ITEM_IMG: Record<string, string> = {
   'Kandi Karam': '/media/food/item-kandi-karam.webp',
 }
 const STAR = new Set(['Bondhi Laddu', 'Madatha Kaja', 'Chethi Chakkalu', 'Karaposa'])
-for (const p of PRODUCTS) if (ITEM_IMG[p.name]) { p.img = ITEM_IMG[p.name]; if (STAR.has(p.name)) p.star = true }
+const SEASONAL = new Set(['Magayi Pickle', 'Mango Pickle'])
+for (const p of PRODUCTS) { if (SEASONAL.has(p.name)) p.seasonal = true; if (ITEM_IMG[p.name]) { p.img = ITEM_IMG[p.name]; if (STAR.has(p.name)) p.star = true } }
 export const STAR_ITEMS = PRODUCTS.filter(p => p.star)
