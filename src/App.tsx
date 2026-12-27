@@ -512,10 +512,10 @@ function Home({ lang, go, add, cart }: Ctx) {
           <div>
             <div className="sig-grid">
               {([
-                ['Bondhi Laddu', '/media/food/item-boondi-laddu.webp'],
+                ['Arisilu', '/media/food/item-arisilu.webp'],
                 ['Chicken Pickle', '/media/food/item-chicken-pickle.webp'],
-                ['Karaposa', '/media/food/item-karapusa.webp'],
-                ['Madatha Kaja', '/media/food/item-madatha-kaja.webp'],
+                ['Palli Pakodi', '/media/food/item-pakodi.webp'],
+                ['Mango Pickle', '/media/food/item-mango-pickle.webp'],
               ] as [string, string][]).map(([name, img]) => {
                 const p = PRODUCTS.find(x => x.name === name)!
                 const qty = cart[p.name] || 0
@@ -818,7 +818,7 @@ function About({ lang, go }: Ctx) {
         <div className="mt-14"><Occasions lang={lang} /></div>
         <div className="grid gap-6 sm:grid-cols-2">
           <div data-reveal className="img-zoom overflow-hidden rounded-2xl"><img src="/media/food/chakkalu.webp" alt={tr(lang,'Chakkalu on a wooden board')} width={900} height={700} loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
-          <div data-reveal className="img-zoom overflow-hidden rounded-2xl"><img src="/media/food/pickle-jar.webp" alt={tr(lang,'A jar of mango pickle')} width={900} height={700} loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
+          <div data-reveal className="img-zoom overflow-hidden rounded-2xl"><img src="/media/food/pickle-jar.webp" alt={tr(lang,'Mango pickle with spices')} width={900} height={700} loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
         </div>
       </section>
     </>

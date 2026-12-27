@@ -1,6 +1,14 @@
 # Photo credits
 
-Food images are illustrative, from Pexels and Wikimedia Commons (CC), as noted in the site footer. Not client-sent images.
+Food images are illustrative, licensed, and not client-sent or competitor images. Godavari Vantillu was used only as a category/presentation reference; none of its photos were copied and no watermark was removed.
 
-- Karapusa (`public/media/food/item-karapusa.webp`): cropped from "Sev 2013-12-01 16-57.jpg" by Randhirreddy, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Sev_2013-12-01_16-57.jpg
-- Chicken Pickle (`public/media/food/item-chicken-pickle.webp`): cropped from "Andhra Chicken Pickle.jpg" by Sreeb441, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Andhra_Chicken_Pickle.jpg
+- Madatha Kaja: SnapMeUp, Wikimedia Commons, CC BY-SA, cropped/graded. https://commons.wikimedia.org/wiki/File:Andhra_Telangana_Sweet_-_Madatha_Kaja.jpg
+- Chakkalu / hot items: BHARATHESHA ALASANDEMAJALU, "Nippattu (Rice crackers)", Wikimedia Commons, CC BY-SA 3.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Nippattu_(Rice_crackers).jpg
+- Karapusa / sev: Aarti tripathi pandey, "Besan ke sev", Wikimedia Commons, CC BY-SA 4.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Besan_ke_sev.JPG
+- Arisilu: Jagisnowjughead, Wikimedia Commons, CC BY-SA 4.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Ariselu_or_Adhirasam_or_Kajjaya_or_Athirasa.jpg
+- Pickles assortment: Sreeb441, Wikimedia Commons, CC BY-SA 4.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Pickles_of_India.jpg
+- Chicken Pickle: Sreeb441, Wikimedia Commons, CC BY-SA 4.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Andhra_Chicken_Pickle.jpg
+- Mango Pickle / Avakai: Sreeb441, Wikimedia Commons, CC BY-SA 4.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Famous_Mango_Pickle_of_India.jpg
+- Podies: Booradleyp1, "Idli Podi", Wikimedia Commons, CC BY-SA 4.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Idli_Podi.jpg
+- Palli Pakodi: Pinaki Panda, Pexels License, cropped/graded. https://www.pexels.com/photo/33104648/
+- Remaining food photos: Pexels / Wikimedia Commons (CC) as noted in the site footer.
