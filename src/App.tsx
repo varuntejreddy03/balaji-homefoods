@@ -485,6 +485,78 @@ function Offers({ lang }: { lang: Lang }) {
   )
 }
 
+function Kite({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 92" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <path d="M30 4 L52 30 L30 58 L8 30 Z" />
+      <path d="M8 30 H52 M30 4 V58" />
+      <path d="M30 58 C24 66 36 70 30 78 C26 83 32 86 30 90" />
+      <path d="M24 68 l-6-3 M36 74 l6-3 M25 82 l-6-3" />
+    </svg>
+  )
+}
+
+function SankrantiBanner({ lang, add }: { lang: Lang; add: Ctx['add'] }) {
+  const copy = {
+    tag: { en: 'Happy Sankranti', te: 'సంక్రాంతి శుభాకాంక్షలు', kn: 'ಸಂಕ್ರಾಂತಿ ಶುಭಾಶಯಗಳು' },
+    title: { en: 'Celebrate Sankranti with Balaji', te: 'బాలాజీతో సంక్రాంతి జరుపుకోండి', kn: 'ಬಾಲಾಜಿಯೊಂದಿಗೆ ಸಂಕ್ರಾಂತಿ ಆಚರಿಸಿ' },
+    body: {
+      en: 'Arisilu, boondi laddu, chakkalu and karapusa — quality, trusted festive favourites for your home, pooja and guests.',
+      te: 'అరిసిలు, బూందీ లడ్డు, చక్కలు, కారపూస — మీ ఇంటికి, పూజకు, అతిథులకు నాణ్యత, నమ్మకమైన పండుగ ఇష్టాలు.',
+      kn: 'ಅರಿಸಿಲು, ಬೂಂದಿ ಲಡ್ಡು, ಚಕ್ಕಲು, ಕಾರಪೂಸ — ನಿಮ್ಮ ಮನೆಗೆ, ಪೂಜೆಗೆ, ಅತಿಥಿಗಳಿಗೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಹಬ್ಬದ ಇಷ್ಟಗಳು.',
+    },
+    tap: { en: 'Tap an item to add it to your order', te: 'ఆర్డర్‌కు చేర్చడానికి వస్తువును నొక్కండి', kn: 'ಆರ್ಡರ್‌ಗೆ ಸೇರಿಸಲು ವಸ್ತುವನ್ನು ಒತ್ತಿ' },
+    cta: { en: 'Order for Sankranti on WhatsApp', te: 'సంక్రాంతి కోసం వాట్సాప్‌లో ఆర్డర్ చేయండి', kn: 'ಸಂಕ್ರಾಂತಿಗಾಗಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ' },
+    arisiluAlt: { en: 'Arisilu with sesame, a Sankranti sweet', te: 'నువ్వులతో అరిసిలు, సంక్రాంతి తీపి', kn: 'ಎಳ್ಳಿನೊಂದಿಗೆ ಅರಿಸಿಲು, ಸಂಕ್ರಾಂತಿ ಸಿಹಿ' },
+  }
+  const items = ['Arisilu', 'Sp. Arisilu (Pure Ghee)', 'Bondhi Laddu', 'Chethi Chakkalu', 'Karaposa']
+    .map(n => PRODUCTS.find(p => p.name === n)!).filter(Boolean)
+  const label = (n: string) => n === 'Bondhi Laddu' ? 'Boondi Laddu' : n === 'Chethi Chakkalu' ? 'Chakkalu' : n === 'Karaposa' ? 'Karapusa' : n
+  const msg = 'Hello Balaji Homefoods, I would like to order for Sankranti.\nItems:\nName:\nDelivery address:'
+  return (
+    <div data-hero-fade className="relative mx-auto max-w-[1280px] px-5 pt-6 lg:px-10 lg:pt-9">
+      <article aria-label={copy.title[lang]} className="sankranti-banner relative overflow-hidden rounded-3xl text-[#FCF7ED] shadow-[0_30px_64px_-30px_rgba(44,23,18,.65)]">
+        <MugguBorder className="h-5 w-full text-[#DCA43B] opacity-45" />
+        <Kite className="sankranti-kite pointer-events-none absolute right-[38%] top-7 hidden h-20 w-14 text-[#DCA43B] opacity-50 md:block" />
+        <Kite className="sankranti-kite sankranti-kite-2 pointer-events-none absolute right-5 top-8 h-14 w-10 text-[#FCF7ED] opacity-35 lg:right-[34%]" />
+        <MugguMotif size={120} className="pointer-events-none absolute -left-8 -bottom-10 text-[#DCA43B] opacity-[0.16]" />
+        <div className="relative grid items-center gap-6 px-5 py-6 min-[430px]:px-7 lg:grid-cols-[1fr_auto] lg:gap-10 lg:px-11 lg:py-9">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#DCA43B]/60 bg-[#DCA43B]/15 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#E8B84E]">
+              <MugguMotif size={16} className="text-[#E8B84E]" /> {copy.tag[lang]}
+            </p>
+            <h2 className="font-display mt-4 max-w-[640px] text-[clamp(28px,7.6vw,38px)] leading-[1.14] lg:text-[52px]">{copy.title[lang]}</h2>
+            <p className="mt-3 max-w-[560px] text-[16px] leading-relaxed text-[#FCF7ED]/90 lg:text-[17px]">{copy.body[lang]}</p>
+            <p className="mt-5 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#FCF7ED]/70">{copy.tap[lang]}</p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {items.map(p => (
+                <button key={p.name} onClick={() => add(p)} aria-label={`${tr(lang, 'Add')} ${tr(lang, label(p.name))}`}
+                  className="sankranti-chip inline-flex items-center gap-2 rounded-full border border-[#FCF7ED]/35 bg-[#FFFCF6]/10 py-2 pl-4 pr-3 text-[14.5px] font-semibold text-[#FCF7ED] backdrop-blur transition hover:border-[#DCA43B] hover:bg-[#DCA43B]/20 active:scale-[0.98]">
+                  {tr(lang, label(p.name))}
+                  <span className="tnum font-bold text-[#E8B84E]">{inr(p.price)}{p.perKg ? '/kg' : ''}</span>
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#DCA43B] text-[#2C1712]"><Plus size={13} /></span>
+                </button>
+              ))}
+            </div>
+            <a href={waLink(msg)} target="_blank" rel="noreferrer" className="btn btn-wa mt-6"><MessageCircle size={18} /> {copy.cta[lang]}</a>
+          </div>
+          <div className="relative mx-auto flex items-end gap-3 lg:mx-0">
+            <div className="sankranti-arch img-zoom relative w-[150px] overflow-hidden min-[430px]:w-[190px] lg:w-[240px]">
+              <img src="/media/food/sankranti-arisilu.jpg" alt={copy.arisiluAlt[lang]} width={700} height={850} loading="eager" decoding="async" className="aspect-[4/5] w-full object-cover" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2.5 pt-8 text-center text-[13px] font-bold">{tr(lang, 'Arisilu')} · <span className="tnum text-[#E8B84E]">₹400</span></span>
+            </div>
+            <div className="sankranti-arch img-zoom relative w-[130px] overflow-hidden max-[429px]:hidden lg:w-[190px]">
+              <img src="/media/food/sankranti-laddu.jpg" alt={tr(lang, 'Boondi Laddu')} width={700} height={850} loading="eager" decoding="async" className="aspect-[4/5] w-full object-cover" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2.5 pt-8 text-center text-[13px] font-bold">{tr(lang, 'Boondi Laddu')} · <span className="tnum text-[#E8B84E]">₹400/kg</span></span>
+            </div>
+          </div>
+        </div>
+        <MugguBorder className="h-5 w-full text-[#DCA43B] opacity-45" />
+      </article>
+    </div>
+  )
+}
+
 function Home({ lang, go, add, cart }: Ctx) {
   const featured = ['Bondhi Laddu', 'Sp. Arisilu (Pure Ghee)', 'Kaju Katli', 'Madatha Kaja', 'Chakkidalu', 'Karaposa', 'Ribbon Pakodi', 'Kara Boondi', 'Chicken Pickle', 'Gongura Pickle', 'Mango Pickle', 'Nalla Karam'].map(n => PRODUCTS.find(p => p.name === n)!)
   return (
@@ -492,7 +564,8 @@ function Home({ lang, go, add, cart }: Ctx) {
       {/* HERO — one focal point */}
       <section className="hero-stage pt-[105px] lg:pt-[117px]">
         <div className="hero-ghost" aria-hidden>Balaji</div>
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-14 pt-10 lg:min-h-[760px] lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-20">
+        <SankrantiBanner lang={lang} add={add} />
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-14 pt-10 lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-16">
           <div>
             <div data-hero-fade><Label>{tr(lang,'Authentic Indian Cuisine · Andhra Home Foods')}</Label></div>
             <h1 data-hero-fade className="font-display font-hero mt-5 text-[36px] min-[390px]:text-[48px] min-[430px]:text-[52px] lg:text-[clamp(72px,6.2vw,92px)] text-[#501B17]">

@@ -250,6 +250,19 @@ details p{transition:opacity .28s ease}
 .hero-plate-price{margin-left:.4rem;padding-left:.8rem;border-left:1px solid #DFD1BC;font-weight:700;color:#B64B2D;white-space:nowrap}
 @media(max-width:389px){.hero-plate{gap:.6rem;padding:.65rem .8rem}.hero-plate-price{display:none}}
 
+/* Sankranti hero banner */
+.sankranti-banner{background:
+ radial-gradient(560px 300px at 92% -10%,rgba(220,164,59,.38),transparent 62%),
+ radial-gradient(480px 320px at -6% 110%,rgba(182,75,45,.5),transparent 60%),
+ linear-gradient(120deg,#3D130F 0%,#501B17 48%,#7A2E1B 100%);
+ border:1.5px solid rgba(220,164,59,.55)}
+.sankranti-arch{border-radius:999px 999px 18px 18px;border:1.5px solid rgba(220,164,59,.65);
+ box-shadow:0 26px 48px -22px rgba(0,0,0,.65)}
+.sankranti-kite{animation:sankrantiFloat 5s ease-in-out infinite}
+.sankranti-kite-2{animation-delay:-2.4s}
+@keyframes sankrantiFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.sankranti-kite{animation:none}}
+
 /* Marquee signature */
 .item-marquee{overflow:hidden;background:#2C1712;border-block:1px solid #501B17;padding:.85rem 0}
 .item-marquee-track{display:flex;width:max-content;animation:marquee 46s linear infinite}
