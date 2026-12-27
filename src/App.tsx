@@ -13,7 +13,7 @@ const NAV: Page[] = ['home', 'products', 'caterers', 'about', 'contact']
 const pathOf = (p: Page) => (p === 'home' ? '/' : `/${p}`)
 const pageOf = (): Page => { const s = location.pathname.replace(/\//g, '') as Page; return PAGES.includes(s) ? s : 'home' }
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
-const CAT_IMG: Record<Cat, string> = { sweets: '/media/food/hero-laddu-v3.jpg', hots: '/media/food/hots.webp', pickles: '/media/food/pickles.webp', podies: '/media/food/podies.webp' }
+const CAT_IMG: Record<Cat, string> = { sweets: '/media/food/boondi-laddu-v5.jpg', hots: '/media/food/hots.webp', pickles: '/media/food/pickles.webp', podies: '/media/food/podies.webp' }
 const CAT_LINE: Record<Cat, string> = {
   sweets: 'Bondhi laddu, kaju katli, arisilu, madatha kaja, chikki.',
   hots: 'Chakkalu, karaposa, kara boondi, ribbon pakodi.',
@@ -435,7 +435,7 @@ function Offers({ lang }: { lang: Lang }) {
       tag: { en: 'Combo offer', te: 'కాంబో ఆఫర్', kn: 'ಕಾಂಬೋ ಆಫರ್' },
       title: { en: 'Boondi Laddu + Kara Boondi', te: 'బూందీ లడ్డు + కారా బూందీ', kn: 'ಬೂಂದಿ ಲಡ್ಡು + ಕಾರಾ ಬೂಂದಿ' },
       body: { en: 'Sweet boondi laddu with spicy kara boondi together at one combo price — quality, trusted favourites for festivals and tea time. Pack size confirmed on WhatsApp.', te: 'తీపి బూందీ లడ్డు, కారం బూందీ కలిపి ఒకే కాంబో ధరకు — పండుగలు, టీ సమయానికి నాణ్యత, నమ్మకమైన ఇష్టాలు. ప్యాక్ సైజు వాట్సాప్‌లో నిర్ధారిస్తాము.', kn: 'ಸಿಹಿ ಬೂಂದಿ ಲಡ್ಡು, ಖಾರ ಬೂಂದಿ ಒಟ್ಟಿಗೆ ಒಂದೇ ಕಾಂಬೋ ಬೆಲೆಗೆ — ಹಬ್ಬ, ಚಹಾ ಸಮಯಕ್ಕೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಇಷ್ಟಗಳು. ಪ್ಯಾಕ್ ಗಾತ್ರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.' },
-      price: '₹750', img: '/media/food/item-boondi-laddu-v4.jpg', alt: { en: 'Boondi laddu', te: 'బూందీ లడ్డు', kn: 'ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#7A3B12',
+      price: '₹750', img: '/media/food/boondi-laddu-v5.jpg', alt: { en: 'Boondi laddu', te: 'బూందీ లడ్డు', kn: 'ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#7A3B12',
       cta: { en: 'Order combo on WhatsApp', te: 'వాట్సాప్‌లో కాంబో ఆర్డర్ చేయండి', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಾಂಬೋ ಆರ್ಡರ್ ಮಾಡಿ' },
       msg: 'Hello Balaji Homefoods, I would like the Boondi Laddu + Kara Boondi combo at ₹750.\nName:\nDelivery address:',
     },
@@ -511,7 +511,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <div className="hero-arch-frame" aria-hidden />
             <MangoBranch className="pointer-events-none absolute -left-2 -top-10 z-20 h-24 w-32 text-[#B64B2D] opacity-[0.22] lg:-left-10 lg:h-32 lg:w-44" />
             <div className="hero-arch img-zoom relative overflow-hidden">
-              <img data-hero-img src="/media/food/hero-laddu-v3.jpg" alt={tr(lang,'Plate of boondi laddu with cashew and pistachio')} width={1200} height={896} fetchPriority="high" decoding="async" className="h-[400px] w-full object-cover object-[50%_42%] min-[430px]:h-[500px] lg:h-[660px]" />
+              <img data-hero-img src="/media/food/boondi-laddu-v5.jpg" alt={tr(lang,'Plate of boondi laddu with pistachio')} width={1200} height={1200} fetchPriority="high" decoding="async" className="h-[400px] w-full object-cover object-[50%_50%] min-[430px]:h-[500px] lg:h-[660px]" />
               <div className="hero-vignette" aria-hidden />
             </div>
             <div className="hero-plate">

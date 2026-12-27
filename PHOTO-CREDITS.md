@@ -12,3 +12,4 @@ Food images are illustrative, licensed, and not client-sent or competitor images
 - Podies: Booradleyp1, "Idli Podi", Wikimedia Commons, CC BY-SA 4.0, cropped/graded. https://commons.wikimedia.org/wiki/File:Idli_Podi.jpg
 - Palli Pakodi: Pinaki Panda, Pexels License, cropped/graded. https://www.pexels.com/photo/33104648/
 - Remaining food photos: Pexels / Wikimedia Commons (CC) as noted in the site footer.
+- Boondi Laddu (hero / sweets / star item / combo / og:image): image supplied by Varun on 2026-12-27, resized/optimized.
