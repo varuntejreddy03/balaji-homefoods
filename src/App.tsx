@@ -38,13 +38,13 @@ function useMotion(page: Page) {
         gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.05, ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 88%' } })
       })
-      ScrollTrigger.batch('[data-reveal]', {
-        start: 'top 92%',
-        onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', overwrite: true }),
+      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => {
+        gsap.to(el, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', overwrite: true,
+          scrollTrigger: { trigger: el, start: 'top 94%', once: true } })
       })
     })
     const id = setTimeout(() => ScrollTrigger.refresh(), 350)
-    const safety = setTimeout(() => gsap.set('[data-hero-fade]', { clearProps: 'all' }), 2200)
+    const safety = setTimeout(() => { gsap.set('[data-hero-fade]', { clearProps: 'all' }); document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) gsap.set(el, { opacity: 1, y: 0 }) }) }, 2200)
     return () => { clearTimeout(id); clearTimeout(safety); ctx.revert() }
   }, [page])
 }
@@ -111,8 +111,14 @@ export default function App() {
   const [langGate, setLangGate] = useState(() => !localStorage.getItem('balaji-lang') && !new URLSearchParams(location.search).get('lang'))
   useEffect(() => { localStorage.setItem('balaji-lang', lang); document.documentElement.lang = lang }, [lang])
   useEffect(() => { const on = () => setPage(pageOf()); addEventListener('popstate', on); return () => removeEventListener('popstate', on) }, [])
-  useEffect(() => { document.title = `${t(page, lang)} — Balaji Homefoods and Caterers`; scrollTo({ top: 0 }) }, [page, lang])
-  useEffect(() => { document.body.style.overflow = menu || cartOpen ? 'hidden' : '' }, [menu, cartOpen])
+  useEffect(() => { document.title = `${t(page, lang)} — Balaji Homefoods and Caterers` }, [page, lang])
+  useEffect(() => { scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior }) }, [page])
+  useEffect(() => {
+    const lock = menu || cartOpen || langGate
+    document.documentElement.style.overflow = lock ? 'hidden' : ''
+    document.body.style.overflow = lock ? 'hidden' : ''
+    return () => { document.documentElement.style.overflow = ''; document.body.style.overflow = '' }
+  }, [menu, cartOpen, langGate])
   useMotion(page)
   useEffect(() => {
     const el = document.querySelector('[data-hero-actions]')
@@ -390,7 +396,7 @@ function Home({ lang, go, add, cart }: Ctx) {
   return (
     <>
       {/* HERO — one focal point */}
-      <section className="hero-stage pt-[104px] lg:pt-[116px]">
+      <section className="hero-stage pt-[105px] lg:pt-[117px]">
         <div className="hero-ghost" aria-hidden>Balaji</div>
         <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-14 pt-10 lg:min-h-[760px] lg:grid-cols-2 lg:gap-14 lg:px-10 lg:py-20">
           <div>
@@ -701,14 +707,14 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
   const count = Object.values(cart).reduce((a, b) => a + b, 0)
   return (
     <>
-      <section className="pt-[104px] lg:pt-[116px]">
+      <section className="pt-[105px] lg:pt-[117px]">
         <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-10 lg:px-10 lg:pb-10 lg:pt-14">
           <div data-hero-fade><Label>{tr(lang,'Balaji Homefoods')}</Label></div>
           <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">{tr(lang,'Our menu')}</h1>
           <p data-hero-fade className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Explore all 47 items and build your WhatsApp order. Pack sizes for items not marked /kg, and shipping charges, are confirmed on WhatsApp.')}</p>
         </div>
       </section>
-      <div className="sticky top-[104px] z-30 border-y border-[#DFD1BC] bg-[#FCF7ED]/97 backdrop-blur lg:top-[116px]">
+      <div className="sticky top-[105px] z-30 border-y border-[#DFD1BC] bg-[#FCF7ED]/97 backdrop-blur lg:top-[117px]">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-3 min-[400px]:px-5 lg:flex-row lg:items-center lg:px-10">
           <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 min-[400px]:-mx-5 min-[400px]:px-5 lg:mx-0 lg:px-0">
           {(['all', ...CATS.map(c => c.id)] as (Cat | 'all')[]).map(id => {
@@ -771,7 +777,7 @@ function About({ lang, go }: Ctx) {
   const counts = CATS.map(c => ({ c, n: PRODUCTS.filter(p => p.cat === c.id).length }))
   return (
     <>
-      <section className="pt-[104px] lg:pt-[116px]">
+      <section className="pt-[105px] lg:pt-[117px]">
         <div className="mx-auto max-w-[1280px] px-5 pt-10 lg:px-10 lg:pt-14">
           <div data-hero-fade><Label>{tr(lang,'About Balaji')}</Label></div>
           <h1 data-hero-fade className="font-display mt-3 max-w-[900px] text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">{tr(lang,'The flavours we grew up with.')}</h1>
@@ -832,7 +838,7 @@ function Caterers({ lang }: Ctx) {
   const input = 'h-[52px] w-full rounded-[10px] border border-[#DCCDBA] bg-[#FFFCF6] px-4 text-[16px] font-medium outline-none transition focus:border-[#B64B2D]'
   const label = 'mb-2 block text-[12px] font-semibold uppercase tracking-[0.10em] text-[#501B17]'
   return (
-    <section className="pt-[104px] lg:pt-[116px]">
+    <section className="pt-[105px] lg:pt-[117px]">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-10 lg:grid-cols-[55fr_45fr] lg:gap-14 lg:px-10 lg:py-20">
         <div>
           <div data-hero-fade><Label>{tr(lang,'Balaji Catering')}</Label></div>
@@ -884,7 +890,7 @@ function Caterers({ lang }: Ctx) {
 
 function FeedbackPage({ go, lang }: Ctx) {
   return (
-    <section className="pt-[104px] lg:pt-[116px]">
+    <section className="pt-[105px] lg:pt-[117px]">
       <div className="mx-auto max-w-[820px] px-5 py-16 text-center lg:py-24">
         <div data-hero-fade><Label>{tr(lang,'Customer feedback')}</Label></div>
         <h1 data-hero-fade className="font-display mt-3 text-[42px] text-[#501B17] lg:text-[64px]">{tr(lang,'Tried our food?')}</h1>
@@ -908,7 +914,7 @@ function Contact({ lang }: Ctx) {
     ['FSSAI Lic. No.', FSSAI, ''],
   ]
   return (
-    <section className="pt-[104px] lg:pt-[116px]">
+    <section className="pt-[105px] lg:pt-[117px]">
       <div className="mx-auto max-w-[1280px] px-5 py-10 lg:px-10 lg:py-16">
         <div data-hero-fade><Label>{tr(lang,'Contact Balaji')}</Label></div>
         <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">{tr(lang,'Let\'s talk food.')}</h1>

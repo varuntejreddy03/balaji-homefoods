@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @theme { --font-sans: "Manrope Variable","Noto Sans Telugu","Noto Sans Kannada",system-ui,sans-serif; }
-html{scroll-behavior:smooth}
-html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:117px}
+html,body{overflow-x:clip;overscroll-behavior-y:none}
+@media(max-width:1023px){html{scroll-padding-top:105px}}
 body{font-family:var(--font-sans);font-weight:450;font-size:17px;line-height:1.65;letter-spacing:0;-webkit-font-smoothing:antialiased;color:#2C1712;
 background-color:#FCF7ED;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E")}
@@ -42,7 +43,7 @@ html[lang="te"] .font-display,html[lang="kn"] .font-display,html[lang="te"] .fon
 @media(min-width:640px){.sm\:block{display:block!important}}
 
 /* V5 */
-html,body{overflow-x:visible}
+html,body{overflow-x:clip}
 .menu-row{grid-template-columns:minmax(0,1fr) max-content max-content}
 .menu-row>*{min-width:0}
 .ledger-dots{min-width:8px;flex:1}
