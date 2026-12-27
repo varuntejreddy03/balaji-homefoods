@@ -804,6 +804,37 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
     .map(c => ({ c, items: PRODUCTS.filter(p => p.cat === c.id && (p.name+' '+tr('te',p.name)+' '+tr('kn',p.name)).toLowerCase().includes(q.toLowerCase())) }))
     .filter(g => g.items.length), [catFilter, q])
   const count = Object.values(cart).reduce((a, b) => a + b, 0)
+  // Changing category must also take the page to that section. The section
+  // has to land below BOTH sticky layers — the fixed header (105px mobile /
+  // 117px desktop) and the sticky filter bar under it (~130px mobile with
+  // search on its own row, ~74px desktop) — so measure both at click time
+  // instead of trusting a hardcoded offset.
+  const scrollToCat = (id: Cat | 'all') => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const target = (id === 'all' ? document.querySelector('.menu-cat') : document.getElementById(`menu-${id}`))
+        ?? document.getElementById('menu-list-top')
+      if (!target) return
+      const headerH = document.querySelector('header')?.getBoundingClientRect().height ?? 105
+      const barH = document.getElementById('menu-filter-bar')?.getBoundingClientRect().height ?? 0
+      const y = target.getBoundingClientRect().top + window.scrollY - headerH - barH - 12
+      window.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }))
+  }
+  // Arriving from a home-page category card: go straight to that section
+  // instead of leaving the visitor at the menu hero.
+  const arrivedWithCat = useRef(catFilter)
+  useEffect(() => { if (arrivedWithCat.current !== 'all') scrollToCat(arrivedWithCat.current) }, [])
+  const pickCat = (id: Cat | 'all', chip: HTMLButtonElement) => {
+    setCatFilter(id)
+    // Centre the chip in its own row only — scrollIntoView also tried to
+    // move the page vertically and fought the section scroll.
+    const row = chip.parentElement
+    if (row) {
+      const chipRect = chip.getBoundingClientRect(), rowRect = row.getBoundingClientRect()
+      row.scrollTo({ left: row.scrollLeft + chipRect.left - rowRect.left - (row.clientWidth - chip.clientWidth) / 2, behavior: 'smooth' })
+    }
+    scrollToCat(id)
+  }
   return (
     <>
       <section className="menu-hero pt-[105px] lg:pt-[117px]">
@@ -813,14 +844,14 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
           <p data-hero-fade className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Explore all 48 items and build your WhatsApp order. Pack sizes for items not marked /kg, and shipping charges, are confirmed on WhatsApp.')}</p>
         </div>
       </section>
-      <div className="sticky top-[105px] z-30 border-y border-[#DFD1BC] bg-[#FCF7ED]/97 backdrop-blur lg:top-[117px]">
+      <div id="menu-filter-bar" className="sticky top-[105px] z-30 border-y border-[#DFD1BC] bg-[#FCF7ED]/97 backdrop-blur lg:top-[117px]">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-3 min-[400px]:px-5 lg:flex-row lg:items-center lg:px-10">
           <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 min-[400px]:-mx-5 min-[400px]:px-5 lg:mx-0 lg:px-0">
           {(['all', ...CATS.map(c => c.id)] as (Cat | 'all')[]).map(id => {
             const n = id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === id).length
             const label = id === 'all' ? tr(lang,'All') : CATS.find(c => c.id === id)![lang === 'en' ? 'en' : lang]
             return (
-              <button key={id} onClick={e => { setCatFilter(id); e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }) }} className={`chip-btn ${catFilter === id ? 'chip-active' : 'chip-idle'}`} aria-pressed={catFilter === id}>
+              <button key={id} onClick={e => pickCat(id, e.currentTarget)} className={`chip-btn ${catFilter === id ? 'chip-active' : 'chip-idle'}`} aria-pressed={catFilter === id}>
                 {label} <span className="tnum opacity-70">({n})</span>
               </button>
             )
@@ -832,17 +863,17 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
           </label>
         </div>
       </div>
-      <div className="mx-auto max-w-[1280px] px-5 py-10 lg:px-10 lg:py-14">
+      <div id="menu-list-top" className="mx-auto max-w-[1280px] px-5 py-10 lg:px-10 lg:py-14">
         {shown.length === 0 && (
           <div className="py-14 text-center">
             <ChilliLeaf className="mx-auto h-14 w-16 text-[#B64B2D] opacity-[0.18]" />
             <p className="mt-4 text-[18px] font-medium text-[#70594A]">No item matches “{q}”.</p>
-            <button onClick={() => { setQ(''); setCatFilter('all') }} className="btn btn-ghost mt-5">{tr(lang,'Show all 48 items')}</button>
+            <button onClick={() => { setQ(''); setCatFilter('all'); scrollToCat('all') }} className="btn btn-ghost mt-5">{tr(lang,'Show all 48 items')}</button>
             <p className="mt-4 text-[15px] text-[#70594A]">{tr(lang,'Or call')} {PHONE} and ask — the kitchen may still make it.</p>
           </div>
         )}
         {shown.map(({ c, items }) => (
-          <section key={c.id} className="menu-cat grid gap-5 py-8 lg:grid-cols-[340px_1fr] lg:gap-14 lg:py-10">
+          <section key={c.id} id={`menu-${c.id}`} className="menu-cat grid gap-5 py-8 lg:grid-cols-[340px_1fr] lg:gap-14 lg:py-10">
             <div className="flex flex-wrap items-center gap-4 lg:sticky lg:top-40 lg:block lg:self-start">
               <div data-reveal className="cat-head-img img-zoom h-[84px] w-[84px] shrink-0 overflow-hidden lg:h-auto lg:w-auto">
                 <img src={CAT_IMG[c.id]} alt={lang==='en'?c.en:lang==='te'?c.te:c.kn} width={900} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover lg:aspect-[4/3]" />
