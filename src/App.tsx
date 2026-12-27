@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, Check, ChevronDown, Instagram, Mail, MapPin, Menu, MessageCircle, Minus, Phone, Plus, Search, ShoppingBag, Star, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Instagram, Mail, MapPin, Menu, MessageCircle, Minus, Phone, Plus, Search, ShoppingBag, Star, X } from 'lucide-react'
 import { ADDRESS, CATS, EMAIL, FSSAI, INSTA, MAPS, PHONE, PRODUCTS, STAR_ITEMS, waLink, type Cat, type Product } from './data'
 import { t, tr, type Lang } from './i18n'
 
@@ -15,7 +15,7 @@ const pageOf = (): Page => { const s = location.pathname.replace(/\//g, '') as P
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
 const CAT_IMG: Record<Cat, string> = { sweets: '/media/food/sweets.webp', hots: '/media/food/hots.webp', pickles: '/media/food/pickles.webp', podies: '/media/food/podies.webp' }
 const CAT_LINE: Record<Cat, string> = {
-  sweets: 'Bondhi laddu, arisilu, madatha kaja, chikki, pala kova.',
+  sweets: 'Bondhi laddu, kaju katli, arisilu, madatha kaja, chikki.',
   hots: 'Chakkalu, karaposa, kara boondi, ribbon pakodi.',
   pickles: 'Chicken, mango, gongura, cauliflower, magayi and more.',
   podies: 'Idli, kandi, munagaku, karivepaku and more karam.',
@@ -85,6 +85,30 @@ function ChilliLeaf({ className = '' }: { className?: string }) {
 }
 
 
+
+function MugguMotif({ size = 28, className = '' }: { size?: number; className?: string }) {
+  // Muggu / rangoli motif: dot grid with petal loops, drawn either side of BALAJI.
+  return (
+    <svg viewBox="0 0 48 48" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className={`shrink-0 ${className}`} aria-hidden>
+      <circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none" />
+      {Array.from({ length: 8 }).map((_, i) => (
+        <path key={i} transform={`rotate(${i * 45} 24 24)`} d="M24 24 C19.5 18.5 19.5 11.5 24 6.5 C28.5 11.5 28.5 18.5 24 24 Z" />
+      ))}
+      {Array.from({ length: 8 }).map((_, i) => { const a = (i * 45 + 22.5) * Math.PI / 180; return <circle key={i} cx={24 + 20.5 * Math.cos(a)} cy={24 + 20.5 * Math.sin(a)} r="1.5" fill="currentColor" stroke="none" /> })}
+    </svg>
+  )
+}
+function LogoMark({ lang, dark = false, height = 32, className = '' }: { lang: Lang; dark?: boolean; height?: number; className?: string }) {
+  const motif = Math.round(height * 0.92)
+  return (
+    <span className={`inline-flex items-center gap-1.5 ${dark ? 'text-[#DCA43B]' : 'text-[#B64B2D]'} ${className}`}>
+      <MugguMotif size={motif} />
+      <img src={dark ? '/media/logo-balaji-text-cream.webp' : '/media/logo-balaji-text.webp'} alt={tr(lang,'Balaji Home Foods and Caterers')} width={355} height={110} style={{ height }} className="w-auto shrink-0 object-contain" />
+      <MugguMotif size={motif} className="-scale-x-100" />
+    </span>
+  )
+}
+
 function SacredEmblems({ className = '', lang = 'en' as Lang }: { className?: string; lang?: Lang }) {
   return (
     <span className={`inline-flex items-center gap-3 text-[#B64B2D] ${className}`} role="img" aria-label={tr(lang,'Namam, Shankha and Chakra')}>
@@ -146,7 +170,7 @@ export default function App() {
         <div className="fixed inset-0 z-[80] grid place-items-center bg-[#FCF7ED] px-5" role="dialog" aria-label="Choose your language">
           <div className="w-full max-w-[440px] text-center">
             <SacredEmblems lang={lang} className="justify-center" />
-            <img src="/media/logo-wordmark.webp" alt={tr(lang,'Balaji Home Foods and Caterers')} width={456} height={94} className="mx-auto mt-5 h-16 w-auto max-w-[86vw] object-contain" /><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.22em] text-[#B64B2D]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-2 font-display text-[19px] text-[#501B17]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#70594A]">{tr(lang,'Andhra Home Foods')}</p>
+            <span className="mt-5 flex justify-center"><LogoMark lang={lang} height={52} /></span><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.22em] text-[#B64B2D]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-2 font-display text-[19px] text-[#501B17]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#70594A]">{tr(lang,'Andhra Home Foods')}</p>
             <h2 className="font-display mt-2 text-[34px] text-[#501B17]">Choose your language</h2>
             <p className="mt-2 text-[15.5px] text-[#70594A]">మీ భాష ఎంచుకోండి · ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</p>
             <div className="mt-7 grid gap-3">
@@ -154,7 +178,7 @@ export default function App() {
                 <button key={l} onClick={() => { setLang(l); setLangGate(false) }} className="btn btn-dark btn-full">{label}</button>
               ))}
             </div>
-            <p className="mt-5 text-[13px] font-medium text-[#70594A]">{tr(lang,'Traditional taste · Hygiene · Quality · Open 24/7')}</p>
+            <p className="mt-5 text-[13px] font-medium text-[#70594A]">{tr(lang,'Quality · Trusted · Hygiene · Open 24/7')}</p>
           </div>
         </div>
       )}
@@ -162,7 +186,7 @@ export default function App() {
         <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-2 px-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70 min-[400px]:px-5 lg:px-10"><SacredEmblems lang={lang} /><span className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-[#70594A] md:block">{tr(lang,'Authentic Indian Cuisine · Andhra Home Foods')}</span><div className="flex shrink-0 items-center rounded-full border border-[#DFD1BC] bg-[#FFFCF6] p-0.5" role="group" aria-label="Language / భాష / ಭಾಷೆ">{([['en','English'],['te','తెలుగు'],['kn','ಕನ್ನಡ']] as [Lang,string][]).map(([l,label]) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={`rounded-full px-2 py-1 text-[12px] font-bold leading-none min-[400px]:px-2.5 min-[400px]:text-[13px] ${lang===l?'bg-[#501B17] text-[#FFFCF6]':'text-[#70594A]'}`}>{label}</button>)}</div></div>
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 min-[400px]:px-5 lg:h-20 lg:gap-3 lg:px-10">
           <button onClick={() => go('home')} className="flex min-w-0 flex-col items-start justify-center text-left" aria-label="Balaji Homefoods and Caterers — Authentic Indian Cuisine, Andhra Home Foods — home">
-            <img src="/media/logo-wordmark.webp" alt={tr(lang,'Balaji Home Foods and Caterers')} width={456} height={94} className="h-[28px] w-auto shrink-0 object-contain min-[400px]:h-[32px] lg:h-[42px]" />
+            <span className="hidden min-[400px]:inline-flex lg:hidden"><LogoMark lang={lang} height={30} /></span><span className="inline-flex min-[400px]:hidden"><LogoMark lang={lang} height={26} /></span><span className="hidden lg:inline-flex"><LogoMark lang={lang} height={40} /></span>
             <span className="mt-1 flex flex-col gap-[3px] whitespace-nowrap text-[8.5px] font-bold uppercase leading-none tracking-[0.14em] text-[#B64B2D] min-[400px]:text-[9px] lg:flex-row lg:items-center lg:gap-1.5 lg:text-[10.5px] lg:tracking-[0.18em]"><span>{tr(lang,'Authentic Indian Cuisine')}</span><span className="hidden text-[#DCA43B] lg:inline">·</span><span>{tr(lang,'Andhra Home Foods')}</span></span>
           </button>
           <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label={tr(lang,'Main')}>
@@ -187,7 +211,7 @@ export default function App() {
       {menu && (
         <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-[#501B17] text-[#FCF7ED]">
           <div className="flex items-start justify-between gap-4 px-6 pt-6">
-            <div><img src="/media/logo-wordmark.webp" alt={tr(lang,'Balaji Home Foods and Caterers')} width={456} height={94} className="h-[46px] w-auto max-w-[62vw] object-contain object-left" /><p className="mt-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#DCA43B]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-3 font-display text-[22px] leading-tight text-[#FCF7ED]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[11px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p></div>
+            <div><LogoMark lang={lang} dark height={42} /><p className="mt-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#DCA43B]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-3 font-display text-[22px] leading-tight text-[#FCF7ED]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[11px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p></div>
             <button onClick={() => setMenu(false)} className="menu-close" aria-label={tr(lang,'Close menu')}><X size={24} strokeWidth={2.4} /></button>
           </div>
           <nav className="flex flex-col px-7 pt-9" aria-label={tr(lang,'Mobile')}>
@@ -218,8 +242,8 @@ export default function App() {
         <div className="relative mx-auto grid max-w-[1280px] gap-6 px-5 py-10 lg:grid-cols-[1.5fr_1fr_1.2fr] lg:gap-10 lg:px-10 lg:py-16">
           <ChilliLeaf className="pointer-events-none absolute right-5 top-6 h-16 w-20 text-[#DCA43B] opacity-[0.14]" />
           <div>
-            <img src="/media/logo-wordmark.webp" alt={tr(lang,'Balaji Home Foods and Caterers')} width={456} height={94} className="h-[58px] w-auto max-w-[84vw] object-contain object-left" /><p className="mt-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#DCA43B]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-4 font-display text-[26px] leading-tight text-[#FFFCF6]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p>
-            <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-[#F3E8D5]/85">{tr(lang,'Sweets, hot items, pickles and podies with Andhra taste, and catering for functions. Order by phone or WhatsApp — open 24/7.')}</p>
+            <LogoMark lang={lang} dark height={50} /><p className="mt-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#DCA43B]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-4 font-display text-[26px] leading-tight text-[#FFFCF6]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p>
+            <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-[#F3E8D5]/85">{tr(lang,'Quality, trusted sweets, hot items, pickles and podies with Andhra taste, and catering for functions. Order by phone or WhatsApp — open 24/7.')}</p>
             <p className="mt-4 text-sm font-semibold">{tr(lang,'FSSAI Lic. No.')} {FSSAI}</p>
             <a href={waLink('Hello Balaji Homefoods, my feedback: ')} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-[15.5px] font-semibold text-[#DCA43B] hover:text-[#FFFCF6]">{tr(lang,'Tried our food? Share feedback')} <ArrowRight size={16} /></a>
           </div>
@@ -319,7 +343,7 @@ function MenuRow({ p, add, cart, lang, dark = false, className = '' }: { p: Prod
 type Tri = Record<Lang, string>
 const CAT_INFO: Record<Cat, { desc: Tri; use: Tri; tip: Tri }> = {
   sweets: {
-    desc: { en: 'Eighteen traditional sweets — bondhi laddu, arisilu, madatha kaja, chikki, sonniunda and kova items. Prices from ₹400; bondhi laddu and gavvalu are ₹400/kg, kaju chikki ₹1,200, special arisilu made with pure ghee ₹700.', te: '18 రకాల సాంప్రదాయ తీపి పదార్థాలు — బొంది లడ్డు, అరిసిలు, మడత కాజా, చిక్కీ, సొన్ని ఉండ, కోవా వంటకాలు. ధరలు ₹400 నుండి.', kn: '18 ಬಗೆಯ ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿಗಳು — ಬೋಂದಿ ಲಡ್ಡು, ಅರಿಸಿಲು, ಮಡತ ಕಾಜಾ, ಚಿಕ್ಕಿ, ಸೊನ್ನಿ ಉಂಡೆ, ಕೋವಾ ತಿಂಡಿಗಳು. ಬೆಲೆ ₹400 ರಿಂದ.' },
+    desc: { en: 'Nineteen traditional sweets — bondhi laddu, arisilu, madatha kaja, chikki, sonniunda and kova items. Prices from ₹400; bondhi laddu and gavvalu are ₹400/kg, kaju katli ₹1,000, kaju chikki ₹1,200, special arisilu made with pure ghee ₹700.', te: '19 రకాల సాంప్రదాయ తీపి పదార్థాలు — బొంది లడ్డు, అరిసిలు, మడత కాజా, చిక్కీ, సొన్ని ఉండ, కోవా వంటకాలు. ధరలు ₹400 నుండి.', kn: '19 ಬಗೆಯ ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿಗಳು — ಬೋಂದಿ ಲಡ್ಡು, ಅರಿಸಿಲು, ಮಡತ ಕಾಜಾ, ಚಿಕ್ಕಿ, ಸೊನ್ನಿ ಉಂಡೆ, ಕೋವಾ ತಿಂಡಿಗಳು. ಬೆಲೆ ₹400 ರಿಂದ.' },
     use: { en: 'For festivals, pooja, guests at home, gifting to family, and carrying while travelling.', te: 'పండుగలు, పూజ, ఇంటికి వచ్చే అతిథులు, బహుమతులు, ప్రయాణానికి.', kn: 'ಹಬ್ಬ, ಪೂಜೆ, ಮನೆಗೆ ಬರುವ ಅತಿಥಿಗಳು, ಉಡುಗೊರೆ, ಪ್ರಯಾಣಕ್ಕೆ.' },
     tip: { en: 'Keep in a clean, dry, airtight box away from moisture. Serve at room temperature.', te: 'పొడి, గాలి చొరని డబ్బాలో ఉంచండి. గది ఉష్ణోగ్రత వద్ద వడ్డించండి.', kn: 'ಒಣ, ಗಾಳಿ ಬಾರದ ಡಬ್ಬಿಯಲ್ಲಿ ಇಡಿ. ಕೋಣೆಯ ಉಷ್ಣತೆಯಲ್ಲಿ ಬಡಿಸಿ.' },
   },
@@ -392,8 +416,81 @@ function CaterInfo({ lang }: { lang: Lang }) {
   )
 }
 
+
+function Offers({ lang }: { lang: Lang }) {
+  const slides: { tag: Tri; title: Tri; body: Tri; price?: string; img: string; alt: Tri; bg: string; cta: Tri; msg: string }[] = [
+    {
+      tag: { en: 'Festival special', te: 'పండుగ ప్రత్యేకం', kn: 'ಹಬ್ಬದ ವಿಶೇಷ' },
+      title: { en: 'Special offers on festivals', te: 'పండుగలకు ప్రత్యేక ఆఫర్లు', kn: 'ಹಬ್ಬಗಳಿಗೆ ವಿಶೇಷ ಆಫರ್‌ಗಳು' },
+      body: { en: 'We will introduce special offers on festivals — quality, trusted sweets and hots for your celebration. Ask us on WhatsApp what is running this festival.', te: 'పండుగలకు ప్రత్యేక ఆఫర్లు ప్రవేశపెడతాము — మీ వేడుకకు నాణ్యత, నమ్మకమైన తీపి, కారం. ఈ పండుగకు ఏ ఆఫర్ ఉందో వాట్సాప్‌లో అడగండి.', kn: 'ಹಬ್ಬಗಳಿಗೆ ವಿಶೇಷ ಆಫರ್‌ಗಳನ್ನು ಪರಿಚಯಿಸುತ್ತೇವೆ — ನಿಮ್ಮ ಸಂಭ್ರಮಕ್ಕೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಸಿಹಿ, ಖಾರ. ಈ ಹಬ್ಬಕ್ಕೆ ಯಾವ ಆಫರ್ ಇದೆ ಎಂದು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ.' },
+      img: '/media/food/sweets-box.webp', alt: { en: 'A box of traditional sweets', te: 'సాంప్రదాయ తీపి పెట్టె', kn: 'ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿ ಪೆಟ್ಟಿಗೆ' }, bg: '#501B17',
+      cta: { en: 'Ask on WhatsApp', te: 'వాట్సాప్‌లో అడగండి', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ' },
+      msg: 'Hello Balaji Homefoods, please tell me the festival special offers.',
+    },
+    {
+      tag: { en: 'Combo offer', te: 'కాంబో ఆఫర్', kn: 'ಕಾಂಬೋ ಆಫರ್' },
+      title: { en: 'Any podi 1 kg + any pickle 1 kg', te: 'ఏ పొడి అయినా 1 కిలో + ఏ ఊరగాయ అయినా 1 కిలో', kn: 'ಯಾವುದೇ ಪುಡಿ 1 ಕೆಜಿ + ಯಾವುದೇ ಉಪ್ಪಿನಕಾಯಿ 1 ಕೆಜಿ' },
+      body: { en: 'Choose any one karam podi (1 kg) and any one pickle (1 kg, except Chicken Pickle) together at one combo price. Quality, trusted home taste for hot rice and ghee.', te: 'ఏదైనా ఒక కారం పొడి (1 కిలో), ఏదైనా ఒక ఊరగాయ (1 కిలో, చికెన్ ఊరగాయ తప్ప) కలిపి ఒకే కాంబో ధరకు. వేడి అన్నం, నెయ్యికి నాణ్యత, నమ్మకమైన ఇంటి రుచి.', kn: 'ಯಾವುದೇ ಒಂದು ಕಾರ ಪುಡಿ (1 ಕೆಜಿ) ಮತ್ತು ಯಾವುದೇ ಒಂದು ಉಪ್ಪಿನಕಾಯಿ (1 ಕೆಜಿ, ಚಿಕನ್ ಉಪ್ಪಿನಕಾಯಿ ಹೊರತುಪಡಿಸಿ) ಒಟ್ಟಿಗೆ ಒಂದೇ ಕಾಂಬೋ ಬೆಲೆಗೆ. ಬಿಸಿ ಅನ್ನ, ತುಪ್ಪಕ್ಕೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಮನೆಯ ರುಚಿ.' },
+      price: '₹1,199', img: '/media/food/podies.webp', alt: { en: 'Karam podi with dals and chillies', te: 'పప్పులు, మిరపకాయలతో కారం పొడి', kn: 'ಬೇಳೆ, ಮೆಣಸಿನಕಾಯಿಯೊಂದಿಗೆ ಕಾರ ಪುಡಿ' }, bg: '#21583D',
+      cta: { en: 'Order combo on WhatsApp', te: 'వాట్సాప్‌లో కాంబో ఆర్డర్ చేయండి', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಾಂಬೋ ಆರ್ಡರ್ ಮಾಡಿ' },
+      msg: 'Hello Balaji Homefoods, I would like the combo offer — any podi 1 kg + any pickle 1 kg (except Chicken Pickle) at ₹1,199.\nMy podi choice:\nMy pickle choice:\nName:\nDelivery address:',
+    },
+    {
+      tag: { en: 'Combo offer', te: 'కాంబో ఆఫర్', kn: 'ಕಾಂಬೋ ಆಫರ್' },
+      title: { en: 'Boondi Laddu + Kara Boondi', te: 'బూందీ లడ్డు + కారా బూందీ', kn: 'ಬೂಂದಿ ಲಡ್ಡು + ಕಾರಾ ಬೂಂದಿ' },
+      body: { en: 'Sweet boondi laddu with spicy kara boondi together at one combo price — quality, trusted favourites for festivals and tea time. Pack size confirmed on WhatsApp.', te: 'తీపి బూందీ లడ్డు, కారం బూందీ కలిపి ఒకే కాంబో ధరకు — పండుగలు, టీ సమయానికి నాణ్యత, నమ్మకమైన ఇష్టాలు. ప్యాక్ సైజు వాట్సాప్‌లో నిర్ధారిస్తాము.', kn: 'ಸಿಹಿ ಬೂಂದಿ ಲಡ್ಡು, ಖಾರ ಬೂಂದಿ ಒಟ್ಟಿಗೆ ಒಂದೇ ಕಾಂಬೋ ಬೆಲೆಗೆ — ಹಬ್ಬ, ಚಹಾ ಸಮಯಕ್ಕೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಇಷ್ಟಗಳು. ಪ್ಯಾಕ್ ಗಾತ್ರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.' },
+      price: '₹750', img: '/media/food/item-boondi-laddu.webp', alt: { en: 'Boondi laddu', te: 'బూందీ లడ్డు', kn: 'ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#7A3B12',
+      cta: { en: 'Order combo on WhatsApp', te: 'వాట్సాప్‌లో కాంబో ఆర్డర్ చేయండి', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಾಂಬೋ ಆರ್ಡರ್ ಮಾಡಿ' },
+      msg: 'Hello Balaji Homefoods, I would like the Boondi Laddu + Kara Boondi combo at ₹750.\nName:\nDelivery address:',
+    },
+  ]
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const touchX = useRef<number | null>(null)
+  useEffect(() => {
+    if (paused || location.search.includes('static') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setI(v => (v + 1) % slides.length), 4500)
+    return () => clearInterval(id)
+  }, [paused, slides.length])
+  const goTo = (n: number) => setI((n + slides.length) % slides.length)
+  return (
+    <section aria-label={tr(lang,'Special offers')} className="mx-auto max-w-[1280px] px-5 pt-10 lg:px-10 lg:pt-14"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <div className="relative overflow-hidden rounded-3xl shadow-[0_28px_60px_-30px_rgba(44,23,18,.55)]"
+        onTouchStart={e => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={e => { if (touchX.current === null) return; const d = e.changedTouches[0].clientX - touchX.current; if (Math.abs(d) > 42) goTo(i + (d < 0 ? 1 : -1)); touchX.current = null }}>
+        <div className="flex transition-transform duration-700 ease-[cubic-bezier(.22,.61,.36,1)]" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {slides.map((sl, k) => (
+            <article key={k} aria-hidden={k !== i} className="grid min-w-full text-[#FCF7ED] md:grid-cols-2" style={{ background: sl.bg }}>
+              <div className="relative order-2 min-h-[210px] md:order-1 md:min-h-[360px]">
+                <img src={sl.img} alt={sl.alt[lang]} width={900} height={700} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent md:bg-gradient-to-r md:from-transparent md:to-black/20" aria-hidden />
+              </div>
+              <div className="relative order-1 flex flex-col justify-center p-6 pb-16 min-[430px]:p-8 min-[430px]:pb-16 md:order-2 md:p-12 md:pb-16">
+                <MugguMotif size={54} className="pointer-events-none absolute right-5 top-5 text-[#DCA43B] opacity-30" />
+                <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#DCA43B]">{sl.tag[lang]}</p>
+                <h2 className="font-display mt-3 max-w-[460px] text-[clamp(28px,7.5vw,36px)] leading-[1.12] lg:text-[46px]">{sl.title[lang]}</h2>
+                <p className="mt-3.5 max-w-[480px] text-[16px] leading-relaxed text-[#FCF7ED]/88">{sl.body[lang]}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  {sl.price && <span className="tnum font-display text-[40px] leading-none text-[#DCA43B]">{sl.price}</span>}
+                  <a href={waLink(sl.msg)} target="_blank" rel="noreferrer" tabIndex={k === i ? 0 : -1} className="btn btn-wa"><MessageCircle size={18} /> {sl.cta[lang]}</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <button onClick={() => goTo(i - 1)} aria-label={tr(lang,'Previous offer')} className="absolute bottom-4 left-4 grid h-11 w-11 place-items-center rounded-full border border-[#FCF7ED]/50 bg-black/25 text-[#FCF7ED] backdrop-blur transition hover:bg-black/45"><ChevronLeft size={20} /></button>
+        <button onClick={() => goTo(i + 1)} aria-label={tr(lang,'Next offer')} className="absolute bottom-4 right-4 grid h-11 w-11 place-items-center rounded-full border border-[#FCF7ED]/50 bg-black/25 text-[#FCF7ED] backdrop-blur transition hover:bg-black/45"><ChevronRight size={20} /></button>
+        <div className="absolute bottom-[26px] left-1/2 flex -translate-x-1/2 gap-2">
+          {slides.map((_, k) => <button key={k} onClick={() => goTo(k)} aria-label={`${tr(lang,'Special offers')} ${k + 1}`} aria-current={k === i} className={`h-2.5 rounded-full transition-all ${k === i ? 'w-8 bg-[#DCA43B]' : 'w-2.5 bg-[#FCF7ED]/55'}`} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Home({ lang, go, add, cart }: Ctx) {
-  const featured = ['Bondhi Laddu', 'Sp. Arisilu (Pure Ghee)', 'Kaju Chikki', 'Madatha Kaja', 'Chakkidalu', 'Karaposa', 'Ribbon Pakodi', 'Kara Boondi', 'Chicken Pickle', 'Gongura Pickle', 'Mango Pickle', 'Nalla Karam'].map(n => PRODUCTS.find(p => p.name === n)!)
+  const featured = ['Bondhi Laddu', 'Sp. Arisilu (Pure Ghee)', 'Kaju Katli', 'Madatha Kaja', 'Chakkidalu', 'Karaposa', 'Ribbon Pakodi', 'Kara Boondi', 'Chicken Pickle', 'Gongura Pickle', 'Mango Pickle', 'Nalla Karam'].map(n => PRODUCTS.find(p => p.name === n)!)
   return (
     <>
       {/* HERO — one focal point */}
@@ -406,7 +503,7 @@ function Home({ lang, go, add, cart }: Ctx) {
               {tr(lang,'Andhra flavours.')}<br /><span className="font-accent text-[#B64B2D]">{tr(lang,'Made like home.')}</span>
             </h1>
             <p data-hero-fade className="mt-6 max-w-[440px] text-[17px] leading-[1.6] text-[#70594A] lg:text-[18px]">
-              {tr(lang,'Traditional sweets, savouries, pickles and podies. Explore our menu or speak to us about catering for your next gathering.')}
+              {tr(lang,'Quality, trusted traditional sweets, savouries, pickles and podies. Explore our menu or speak to us about catering for your next gathering.')}
             </p>
             <div data-hero-fade data-hero-actions className="mt-8 grid grid-cols-1 gap-3 min-[430px]:grid-cols-2 lg:flex lg:gap-4">
               <button onClick={() => go('products')} className="btn btn-dark w-full lg:w-auto">{t('viewProducts', lang)} <ArrowRight size={17} className="btn-arrow" /></button>
@@ -422,7 +519,7 @@ function Home({ lang, go, add, cart }: Ctx) {
               <div className="hero-vignette" aria-hidden />
             </div>
             <div className="hero-plate">
-              <span className="font-display text-[30px] leading-none text-[#501B17]">47</span>
+              <span className="font-display text-[30px] leading-none text-[#501B17]">48</span>
               <span className="text-[12.5px] font-semibold leading-snug text-[#70594A]">{tr(lang,'items on the shelf')}<br />{tr(lang,'sweets · hots · pickles · podies')}</span>
               <span className="hero-plate-price tnum">{tr(lang,'from ₹400')}</span>
             </div>
@@ -430,13 +527,15 @@ function Home({ lang, go, add, cart }: Ctx) {
         </div>
         <div className="border-y border-[#DFD1BC] bg-[#F3E8D5]/60">
           <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-4 gap-y-2 px-5 py-4 text-[13.5px] font-semibold text-[#501B17] lg:h-[72px] lg:grid-cols-4 lg:items-center lg:px-10 lg:py-0 lg:text-[14.5px]">
-            <span>{tr(lang,'47 items, priced openly')}</span>
-            <span>{tr(lang,'Sweets from ₹400 · Pickles ₹500')}</span>
+            <span>{tr(lang,'48 items, priced openly')}</span>
+            <span>{tr(lang,'Quality and trusted home taste')}</span>
             <span>{tr(lang,'English · Telugu · Kannada')}</span>
             <span className="lg:text-right">{tr(lang,'Order on WhatsApp ·')} {PHONE}</span>
           </div>
         </div>
       </section>
+
+      <Offers lang={lang} />
 
       <div className="item-marquee" aria-hidden>
         <div className="item-marquee-track">
@@ -451,7 +550,7 @@ function Home({ lang, go, add, cart }: Ctx) {
           <div data-reveal>
             <Label>{tr(lang,'Star items')}</Label>
             <h2 className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">{tr(lang,'The ones everyone asks for.')}</h2>
-            <p className="mt-3 max-w-[560px] text-[16.5px] leading-relaxed text-[#70594A]">{tr(lang,'Boondi laddu, madatha kaja, chakkalu and karapusa — the star items everyone asks for.')}</p>
+            <p className="mt-3 max-w-[560px] text-[16.5px] leading-relaxed text-[#70594A]">{tr(lang,'Boondi laddu, madatha kaja, chakkalu and karapusa — quality, trusted star items everyone asks for.')}</p>
           </div>
           <button data-reveal onClick={() => go('products')} className="btn btn-ghost">{tr(lang,'Full menu')} <ArrowRight size={17} className="btn-arrow" /></button>
         </div>
@@ -514,7 +613,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <div data-reveal><Label dark>{tr(lang,'Selected menu')}</Label></div>
             <h2 data-reveal className="font-display mt-3 text-[36px] lg:text-[60px]">{tr(lang,'From our kitchen.')}</h2>
             <p data-reveal className="mt-4 max-w-[360px] text-[16.5px] leading-relaxed text-[#FCF7ED]/85">{tr(lang,'Tap Add to build your order, then send it on WhatsApp. We’ll confirm shipping charges on WhatsApp before dispatch.')}</p>
-            <div data-reveal className="mt-7"><button onClick={() => go('products')} className="btn btn-gold">{tr(lang,'View all 47 items')} <ArrowRight size={17} className="btn-arrow" /></button></div>
+            <div data-reveal className="mt-7"><button onClick={() => go('products')} className="btn btn-gold">{tr(lang,'View all 48 items')} <ArrowRight size={17} className="btn-arrow" /></button></div>
           </div>
           <div>
             <div className="sig-grid">
@@ -615,7 +714,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <h2 data-reveal className="font-display mt-3 text-[clamp(30px,8.5vw,36px)] text-[#501B17] lg:text-[60px]">{tr(lang,'The flavours we grew up with.')}</h2>
             <p data-reveal className="mt-5 text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Laddu and arisilu for festivals, chakkalu and pakodi for evenings, pickles that carry a whole meal, and karam podies for hot rice with ghee.')}</p>
             <ul data-reveal className="mt-6 space-y-3 text-[16px] font-medium text-[#501B17]">
-              {['Prices printed openly — all 47 items', `FSSAI Lic. No. ${FSSAI}`, 'English, Telugu and Kannada — order in your language'].map(s => (
+              {['Quality and trusted home taste', 'Prices printed openly — all 48 items', `FSSAI Lic. No. ${FSSAI}`, 'English, Telugu and Kannada — order in your language'].map(s => (
                 <li key={s} className="flex gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#21583D] text-white"><Check size={14} /></span>{tr(lang,s)}</li>
               ))}
             </ul>
@@ -635,35 +734,38 @@ function Faq({ lang }: { lang: Lang }) {
     ['How do I order?', `Add items on this site and send the list on WhatsApp, or call ${PHONE}. We are open 24/7, in English, Telugu and Kannada.`],
     ['What details should I send on WhatsApp?', 'Item names, quantities, your delivery area and preferred date. We then confirm pack size, shipping charges and the final total before dispatch.'],
     ['What are the shipping charges?', 'We’ll confirm shipping charges on WhatsApp before dispatch, once we know your delivery area and order.'],
-    ['Prices are per kg or per pack?', 'Bondhi Laddu (₹400/kg), Gavvalu (₹400/kg) and Chicken Pickle (₹1,200/kg) are priced per kg. For the other 44 items, pack size is confirmed on WhatsApp when you order — prices shown are exactly as listed.'],
-    ['What is on the menu?', '47 items: 18 sweets, 8 hot items, 12 pickles and 9 podies. Sweets from ₹400, all hot items ₹400, pickles ₹500 (chicken ₹1,200/kg), podies ₹750.'],
+    ['Prices are per kg or per pack?', 'Bondhi Laddu (₹400/kg), Gavvalu (₹400/kg) and Chicken Pickle (₹1,200/kg) are priced per kg. For the other 45 items, pack size is confirmed on WhatsApp when you order — prices shown are exactly as listed.'],
+    ['What is on the menu?', '48 items: 19 sweets, 8 hot items, 12 pickles and 9 podies. Sweets from ₹400, all hot items ₹400, pickles ₹500 (chicken ₹1,200/kg), podies ₹750.'],
     ['Which items suit festivals, tea time and daily meals?', 'Sweets for festivals, pooja and gifting; chakkalu and pakodi for tea time and travel; pickles and karam podies for hot rice, curd rice, idli and dosa.'],
     ['How should I store the food at home?', 'Sweets and hots in a clean, dry, airtight box; pickles and podies with a clean dry spoon, lid closed tightly, away from direct sunlight. Ask on WhatsApp for anything specific to your order.'],
     ['Do you take catering orders?', 'Yes — family gatherings, birthdays, housewarmings, pooja/festival meals and office lunches. Share date, guests, venue and veg/non-veg on the Catering page; menu and price are discussed directly.'],
     ['Is the kitchen licensed?', `Yes, FSSAI Lic. No. ${FSSAI}. It is printed on this site and in the footer.`],
+    ['What about quality?', 'Quality and hygiene are our promise — trusted home taste in every sweet, hot item, pickle and podi, made like home.'],
     ['Can I order in Telugu or Kannada?', 'Yes. Use the language selector on this site, or simply message/call in English, Telugu or Kannada.'],
   ] : lang === 'te' ? [
     ['ఎలా ఆర్డర్ చేయాలి?', `ఈ సైట్‌లో వస్తువులు చేర్చి వాట్సాప్‌లో పంపండి, లేదా ${PHONE} కు కాల్ చేయండి. 24/7 తెరిచి ఉంటుంది.`],
     ['వాట్సాప్‌లో ఏ వివరాలు పంపాలి?', 'వస్తువుల పేర్లు, పరిమాణం, డెలివరీ ప్రాంతం, కావాల్సిన తేదీ. తర్వాత ప్యాక్ సైజు, షిప్పింగ్, మొత్తం ధర నిర్ధారిస్తాము.'],
     ['షిప్పింగ్ ఛార్జీలు ఎంత?', 'డెలివరీ ప్రాంతం తెలిసిన తర్వాత, పంపే ముందు వాట్సాప్‌లో నిర్ధారిస్తాము.'],
     ['ధరలు కిలోకా, ప్యాక్‌కా?', 'బొంది లడ్డు, గవ్వలు ₹400/కిలో, చికెన్ ఊరగాయ ₹1,200/కిలో. మిగతా వస్తువుల ప్యాక్ సైజు వాట్సాప్‌లో నిర్ధారిస్తాము.'],
-    ['మెనూలో ఏమున్నాయి?', '47 వస్తువులు: 18 తీపి, 8 కారం, 12 ఊరగాయలు, 9 పొడులు.'],
+    ['మెనూలో ఏమున్నాయి?', '48 వస్తువులు: 19 తీಪి, 8 కారం, 12 ఊరగాయలు, 9 పొడులు.'],
     ['పండుగలు, టీ సమయం, రోజువారీ భోజనానికి ఏవి సరిపోతాయి?', 'పండుగలు, పూజ, బహుమతులకు తీపి; టీ సమయం, ప్రయాణానికి చక్కలు, పకోడీ; వేడి అన్నం, పెరుగన్నం, ఇడ్లీ, దోసకు ఊరగాయలు, కారం పొడులు.'],
     ['ఇంట్లో ఆహారాన్ని ఎలా నిల్వ చేయాలి?', 'తీపి, కారం శుభ్రమైన పొడి గాలి చొరని డబ్బాలో; ఊరగాయలు, పొడులు శుభ్రమైన పొడి చెంచాతో, మూత గట్టిగా, నేరుగా ఎండకు దూరంగా.'],
     ['కేటరింగ్ తీసుకుంటారా?', 'అవును. తేదీ, అతిథులు, వేదిక, శాకాహారం/మాంసాహారం కేటరింగ్ పేజీలో పంపండి.'],
     ['తెలుగు లేదా కన్నడలో ఆర్డర్ చేయవచ్చా?', 'అవును. ఈ సైట్‌లో భాష ఎంపిక వాడండి, లేదా ఇంగ్లీష్, తెలుగు, కన్నడలో సందేశం/కాల్ చేయండి.'],
     ['లైసెన్స్ ఉందా?', `అవును, FSSAI Lic. No. ${FSSAI}.`],
+    ['నాణ్యత ఎలా ఉంటుంది?', 'నాణ్యత, శుచి మా వాగ్దానం — ప్రతి తీపి, కారం, ఊరగాయ, పొడిలో నమ్మకమైన ఇంటి రుచి.'],
   ] : [
     ['ಹೇಗೆ ಆರ್ಡರ್ ಮಾಡಬೇಕು?', `ಈ ಸೈಟ್‌ನಲ್ಲಿ ವಸ್ತು ಸೇರಿಸಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ, ಅಥವಾ ${PHONE} ಗೆ ಕರೆ ಮಾಡಿ. 24/7 ತೆರೆದಿರುತ್ತದೆ.`],
     ['ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಯಾವ ವಿವರ ಕಳುಹಿಸಬೇಕು?', 'ವಸ್ತುಗಳ ಹೆಸರು, ಪ್ರಮಾಣ, ವಿತರಣಾ ಪ್ರದೇಶ, ಬೇಕಾದ ದಿನಾಂಕ. ನಂತರ ಪ್ಯಾಕ್ ಗಾತ್ರ, ಶಿಪ್ಪಿಂಗ್, ಒಟ್ಟು ಬೆಲೆ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.'],
     ['ಶಿಪ್ಪಿಂಗ್ ಶುಲ್ಕ ಎಷ್ಟು?', 'ವಿತರಣಾ ಪ್ರದೇಶ ತಿಳಿದ ನಂತರ, ಕಳುಹಿಸುವ ಮೊದಲು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.'],
     ['ಬೆಲೆ ಕೆಜಿಗೋ, ಪ್ಯಾಕ್‌ಗೋ?', 'ಬೋಂದಿ ಲಡ್ಡು, ಗವ್ವಲು ₹400/ಕೆಜಿ, ಚಿಕನ್ ಉಪ್ಪಿನಕಾಯಿ ₹1,200/ಕೆಜಿ. ಉಳಿದ ವಸ್ತುಗಳ ಪ್ಯಾಕ್ ಗಾತ್ರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.'],
-    ['ಮೆನುವಿನಲ್ಲಿ ಏನಿದೆ?', '47 ವಸ್ತುಗಳು: 18 ಸಿಹಿ, 8 ಖಾರ, 12 ಉಪ್ಪಿನಕಾಯಿ, 9 ಪುಡಿಗಳು.'],
+    ['ಮೆನುವಿನಲ್ಲಿ ಏನಿದೆ?', '48 ವಸ್ತುಗಳು: 19 ಸಿಹಿ, 8 ಖಾರ, 12 ಉಪ್ಪಿನಕಾಯಿ, 9 ಪುಡಿಗಳು.'],
     ['ಹಬ್ಬ, ಚಹಾ ಸಮಯ, ದೈನಂದಿನ ಊಟಕ್ಕೆ ಯಾವುವು ಸರಿ?', 'ಹಬ್ಬ, ಪೂಜೆ, ಉಡುಗೊರೆಗೆ ಸಿಹಿ; ಚಹಾ ಸಮಯ, ಪ್ರಯಾಣಕ್ಕೆ ಚಕ್ಕಲು, ಪಕೋಡಿ; ಬಿಸಿ ಅನ್ನ, ಮೊಸರನ್ನ, ಇಡ್ಲಿ, ದೋಸೆಗೆ ಉಪ್ಪಿನಕಾಯಿ, ಕಾರ ಪುಡಿಗಳು.'],
     ['ಮನೆಯಲ್ಲಿ ಆಹಾರವನ್ನು ಹೇಗೆ ಸಂಗ್ರಹಿಸಬೇಕು?', 'ಸಿಹಿ, ಖಾರ ಸ್ವಚ್ಛ ಒಣ ಗಾಳಿ ಬಾರದ ಡಬ್ಬಿಯಲ್ಲಿ; ಉಪ್ಪಿನಕಾಯಿ, ಪುಡಿಗಳು ಸ್ವಚ್ಛ ಒಣ ಚಮಚದಿಂದ, ಮುಚ್ಚಳ ಗಟ್ಟಿಯಾಗಿ, ನೇರ ಬಿಸಿಲಿನಿಂದ ದೂರ.'],
     ['ಕೇಟರಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತೀರಾ?', 'ಹೌದು. ದಿನಾಂಕ, ಅತಿಥಿಗಳು, ಸ್ಥಳ, ಸಸ್ಯಾಹಾರ/ಮಾಂಸಾಹಾರ ಕೇಟರಿಂಗ್ ಪುಟದಲ್ಲಿ ಕಳುಹಿಸಿ.'],
     ['ತೆಲುಗು ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಬಹುದೇ?', 'ಹೌದು. ಈ ಸೈಟ್‌ನ ಭಾಷೆ ಆಯ್ಕೆ ಬಳಸಿ, ಅಥವಾ ಇಂಗ್ಲಿಷ್, ತೆಲುಗು, ಕನ್ನಡದಲ್ಲಿ ಸಂದೇಶ/ಕರೆ ಮಾಡಿ.'],
     ['ಪರವಾನಗಿ ಇದೆಯೇ?', `ಹೌದು, FSSAI Lic. No. ${FSSAI}.`],
+    ['ಗುಣಮಟ್ಟ ಹೇಗಿರುತ್ತದೆ?', 'ಗುಣಮಟ್ಟ, ಶುಚಿತ್ವ ನಮ್ಮ ಭರವಸೆ — ಪ್ರತಿ ಸಿಹಿ, ಖಾರ, ಉಪ್ಪಿನಕಾಯಿ, ಪುಡಿಯಲ್ಲಿ ನಂಬಿಕೆಯ ಮನೆಯ ರುಚಿ.'],
   ]
   return (
     <section className="mx-auto max-w-[900px] px-5 py-16 lg:py-[104px]">
@@ -712,7 +814,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
         <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-10 lg:px-10 lg:pb-10 lg:pt-14">
           <div data-hero-fade><Label>{tr(lang,'Balaji Homefoods')}</Label></div>
           <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">{tr(lang,'Our menu')}</h1>
-          <p data-hero-fade className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Explore all 47 items and build your WhatsApp order. Pack sizes for items not marked /kg, and shipping charges, are confirmed on WhatsApp.')}</p>
+          <p data-hero-fade className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Explore all 48 items and build your WhatsApp order. Pack sizes for items not marked /kg, and shipping charges, are confirmed on WhatsApp.')}</p>
         </div>
       </section>
       <div className="sticky top-[105px] z-30 border-y border-[#DFD1BC] bg-[#FCF7ED]/97 backdrop-blur lg:top-[117px]">
@@ -739,7 +841,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
           <div className="py-14 text-center">
             <ChilliLeaf className="mx-auto h-14 w-16 text-[#B64B2D] opacity-[0.18]" />
             <p className="mt-4 text-[18px] font-medium text-[#70594A]">No item matches “{q}”.</p>
-            <button onClick={() => { setQ(''); setCatFilter('all') }} className="btn btn-ghost mt-5">{tr(lang,'Show all 47 items')}</button>
+            <button onClick={() => { setQ(''); setCatFilter('all') }} className="btn btn-ghost mt-5">{tr(lang,'Show all 48 items')}</button>
             <p className="mt-4 text-[15px] text-[#70594A]">{tr(lang,'Or call')} {PHONE} and ask — the kitchen may still make it.</p>
           </div>
         )}
@@ -792,7 +894,7 @@ function About({ lang, go }: Ctx) {
           <div>
             <MangoBranch className="mb-4 h-14 w-20 text-[#B64B2D] opacity-[0.16]" />
             <p data-reveal className="font-display text-[28px] leading-[1.3] text-[#501B17] lg:text-[36px]">{tr(lang,'Every Andhra home has a shelf that is never empty — laddu when guests come, chakkalu with evening tea, a pickle jar that can carry plain rice.')}</p>
-            <p data-reveal className="mt-6 text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Balaji Homefoods makes that shelf for you: 18 sweets, 8 hot items, 12 pickles and 9 podies, priced openly on this site. The same kitchen caters functions through Balaji Catering.')}</p>
+            <p data-reveal className="mt-6 text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Balaji Homefoods makes that shelf for you: 19 sweets, 8 hot items, 12 pickles and 9 podies, priced openly on this site. The same kitchen caters functions through Balaji Catering.')}</p>
             <p data-reveal className="mt-4 text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Festival sweets being prepared at home. Fresh mango pickle mixed with hot rice. Evening snacks served with tea. That is the food on this menu, and the feeling it is meant to bring back.')}</p>
             <div data-reveal className="mt-8 flex flex-wrap gap-3">
               <button onClick={() => go('products')} className="btn btn-dark">{tr(lang,'Explore the menu')} <ArrowRight size={17} className="btn-arrow" /></button>
@@ -936,7 +1038,7 @@ function Contact({ lang }: Ctx) {
             ))}
             <div data-reveal className="mt-6 space-y-3 text-[16px] leading-relaxed text-[#70594A]">
               <p>{tr(lang,'We’ll confirm shipping charges on WhatsApp before dispatch, once we know your delivery area and order.')}</p>
-              <p>{tr(lang,'Menu at a glance: 18 sweets (from ₹400), 8 hot items (₹400), 12 pickles (₹500, chicken ₹1,200/kg) and 9 podies (₹750) — 47 items in English, Telugu and Kannada.')}</p>
+              <p>{tr(lang,'Menu at a glance: 19 sweets (from ₹400), 8 hot items (₹400), 12 pickles (₹500, chicken ₹1,200/kg) and 9 podies (₹750) — 48 items in English, Telugu and Kannada.')}</p>
               <p>{tr(lang,'For catering, send event date, guest count, venue and veg/non-veg; menu and price are discussed directly.')}</p>
             </div>
           </div>

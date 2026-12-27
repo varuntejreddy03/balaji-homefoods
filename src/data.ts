@@ -15,7 +15,7 @@ const s = p('sweets'), h = p('hots'), pk = p('pickles'), pd = p('podies')
 
 export const PRODUCTS: Product[] = [
   s('Bondhi Laddu', 400, true), s('Gavvalu', 400, true), s('Bondhi Achu', 400), s('Groundnut Chikki', 500),
-  s('Kaju Chikki', 1200), s('Gormitilu', 400), s('Panasa Thonalu', 400), s('Madatha Kaja', 400),
+  s('Kaju Chikki', 1200), s('Kaju Katli', 1000), s('Gormitilu', 400), s('Panasa Thonalu', 400), s('Madatha Kaja', 400),
   s('Arisilu', 400), s('Sp. Arisilu (Pure Ghee)', 700), s('Kobbari Boorilu', 400), s('Sonniunda', 600),
   s('Chandravankalu (Moon Biscuit)', 600), s('Sadha Laddu', 500), s('Pala Kova', 600), s('Kova Karjikayi', 600),
   s('Venna Undalu', 600), s('Kobbari Laddu', 500),

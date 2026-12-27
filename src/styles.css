@@ -237,7 +237,7 @@ details p{transition:opacity .28s ease}
   radial-gradient(640px 520px at -8% 88%,rgba(182,75,45,.13),transparent 60%),
   linear-gradient(180deg,#F7EBD3 0%,#FCF7ED 58%,#FCF7ED 100%)}
 .hero-ghost{position:absolute;top:64px;left:50%;transform:translateX(-50%);font-family:Marcellus,serif;font-weight:600;
- font-size:clamp(120px,22vw,330px);line-height:1;letter-spacing:-.04em;color:transparent;
+ font-size:clamp(88px,17vw,280px);line-height:1.12;padding:0 .08em;letter-spacing:0;color:transparent;
  -webkit-text-stroke:1px rgba(80,27,23,.08);pointer-events:none;white-space:nowrap;user-select:none}
 .hero-arch{border-radius:999px 999px 22px 22px;box-shadow:0 44px 80px -34px rgba(44,23,18,.55),0 18px 34px -18px rgba(44,23,18,.4)}
 .hero-arch-frame{position:absolute;inset:-14px -14px auto auto;width:100%;height:calc(100% - 26px);
@@ -318,8 +318,7 @@ details p{transition:opacity .28s ease}
 /* Final CTA + footer drama */
 .final-cta{position:relative;overflow:hidden;background:radial-gradient(760px 420px at 50% -10%,rgba(220,164,59,.28),transparent 62%),#501B17}
 .footer-wordmark{overflow:hidden;text-align:center;font-family:Marcellus,serif;font-weight:600;letter-spacing:.02em;
- font-size:clamp(84px,17.5vw,248px);line-height:.82;color:transparent;-webkit-text-stroke:1px rgba(220,164,59,.34);
- transform:translateY(18%);pointer-events:none;user-select:none;white-space:nowrap}
+ font-size:clamp(64px,14.5vw,210px);line-height:1.08;padding:.06em .04em .1em;color:transparent;-webkit-text-stroke:1px rgba(220,164,59,.34);pointer-events:none;user-select:none;white-space:nowrap}
 
 /* Menu category head arch (desktop) + row hover */
 .cat-head-img{border-radius:14px;box-shadow:0 20px 36px -20px rgba(44,23,18,.5)}
