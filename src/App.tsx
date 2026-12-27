@@ -105,20 +105,16 @@ function LogoMark({ lang, dark = false, height = 32, responsive = false, classNa
   // can never be blank.
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
-  const h = responsive ? 'clamp(26px, 8vw, 40px)' : height
+  const h = responsive ? 'clamp(56px, 15vw, 68px)' : height
   return (
     <span className={`inline-flex items-center ${className}`}>
-      <span className="relative inline-flex shrink-0 items-center justify-center" style={{ height: h, aspectRatio: '726 / 162' }}>
-        <span aria-hidden className="font-display whitespace-nowrap font-bold leading-none" style={{ fontSize: responsive ? 'clamp(20px, 6.2vw, 31px)' : height * 0.78, letterSpacing: '0.02em', color: dark ? '#FCF7ED' : '#8A3B1E', opacity: loaded && !failed ? 0 : 1 }}>BALAJI</span>
-        {!failed && <img src={dark ? '/media/logo-balaji-cream-v3.png' : '/media/logo-balaji-v3.png'} alt="" aria-hidden width={726} height={162} fetchPriority="high" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-contain" />}
+      <span className="relative inline-flex shrink-0 items-center justify-center" style={{ height: h, aspectRatio: '880 / 430' }}>
+        <span aria-hidden className="font-display whitespace-nowrap font-bold leading-none" style={{ fontSize: responsive ? 'clamp(20px, 6.2vw, 31px)' : height * 0.34, letterSpacing: '0.02em', color: dark ? '#FCF7ED' : '#8A3B1E', opacity: loaded && !failed ? 0 : 1 }}>BALAJI</span>
+        {!failed && <img src={dark ? '/media/logo-balaji-lockup-cream-v4.png' : '/media/logo-balaji-lockup-v4.png'} alt="" aria-hidden width={880} height={430} fetchPriority="high" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-contain" />}
         <span className="sr-only">{tr(lang, 'Balaji Home Foods and Caterers')}</span>
       </span>
     </span>
   )
-}
-
-function SacredEmblems({ className = '', lang = 'en' as Lang, large = false }: { className?: string; lang?: Lang; large?: boolean }) {
-  return <img src="/media/emblems-v2.png" alt={tr(lang,'Namam, Shankha and Chakra')} width={900} height={406} decoding="async" className={`${large ? 'h-16' : 'h-7'} w-auto object-contain ${className}`} />
 }
 
 function Label({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -171,8 +167,7 @@ export default function App() {
       {langGate && (
         <div className="fixed inset-0 z-[80] grid place-items-center bg-[#FCF7ED] px-5" role="dialog" aria-label="Choose your language">
           <div className="w-full max-w-[440px] text-center">
-            <SacredEmblems lang={lang} large className="mx-auto" />
-            <span className="mt-5 flex justify-center"><LogoMark lang={lang} height={52} /></span><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.22em] text-[#B64B2D]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-2 font-display text-[19px] text-[#501B17]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#70594A]">{tr(lang,'Andhra Home Foods')}</p>
+            <span className="flex justify-center"><LogoMark lang={lang} height={132} /></span><p className="mt-2 font-display text-[19px] text-[#501B17]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="text-[12px] font-bold uppercase tracking-[0.22em] text-[#70594A]">{tr(lang,'Andhra Home Foods')}</p>
             <h2 className="font-display mt-2 text-[34px] text-[#501B17]">Choose your language</h2>
             <p className="mt-2 text-[15.5px] text-[#70594A]">మీ భాష ఎంచుకోండి · ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</p>
             <div className="mt-7 grid gap-3">
@@ -185,11 +180,10 @@ export default function App() {
         </div>
       )}
       <header className="fixed inset-x-0 top-0 z-50 transition-all duration-[220ms] border-b border-[#DFD1BC] bg-[#FCF7ED]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-2 px-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70 min-[400px]:px-5 lg:px-10"><SacredEmblems lang={lang} /><span className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-[#70594A] md:block">{tr(lang,'Authentic Indian Cuisine · Andhra Home Foods')}</span><div className="flex shrink-0 items-center rounded-full border border-[#DFD1BC] bg-[#FFFCF6] p-0.5" role="group" aria-label="Language / భాష / ಭಾಷೆ">{([['en','English'],['te','తెలుగు'],['kn','ಕನ್ನಡ']] as [Lang,string][]).map(([l,label]) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={`rounded-full px-2 py-1 text-[12px] font-bold leading-none min-[400px]:px-2.5 min-[400px]:text-[13px] ${lang===l?'bg-[#501B17] text-[#FFFCF6]':'text-[#70594A]'}`}>{label}</button>)}</div></div>
+        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-2 px-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70 min-[400px]:px-5 lg:px-10"><span className="min-w-0 truncate text-[9px] font-bold uppercase tracking-[0.12em] text-[#B64B2D] min-[400px]:text-[10px] md:text-[11px] md:tracking-[0.16em]">{tr(lang,'Authentic Indian Cuisine · Andhra Home Foods')}</span><div className="flex shrink-0 items-center rounded-full border border-[#DFD1BC] bg-[#FFFCF6] p-0.5" role="group" aria-label="Language / భాష / ಭಾಷೆ">{([['en','English'],['te','తెలుగు'],['kn','ಕನ್ನಡ']] as [Lang,string][]).map(([l,label]) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={`rounded-full px-2 py-1 text-[12px] font-bold leading-none min-[400px]:px-2.5 min-[400px]:text-[13px] ${lang===l?'bg-[#501B17] text-[#FFFCF6]':'text-[#70594A]'}`}>{label}</button>)}</div></div>
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 min-[400px]:px-5 lg:h-20 lg:gap-3 lg:px-10">
           <button onClick={() => go('home')} className="flex min-w-0 flex-col items-start justify-center text-left" aria-label="Balaji Homefoods and Caterers — Authentic Indian Cuisine, Andhra Home Foods — home">
             <LogoMark lang={lang} responsive />
-            <span className="mt-1 flex flex-col gap-[3px] whitespace-nowrap text-[8.5px] font-bold uppercase leading-none tracking-[0.14em] text-[#B64B2D] min-[400px]:text-[9px] lg:flex-row lg:items-center lg:gap-1.5 lg:text-[10.5px] lg:tracking-[0.18em]"><span>{tr(lang,'Authentic Indian Cuisine')}</span><span className="hidden text-[#DCA43B] lg:inline">·</span><span>{tr(lang,'Andhra Home Foods')}</span></span>
           </button>
           <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label={tr(lang,'Main')}>
             {NAV.map(p => (
@@ -213,7 +207,7 @@ export default function App() {
       {menu && (
         <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-[#501B17] text-[#FCF7ED]">
           <div className="flex items-start justify-between gap-4 px-6 pt-6">
-            <div><LogoMark lang={lang} dark height={42} /><p className="mt-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#DCA43B]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-3 font-display text-[22px] leading-tight text-[#FCF7ED]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[11px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p></div>
+            <div><LogoMark lang={lang} dark height={96} /><p className="mt-3 font-display text-[22px] leading-tight text-[#FCF7ED]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[11px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p></div>
             <button onClick={() => setMenu(false)} className="menu-close" aria-label={tr(lang,'Close menu')}><X size={24} strokeWidth={2.4} /></button>
           </div>
           <nav className="flex flex-col px-7 pt-9" aria-label={tr(lang,'Mobile')}>
@@ -244,7 +238,7 @@ export default function App() {
         <div className="relative mx-auto grid max-w-[1280px] gap-6 px-5 py-10 lg:grid-cols-[1.5fr_1fr_1.2fr] lg:gap-10 lg:px-10 lg:py-16">
           <ChilliLeaf className="pointer-events-none absolute right-5 top-6 h-16 w-20 text-[#DCA43B] opacity-[0.14]" />
           <div>
-            <LogoMark lang={lang} dark height={50} /><p className="mt-2 text-[11px] font-bold uppercase tracking-[0.26em] text-[#DCA43B]">{tr(lang,'Home Foods and Caterers')}</p><p className="mt-4 font-display text-[26px] leading-tight text-[#FFFCF6]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p>
+            <LogoMark lang={lang} dark height={112} /><p className="mt-4 font-display text-[26px] leading-tight text-[#FFFCF6]">{tr(lang,'Authentic Indian Cuisine')}</p><p className="mt-1 text-[12px] font-bold uppercase tracking-[0.24em] text-[#DCA43B]">{tr(lang,'Andhra Home Foods')}</p>
             <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-[#F3E8D5]/85">{tr(lang,'Quality, trusted sweets, hot items, pickles and podies with Andhra taste, and catering for functions. Order by phone or WhatsApp — open 24/7.')}</p>
             <p className="mt-4 text-sm font-semibold">{tr(lang,'FSSAI Lic. No.')} {FSSAI}</p>
             <a href={waLink('Hello Balaji Homefoods, my feedback: ')} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-[15.5px] font-semibold text-[#DCA43B] hover:text-[#FFFCF6]">{tr(lang,'Tried our food? Share feedback')} <ArrowRight size={16} /></a>
@@ -814,7 +808,7 @@ function Products({ lang, add, cart, catFilter, setCatFilter, openCart }: Ctx & 
     <>
       <section className="menu-hero pt-[105px] lg:pt-[117px]">
         <div className="mx-auto max-w-[1280px] px-5 pb-8 pt-10 lg:px-10 lg:pb-10 lg:pt-14">
-          <div data-hero-fade className="flex items-center justify-between gap-4"><Label>{tr(lang,'Balaji Homefoods')}</Label><SacredEmblems lang={lang} className="hidden min-[430px]:block" /></div>
+          <div data-hero-fade className="flex items-center justify-between gap-4"><Label>{tr(lang,'Balaji Homefoods')}</Label></div>
           <h1 data-hero-fade className="font-display mt-3 text-[clamp(34px,9.5vw,42px)] text-[#501B17] lg:text-[76px]">{tr(lang,'Our menu')}</h1>
           <p data-hero-fade className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-[#70594A]">{tr(lang,'Explore all 48 items and build your WhatsApp order. Pack sizes for items not marked /kg, and shipping charges, are confirmed on WhatsApp.')}</p>
         </div>
