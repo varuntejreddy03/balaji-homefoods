@@ -120,6 +120,37 @@ function LogoMark({ lang, dark = false, height = 32, responsive = false, classNa
   )
 }
 
+function IntroLoader({ leaving, onSkip }: { leaving: boolean; onSkip: () => void }) {
+  // Unique brand loader: Shankha–Namam–Chakra settles in, BALAJI letters
+  // rise one by one between two spinning-in muggu motifs, a muggu dot row
+  // pops outward from the centre diamond, then the cream curtain lifts.
+  // Fast (~1.3s), content already mounted underneath, any tap/scroll/key
+  // skips it instantly — it never blocks the site.
+  return (
+    <div className={`intro ${leaving ? 'intro-leave' : ''}`} onPointerDown={onSkip} onWheel={onSkip} onTouchMove={onSkip} aria-hidden>
+      <div className="intro-inner">
+        <img src="/media/emblems-loader.webp" alt="" width={360} height={162} fetchPriority="high" decoding="async" className="intro-emblem" />
+        <div className="intro-word">
+          <MugguMotif size={34} className="intro-muggu intro-muggu-l" />
+          {'BALAJI'.split('').map((ch, i) => (
+            <span key={i} className="intro-letter-wrap"><span className="intro-letter" style={{ animationDelay: `${0.05 + i * 0.06}s` }}>{ch}</span></span>
+          ))}
+          <MugguMotif size={34} className="intro-muggu intro-muggu-r" />
+        </div>
+        <div className="intro-dots">
+          <span className="intro-dotline" />
+          {Array.from({ length: 9 }).map((_, i) => (
+            <span key={i} className={i === 4 ? 'intro-diamond' : 'intro-dot'} style={{ animationDelay: `${0.36 + Math.abs(i - 4) * 0.045}s` }} />
+          ))}
+          <span className="intro-dotline" />
+        </div>
+        <p className="intro-sub">HOME FOODS AND CATERERS</p>
+      </div>
+      <span className="intro-edge" />
+    </div>
+  )
+}
+
 function Label({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return <p className={`label-rule text-[12px] font-semibold uppercase tracking-[0.14em] ${dark ? 'text-[#DCA43B]' : 'text-[#B64B2D]'}`}><span className="label-line" aria-hidden />{children}</p>
 }
@@ -134,6 +165,17 @@ export default function App() {
   const [heroVisible, setHeroVisible] = useState(true)
   const [kbOpen, setKbOpen] = useState(false)
   const [langGate, setLangGate] = useState(() => !localStorage.getItem('balaji-lang') && !new URLSearchParams(location.search).get('lang'))
+  const [intro, setIntro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('static'))
+  const [introLeaving, setIntroLeaving] = useState(false)
+  const skipIntro = () => { if (!intro || introLeaving) return; setIntroLeaving(true); setTimeout(() => setIntro(false), 340) }
+  useEffect(() => {
+    if (!intro) return
+    const auto = setTimeout(skipIntro, 980)
+    const key = () => skipIntro()
+    addEventListener('keydown', key)
+    return () => { clearTimeout(auto); removeEventListener('keydown', key) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [intro, introLeaving])
   useEffect(() => { localStorage.setItem('balaji-lang', lang); document.documentElement.lang = lang }, [lang])
   useEffect(() => { const on = () => setPage(pageOf()); addEventListener('popstate', on); return () => removeEventListener('popstate', on) }, [])
   useEffect(() => { document.title = `${t(page, lang)} — Balaji Homefoods and Caterers` }, [page, lang])
@@ -166,6 +208,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FCF7ED] text-[#2C1712]">
+      {intro && <IntroLoader leaving={introLeaving} onSkip={skipIntro} />}
 
       {langGate && (
         <div className="fixed inset-0 z-[80] grid place-items-center bg-[#FCF7ED] px-5" role="dialog" aria-label="Choose your language">
@@ -263,8 +306,7 @@ export default function App() {
         </div>
         <div className="footer-wordmark" aria-hidden>BALAJI</div>
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-[13px] text-[#F3E8D5]/65 lg:px-10">
-            <span>{tr(lang,'Food images are for illustration only. Photos: Pexels & Wikimedia Commons (CC).')}</span>
+          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-end gap-2 px-5 py-4 text-[13px] text-[#F3E8D5]/65 lg:px-10">
             <a href="https://www.staffarc.in/" target="_blank" rel="noreferrer" className="font-semibold text-[#F3E8D5]">{tr(lang,'Made with ❤️ by')} <span className="text-[#E8873A]">StaffArc</span></a>
           </div>
         </div>
