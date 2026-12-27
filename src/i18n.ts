@@ -143,7 +143,7 @@ export const DICT: Record<string, { te: string; kn: string }> = {
 'Kobbari Karam':{te:'కొబ్బరి కారం',kn:'ಕೊಬ್ಬರಿ ಕಾರ'},'Nalla Karam':{te:'నల్ల కారం',kn:'ನಲ್ಲ ಕಾರ'},'Karivepaku Karam':{te:'కరివేపాకు కారం',kn:'ಕರಿಬೇವು ಕಾರ'},
 'Kakarikayi Karam':{te:'కాకరకాయ కారం',kn:'ಹಾಗಲಕಾಯಿ ಕಾರ'},'Idli Karam':{te:'ఇడ్లీ కారం',kn:'ಇಡ್ಲಿ ಕಾರ'},'Avasa Ginjala Karam':{te:'ఆవ గింజల కారం',kn:'ಸಾಸಿವೆ ಕಾರ'},
 'Munagaku Karam':{te:'మునగాకు కారం',kn:'ನುಗ್ಗೇಕಾಯಿ ಎಲೆ ಕಾರ'},'Masala Karam':{te:'మసాలా కారం',kn:'ಮಸಾಲೆ ಕಾರ'},'Kandi Karam':{te:'కంది కారం',kn:'ತೊಗರಿ ಕಾರ'},
-'Hands holding a plate of bondhi laddu':{te:'బొంది లడ్డు ప్లేట్ పట్టుకున్న చేతులు',kn:'ಬೋಂದಿ ಲಡ್ಡು ತಟ್ಟೆ ಹಿಡಿದ ಕೈಗಳು'},
+'Plate of boondi laddu with cashew and pistachio':{te:'జీడిపప్పు, పిస్తాతో బూందీ లడ్డు ప్లేట్',kn:'ಗೋಡಂಬಿ, ಪಿಸ್ತಾ ಇರುವ ಬೂಂದಿ ಲಡ್ಡು ತಟ್ಟೆ'},
 'Andhra pickle with spices':{te:'మసాలాలతో ఆంధ్ర ఊరగాయ',kn:'ಮಸಾಲೆಗಳೊಂದಿಗೆ ಆಂಧ್ರ ಉಪ್ಪಿನಕಾಯಿ'},
 'South Indian meal served on a banana leaf':{te:'అరటి ఆకులో దక్షిణ భారత భోజనం',kn:'ಬಾಳೆ ಎಲೆಯಲ್ಲಿ ದಕ್ಷಿಣ ಭಾರತ ಊಟ'},
 'A box of traditional sweets':{te:'సాంప్రదాయ తీపి పెట్టె',kn:'ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿ ಪೆಟ್ಟಿಗೆ'},

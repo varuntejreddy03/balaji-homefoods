@@ -13,7 +13,7 @@ const NAV: Page[] = ['home', 'products', 'caterers', 'about', 'contact']
 const pathOf = (p: Page) => (p === 'home' ? '/' : `/${p}`)
 const pageOf = (): Page => { const s = location.pathname.replace(/\//g, '') as Page; return PAGES.includes(s) ? s : 'home' }
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
-const CAT_IMG: Record<Cat, string> = { sweets: '/media/food/sweets.webp', hots: '/media/food/hots.webp', pickles: '/media/food/pickles.webp', podies: '/media/food/podies.webp' }
+const CAT_IMG: Record<Cat, string> = { sweets: '/media/food/hero-laddu-v3.jpg', hots: '/media/food/hots.webp', pickles: '/media/food/pickles.webp', podies: '/media/food/podies.webp' }
 const CAT_LINE: Record<Cat, string> = {
   sweets: 'Bondhi laddu, kaju katli, arisilu, madatha kaja, chikki.',
   hots: 'Chakkalu, karaposa, kara boondi, ribbon pakodi.',
@@ -106,16 +106,13 @@ function LogoMark({ lang, dark = false, height = 32, responsive = false, classNa
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
   const h = responsive ? 'clamp(26px, 8vw, 40px)' : height
-  const motifStyle: React.CSSProperties = responsive ? { width: 'clamp(24px, 7.4vw, 37px)', height: 'clamp(24px, 7.4vw, 37px)' } : {}
   return (
-    <span className={`inline-flex items-center gap-1.5 ${dark ? 'text-[#DCA43B]' : 'text-[#B64B2D]'} ${className}`}>
-      <MugguMotif size={Math.round(height * 0.92)} style={motifStyle} />
-      <span className="relative inline-flex shrink-0 items-center justify-center" style={{ height: h, aspectRatio: '355 / 110' }}>
+    <span className={`inline-flex items-center ${className}`}>
+      <span className="relative inline-flex shrink-0 items-center justify-center" style={{ height: h, aspectRatio: '726 / 162' }}>
         <span aria-hidden className="font-display whitespace-nowrap font-bold leading-none" style={{ fontSize: responsive ? 'clamp(20px, 6.2vw, 31px)' : height * 0.78, letterSpacing: '0.02em', color: dark ? '#FCF7ED' : '#8A3B1E', opacity: loaded && !failed ? 0 : 1 }}>BALAJI</span>
-        {!failed && <img src={dark ? '/media/logo-balaji-text-cream-v2.png' : '/media/logo-balaji-text-v2.png'} alt="" aria-hidden width={355} height={110} fetchPriority="high" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-contain" />}
+        {!failed && <img src={dark ? '/media/logo-balaji-cream-v3.png' : '/media/logo-balaji-v3.png'} alt="" aria-hidden width={726} height={162} fetchPriority="high" decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-contain" />}
         <span className="sr-only">{tr(lang, 'Balaji Home Foods and Caterers')}</span>
       </span>
-      <MugguMotif size={Math.round(height * 0.92)} style={motifStyle} className="-scale-x-100" />
     </span>
   )
 }
@@ -450,7 +447,7 @@ function Offers({ lang }: { lang: Lang }) {
       tag: { en: 'Combo offer', te: 'కాంబో ఆఫర్', kn: 'ಕಾಂಬೋ ಆಫರ್' },
       title: { en: 'Boondi Laddu + Kara Boondi', te: 'బూందీ లడ్డు + కారా బూందీ', kn: 'ಬೂಂದಿ ಲಡ್ಡು + ಕಾರಾ ಬೂಂದಿ' },
       body: { en: 'Sweet boondi laddu with spicy kara boondi together at one combo price — quality, trusted favourites for festivals and tea time. Pack size confirmed on WhatsApp.', te: 'తీపి బూందీ లడ్డు, కారం బూందీ కలిపి ఒకే కాంబో ధరకు — పండుగలు, టీ సమయానికి నాణ్యత, నమ్మకమైన ఇష్టాలు. ప్యాక్ సైజు వాట్సాప్‌లో నిర్ధారిస్తాము.', kn: 'ಸಿಹಿ ಬೂಂದಿ ಲಡ್ಡು, ಖಾರ ಬೂಂದಿ ಒಟ್ಟಿಗೆ ಒಂದೇ ಕಾಂಬೋ ಬೆಲೆಗೆ — ಹಬ್ಬ, ಚಹಾ ಸಮಯಕ್ಕೆ ಗುಣಮಟ್ಟ, ನಂಬಿಕೆಯ ಇಷ್ಟಗಳು. ಪ್ಯಾಕ್ ಗಾತ್ರ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತೇವೆ.' },
-      price: '₹750', img: '/media/food/item-boondi-laddu.webp', alt: { en: 'Boondi laddu', te: 'బూందీ లడ్డు', kn: 'ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#7A3B12',
+      price: '₹750', img: '/media/food/item-boondi-laddu-v3.jpg', alt: { en: 'Boondi laddu', te: 'బూందీ లడ్డు', kn: 'ಬೂಂದಿ ಲಡ್ಡು' }, bg: '#7A3B12',
       cta: { en: 'Order combo on WhatsApp', te: 'వాట్సాప్‌లో కాంబో ఆర్డర్ చేయండి', kn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಾಂಬೋ ಆರ್ಡರ್ ಮಾಡಿ' },
       msg: 'Hello Balaji Homefoods, I would like the Boondi Laddu + Kara Boondi combo at ₹750.\nName:\nDelivery address:',
     },
@@ -526,7 +523,7 @@ function Home({ lang, go, add, cart }: Ctx) {
             <div className="hero-arch-frame" aria-hidden />
             <MangoBranch className="pointer-events-none absolute -left-2 -top-10 z-20 h-24 w-32 text-[#B64B2D] opacity-[0.22] lg:-left-10 lg:h-32 lg:w-44" />
             <div className="hero-arch img-zoom relative overflow-hidden">
-              <img data-hero-img src="/media/food/hero-laddu.webp" alt={tr(lang,'Hands holding a plate of bondhi laddu')} width={900} height={1350} fetchPriority="high" decoding="async" className="h-[400px] w-full object-cover object-[50%_42%] min-[430px]:h-[500px] lg:h-[660px]" />
+              <img data-hero-img src="/media/food/hero-laddu-v3.jpg" alt={tr(lang,'Plate of boondi laddu with cashew and pistachio')} width={1200} height={896} fetchPriority="high" decoding="async" className="h-[400px] w-full object-cover object-[50%_42%] min-[430px]:h-[500px] lg:h-[660px]" />
               <div className="hero-vignette" aria-hidden />
             </div>
             <div className="hero-plate">

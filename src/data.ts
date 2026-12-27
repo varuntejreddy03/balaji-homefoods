@@ -37,7 +37,7 @@ export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string;
 
 // Star items named by client; licensed Pexels/Wikimedia Commons illustrative photos (not client-sent images).
 const ITEM_IMG: Record<string, string> = {
-  'Bondhi Laddu': '/media/food/item-boondi-laddu.webp',
+  'Bondhi Laddu': '/media/food/item-boondi-laddu-v3.jpg',
   'Madatha Kaja': '/media/food/item-madatha-kaja.webp',
   'Chethi Chakkalu': '/media/food/item-chakkalu.webp',
   'Karaposa': '/media/food/item-karapusa.webp',
