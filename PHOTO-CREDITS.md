@@ -13,4 +13,5 @@ Food images are illustrative, licensed, and not client-sent or competitor images
 - Palli Pakodi: Pinaki Panda, Pexels License, cropped/graded. https://www.pexels.com/photo/33104648/
 - Remaining food photos: Pexels / Wikimedia Commons (CC) as noted in the site footer.
 - Boondi Laddu (hero / sweets / star item / combo / og:image): image supplied by Varun on 2026-12-27, resized/optimized.
+- Non-Veg Handi category: Dheerajk88, "Chicken Hyderabadi Biryani", Wikimedia Commons, CC BY-SA 4.0, cropped/graded (chicken biryani in copper handi, illustrative). https://commons.wikimedia.org/wiki/File:Chicken_Hyderabadi_Biryani.JPG
 - Bagara Rice / Rice Items category: "Matar Pulao - Mohali 2016-08-06 8221", Wikimedia Commons, CC BY 3.0, cropped/graded (spiced rice in handi, illustrative). https://commons.wikimedia.org/wiki/File:Matar_Pulao_-_Mohali_2016-08-06_8221.JPG
