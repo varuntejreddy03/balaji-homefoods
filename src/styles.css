@@ -389,86 +389,85 @@ section.bg-\[\#501B17\] .menu-row:hover{background:rgba(255,252,246,.07)}
 @media(max-width:767px){.hanging-stage{padding-top:40px}.hanging-rope{height:52px;width:7px}}
 @media(prefers-reduced-motion:reduce){.hanging-stage{animation:none}}
 
-/* ===== Button options board (/button-options) — approval samples only.
-   Scoped .bopt-* so live site buttons are untouched until Varun picks. ===== */
-.bopt{position:relative;display:inline-flex;min-height:56px;width:100%;max-width:100%;align-items:center;justify-content:center;gap:.6rem;
- padding:14px 20px;font-size:15.5px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer;
- transition:transform .18s ease,box-shadow .18s ease,background-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent}
-.bopt svg{flex-shrink:0}
-.bopt-arrow{transition:transform .22s cubic-bezier(.22,.61,.21,1)}
-.bopt:hover .bopt-arrow{transform:translateX(4px)}
-.bopt-primary{background:#501B17;color:#FFFCF6}
-.bopt-wa{background:#21583D;color:#fff}
-.bopt-ghost{background:#FFFCF6;color:#501B17}
-.bopt-gold{background:#DCA43B;color:#2C1712}
-.bopt-light{background:transparent;color:#FCF7ED}
-.bopt-chip,.bopt-add{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:.4rem;padding:0 1.05rem;
- font-size:14.5px;font-weight:700;cursor:pointer;background:#FFFCF6;color:#501B17;
- transition:transform .16s ease,box-shadow .16s ease,background-color .2s ease,color .2s ease}
-.bopt-chip-active{background:#501B17;color:#FFFCF6}
-
-/* A — Brass Temple Arch: arch ends, double gold line, muggu dots */
-.bopt-a{border-radius:999px 999px 14px 14px;border:1.5px solid #3A120E;
- box-shadow:inset 0 0 0 2px rgba(220,164,59,.0),inset 0 0 0 4px rgba(220,164,59,.45),0 12px 24px -14px rgba(44,23,18,.6)}
-.bopt-a.bopt-wa{border-color:#143826;box-shadow:inset 0 0 0 4px rgba(252,247,237,.35),0 12px 24px -14px rgba(16,40,27,.65)}
-.bopt-a.bopt-ghost{border-color:#501B17;box-shadow:inset 0 0 0 4px rgba(182,75,45,.22),0 10px 20px -14px rgba(80,27,23,.5)}
-.bopt-a.bopt-gold{border-color:#A97A24;box-shadow:inset 0 0 0 4px rgba(255,252,246,.5),0 12px 24px -14px rgba(44,23,18,.6)}
-.bopt-a.bopt-light{border-color:rgba(252,247,237,.85);box-shadow:inset 0 0 0 4px rgba(220,164,59,.35)}
-.bopt-a::before,.bopt-a::after{content:"";position:absolute;top:50%;width:5px;height:5px;border-radius:50%;
- background:#DCA43B;transform:translateY(-50%);opacity:.9}
-.bopt-a::before{left:13px}.bopt-a::after{right:13px}
-.bopt-a.bopt-ghost::before,.bopt-a.bopt-ghost::after{background:#B64B2D}
-.bopt-a:hover{transform:translateY(-2px)}
-.bopt-a:active{transform:translateY(1px) scale(.99)}
-.bopt-chip.bopt-a,.bopt-add.bopt-a{border-radius:999px 999px 10px 10px;border:1.5px solid #BFA898;box-shadow:inset 0 0 0 3px rgba(182,75,45,.16)}
-.bopt-chip.bopt-a::before,.bopt-chip.bopt-a::after,.bopt-add.bopt-a::before,.bopt-add.bopt-a::after{display:none}
-.bopt-chip-active.bopt-a{border-color:#3A120E;box-shadow:inset 0 0 0 3px rgba(220,164,59,.5)}
-.bopt-add.bopt-a:hover{background:#501B17;color:#FFFCF6}
-
-/* B — Banana Leaf: leaf corners, centre vein */
-.bopt-b{border-radius:6px 30px 6px 30px;border:1.5px solid #3A120E;overflow:hidden;
- box-shadow:0 14px 26px -16px rgba(44,23,18,.65)}
-.bopt-b::after{content:"";position:absolute;left:8%;right:8%;bottom:7px;height:1.5px;border-radius:2px;
+/* ===== Buttons v7 — Banana Leaf (Varun approved option B, 2026-12-27) =====
+   Leaf-shaped corners (small top-left/bottom-right, sweeping top-right/
+   bottom-left) with a centre-vein line near the bottom edge, applied to
+   every button type site-wide. Colours/hierarchy unchanged. */
+.btn{border-radius:6px 30px 6px 30px;overflow:hidden}
+.btn::after{content:"";position:absolute;left:8%;right:8%;bottom:7px;height:1.5px;border-radius:2px;
  background:linear-gradient(90deg,transparent,rgba(220,164,59,.75),transparent);pointer-events:none}
-.bopt-b.bopt-wa{border-color:#143826}
-.bopt-b.bopt-wa::after{background:linear-gradient(90deg,transparent,rgba(252,247,237,.65),transparent)}
-.bopt-b.bopt-ghost{border-color:#3F6B35;color:#2F5528;box-shadow:0 12px 22px -16px rgba(47,85,40,.55)}
-.bopt-b.bopt-ghost::after{background:linear-gradient(90deg,transparent,rgba(63,107,53,.55),transparent)}
-.bopt-b.bopt-gold{border-color:#A97A24}
-.bopt-b.bopt-gold::after{background:linear-gradient(90deg,transparent,rgba(80,27,23,.5),transparent)}
-.bopt-b.bopt-light{border-color:rgba(252,247,237,.85)}
-.bopt-b:hover{transform:translateY(-2px) rotate(-.35deg)}
-.bopt-b:active{transform:translateY(1px) scale(.99)}
-.bopt-chip.bopt-b,.bopt-add.bopt-b{border-radius:4px 20px 4px 20px;border:1.5px solid #B9C4A6}
-.bopt-chip.bopt-b::after,.bopt-add.bopt-b::after{display:none}
-.bopt-chip-active.bopt-b{border-color:#3A120E}
-.bopt-add.bopt-b{border-color:#3F6B35;color:#2F5528}
-.bopt-add.bopt-b:hover{background:#21583D;color:#fff}
+.btn:hover{transform:translateY(-2px) rotate(-.35deg)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-dark{box-shadow:0 14px 26px -16px rgba(44,23,18,.65)}
+.btn-dark:hover{box-shadow:0 16px 30px -16px rgba(44,23,18,.7)}
+.btn-dark:active{box-shadow:0 8px 18px -14px rgba(44,23,18,.65)}
+.btn-wa{box-shadow:0 14px 26px -16px rgba(16,40,27,.65)}
+.btn-wa::after{background:linear-gradient(90deg,transparent,rgba(252,247,237,.65),transparent)}
+.btn-wa:hover{box-shadow:0 16px 30px -16px rgba(16,40,27,.7)}
+.btn-wa:active{box-shadow:0 8px 18px -14px rgba(16,40,27,.65)}
+.btn-gold{box-shadow:0 14px 26px -16px rgba(44,23,18,.6)}
+.btn-gold::after{background:linear-gradient(90deg,transparent,rgba(80,27,23,.5),transparent)}
+.btn-gold:hover{box-shadow:0 16px 30px -16px rgba(44,23,18,.65)}
+.btn-gold:active{box-shadow:0 8px 18px -14px rgba(44,23,18,.6)}
+/* Call / secondary — leaf green frame + vein, fills green (sample B) */
+.btn-ghost{border-color:#3F6B35;color:#2F5528;
+ background-image:linear-gradient(90deg,#21583D 50%,#FFFCF6 50%);
+ box-shadow:0 12px 22px -16px rgba(47,85,40,.55)}
+.btn-ghost::after{background:linear-gradient(90deg,transparent,rgba(63,107,53,.55),transparent)}
+.btn-ghost:hover{color:#FFFCF6;box-shadow:0 14px 26px -16px rgba(47,85,40,.6)}
+.btn-ghost:hover::after{background:linear-gradient(90deg,transparent,rgba(252,247,237,.65),transparent)}
+.btn-ghost:active{box-shadow:0 8px 16px -14px rgba(47,85,40,.55)}
+.btn-ghost-light{box-shadow:0 14px 26px -16px rgba(0,0,0,.6)}
+.btn-ghost-light:hover{box-shadow:0 16px 30px -16px rgba(0,0,0,.65)}
+.btn-sm{border-radius:5px 24px 5px 24px}
+.btn-sm::after{bottom:5px}
+.btn-sm.btn-wa,.btn-sm.btn-wa:hover,.btn-sm.btn-wa:active{box-shadow:0 10px 20px -14px rgba(16,40,27,.6)}
+/* Fixed cart bar is centred with -translate-x-1/2 — keep it centred on hover */
+.btn.fixed{transform:translateX(-50%)}
+.btn.fixed:hover{transform:translateX(-50%) translateY(-2px) rotate(-.35deg)}
+.btn.fixed:active{transform:translateX(-50%) translateY(1px) scale(.99)}
 
-/* C — Movie Board Plaque: cut corners, brass frame, eyelet dots */
-.bopt-c{border:2px solid #A97A24;border-radius:4px;
- clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
- box-shadow:inset 0 0 0 2px rgba(220,164,59,.35)}
-.bopt-c.bopt-primary{background:#3D130F}
-.bopt-c.bopt-wa{border-color:#DCA43B}
-.bopt-c.bopt-ghost{border-color:#501B17;box-shadow:inset 0 0 0 2px rgba(182,75,45,.25)}
-.bopt-c.bopt-gold{color:#2C1712;box-shadow:inset 0 0 0 2px rgba(80,27,23,.35)}
-.bopt-c.bopt-light{border-color:#DCA43B;background:rgba(44,23,18,.35)}
-.bopt-c::before,.bopt-c::after{content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;
- border:2px solid #DCA43B;background:transparent;opacity:.95}
-.bopt-c::before{left:16px}.bopt-c::after{right:16px}
-.bopt-c.bopt-ghost::before,.bopt-c.bopt-ghost::after{border-color:#B64B2D}
-.bopt-c:hover{transform:translateY(-2px)}
-.bopt-c:active{transform:translateY(1px) scale(.99)}
-.bopt-chip.bopt-c,.bopt-add.bopt-c{border:1.5px solid #A97A24;border-radius:3px;
- clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
-.bopt-chip.bopt-c::before,.bopt-chip.bopt-c::after,.bopt-add.bopt-c::before,.bopt-add.bopt-c::after{display:none}
-.bopt-chip-active.bopt-c{background:#3D130F}
-.bopt-add.bopt-c:hover{background:#3D130F;color:#FFFCF6}
+/* Chips + Add — smaller leaf corners, no vein (sample B) */
+.chip-btn,.add-btn{position:relative;border-radius:4px 20px 4px 20px}
+.chip-idle{border-color:#B9C4A6;box-shadow:0 10px 20px -16px rgba(47,85,40,.5)}
+.chip-idle:hover{border-color:#3F6B35;transform:translateY(-1px) rotate(-.35deg);box-shadow:0 12px 22px -16px rgba(47,85,40,.55)}
+.chip-active{box-shadow:0 12px 22px -16px rgba(44,23,18,.6)}
+.chip-btn:active{transform:translateY(1px) scale(.99)}
+.add-btn{border-color:#3F6B35;color:#2F5528;
+ background-image:linear-gradient(90deg,#21583D 50%,#FFFCF6 50%);
+ box-shadow:0 10px 20px -16px rgba(47,85,40,.5)}
+.add-btn:hover{border-color:#143826;transform:translateY(-1px) rotate(-.35deg);box-shadow:0 12px 22px -16px rgba(47,85,40,.55)}
+.add-btn:active{transform:translateY(1px) scale(.98);box-shadow:0 6px 14px -12px rgba(47,85,40,.5)}
+.add-btn-dark{border-color:#DCA43B;color:#501B17;
+ background-image:linear-gradient(90deg,#DCA43B 50%,#FCF7ED 50%);
+ box-shadow:0 10px 20px -16px rgba(0,0,0,.55)}
+.add-btn-dark:hover{border-color:#DCA43B;color:#2C1712;box-shadow:0 12px 22px -16px rgba(0,0,0,.6)}
 
-@media(max-width:359px){.bopt{padding:13px 14px;font-size:14.5px}}
+/* Icon tiles, quantity stepper, menu close — leaf corners */
+.icon-btn{border-radius:4px 18px 4px 18px;box-shadow:0 10px 20px -16px rgba(80,27,23,.5)}
+.icon-btn:hover{transform:translateY(-1px) rotate(-.35deg);box-shadow:0 12px 22px -16px rgba(80,27,23,.55)}
+.icon-btn:active{transform:translateY(1px) scale(.98);box-shadow:0 6px 14px -12px rgba(80,27,23,.5)}
+.qty{border-radius:4px 18px 4px 18px;box-shadow:0 10px 20px -16px rgba(44,23,18,.6)}
+.menu-close{border-radius:4px 18px 4px 18px;box-shadow:0 12px 22px -16px rgba(0,0,0,.65)}
+.menu-close:hover{transform:translateY(-1px) rotate(-.35deg)}
+.menu-close:active{transform:translateY(1px) scale(.98)}
+
+/* Offer carousel arrows/dots, Sankranti item chips, language switch */
+.offer-arrow{border-radius:4px 16px 4px 16px}
+.offer-dot{border-radius:2px 8px 2px 8px}
+.sankranti-chip{border-radius:4px 20px 4px 20px}
+.sankranti-chip:hover{transform:translateY(-1px) rotate(-.35deg)}
+.leaf-plus{border-radius:2px 8px 2px 8px}
+.lang-switch{border-radius:4px 16px 4px 16px;overflow:hidden}
+.lang-btn{border-radius:3px 12px 3px 12px}
+
+@media(max-width:480px){
+ .btn{border-radius:5px 24px 5px 24px}
+ .btn-dark,.btn-wa,.btn-gold{box-shadow:0 12px 22px -16px rgba(44,23,18,.6)}
+ .btn-wa{box-shadow:0 12px 22px -16px rgba(16,40,27,.6)}
+}
 @media(prefers-reduced-motion:reduce){
- .bopt,.bopt-chip,.bopt-add,.bopt-arrow{transition:none}
- .bopt:hover,.bopt:active{transform:none}
- .bopt:hover .bopt-arrow{transform:none}
+ .btn:hover,.btn:active,.chip-idle:hover,.chip-btn:active,.add-btn:hover,.add-btn:active,
+ .icon-btn:hover,.icon-btn:active,.menu-close:hover,.menu-close:active,.sankranti-chip:hover{transform:none}
+ .btn.fixed,.btn.fixed:hover,.btn.fixed:active{transform:translateX(-50%)}
 }

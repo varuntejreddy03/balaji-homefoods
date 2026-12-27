@@ -7,8 +7,8 @@ import { t, tr, type Lang } from './i18n'
 
 gsap.registerPlugin(ScrollTrigger)
 
-type Page = 'home' | 'about' | 'products' | 'caterers' | 'testimonials' | 'contact' | 'button-options'
-const PAGES: Page[] = ['home', 'about', 'products', 'caterers', 'testimonials', 'contact', 'button-options']
+type Page = 'home' | 'about' | 'products' | 'caterers' | 'testimonials' | 'contact'
+const PAGES: Page[] = ['home', 'about', 'products', 'caterers', 'testimonials', 'contact']
 const NAV: Page[] = ['home', 'products', 'caterers', 'about', 'contact']
 const pathOf = (p: Page) => (p === 'home' ? '/' : `/${p}`)
 const pageOf = (): Page => { const s = location.pathname.replace(/\//g, '') as Page; return PAGES.includes(s) ? s : 'home' }
@@ -133,10 +133,10 @@ export default function App() {
   const [catFilter, setCatFilter] = useState<Cat | 'all'>('all')
   const [heroVisible, setHeroVisible] = useState(true)
   const [kbOpen, setKbOpen] = useState(false)
-  const [langGate, setLangGate] = useState(() => location.pathname !== '/button-options' && !localStorage.getItem('balaji-lang') && !new URLSearchParams(location.search).get('lang'))
+  const [langGate, setLangGate] = useState(() => !localStorage.getItem('balaji-lang') && !new URLSearchParams(location.search).get('lang'))
   useEffect(() => { localStorage.setItem('balaji-lang', lang); document.documentElement.lang = lang }, [lang])
   useEffect(() => { const on = () => setPage(pageOf()); addEventListener('popstate', on); return () => removeEventListener('popstate', on) }, [])
-  useEffect(() => { document.title = page === 'button-options' ? 'Button Options — Balaji Homefoods and Caterers' : `${t(page, lang)} — Balaji Homefoods and Caterers` }, [page, lang])
+  useEffect(() => { document.title = `${t(page, lang)} — Balaji Homefoods and Caterers` }, [page, lang])
   useEffect(() => { scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior }) }, [page])
   useEffect(() => {
     const lock = menu || cartOpen || langGate
@@ -183,7 +183,7 @@ export default function App() {
         </div>
       )}
       <header className="fixed inset-x-0 top-0 z-50 transition-all duration-[220ms] border-b border-[#DFD1BC] bg-[#FCF7ED]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-2 px-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70 min-[400px]:px-5 lg:px-10"><span className="min-w-0 truncate text-[9px] font-bold uppercase tracking-[0.12em] text-[#B64B2D] min-[400px]:text-[10px] md:text-[11px] md:tracking-[0.16em]">{tr(lang,'Authentic Indian Cuisine · Andhra Home Foods')}</span><div className="flex shrink-0 items-center rounded-full border border-[#DFD1BC] bg-[#FFFCF6] p-0.5" role="group" aria-label="Language / భాష / ಭಾಷೆ">{([['en','English'],['te','తెలుగు'],['kn','ಕನ್ನಡ']] as [Lang,string][]).map(([l,label]) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={`rounded-full px-2 py-1 text-[12px] font-bold leading-none min-[400px]:px-2.5 min-[400px]:text-[13px] ${lang===l?'bg-[#501B17] text-[#FFFCF6]':'text-[#70594A]'}`}>{label}</button>)}</div></div>
+        <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between gap-2 px-3 border-b border-[#DFD1BC]/70 bg-[#F3E8D5]/70 min-[400px]:px-5 lg:px-10"><span className="min-w-0 truncate text-[9px] font-bold uppercase tracking-[0.12em] text-[#B64B2D] min-[400px]:text-[10px] md:text-[11px] md:tracking-[0.16em]">{tr(lang,'Authentic Indian Cuisine · Andhra Home Foods')}</span><div className="lang-switch flex shrink-0 items-center border border-[#DFD1BC] bg-[#FFFCF6] p-0.5" role="group" aria-label="Language / భాష / ಭಾಷೆ">{([['en','English'],['te','తెలుగు'],['kn','ಕನ್ನಡ']] as [Lang,string][]).map(([l,label]) => <button key={l} onClick={() => setLang(l)} aria-pressed={lang===l} className={`lang-btn px-2 py-1 text-[12px] font-bold leading-none min-[400px]:px-2.5 min-[400px]:text-[13px] ${lang===l?'bg-[#501B17] text-[#FFFCF6]':'text-[#70594A]'}`}>{label}</button>)}</div></div>
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-2 px-4 min-[400px]:px-5 lg:h-20 lg:gap-3 lg:px-10">
           <button onClick={() => go('home')} className="flex min-w-0 flex-col items-start justify-center text-left" aria-label="Balaji Homefoods and Caterers — Authentic Indian Cuisine, Andhra Home Foods — home">
             <LogoMark lang={lang} responsive />
@@ -235,7 +235,6 @@ export default function App() {
         {page === 'caterers' && <Caterers {...ctx} />}
         {page === 'testimonials' && <FeedbackPage {...ctx} />}
         {page === 'contact' && <Contact {...ctx} />}
-        {page === 'button-options' && <ButtonOptions />}
       </main>
 
       <footer className="bg-[#2C1712] text-[#F3E8D5]">
@@ -276,7 +275,7 @@ export default function App() {
           <ShoppingBag size={18} /> {cartCount} {tr(lang, cartCount === 1 ? 'item' : 'items')} {tr(lang,'selected · Review order')} <ArrowRight size={17} className="btn-arrow" />
         </button>
       )}
-      <div aria-hidden={heroVisible || cartCount > 0 || kbOpen} className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-[560px] grid-cols-2 gap-2 transition-all duration-300 lg:hidden ${heroVisible || cartCount > 0 || kbOpen || page === 'button-options' ? 'pointer-events-none translate-y-24 opacity-0' : ''}`}>
+      <div aria-hidden={heroVisible || cartCount > 0 || kbOpen} className={`fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 mx-auto grid max-w-[560px] grid-cols-2 gap-2 transition-all duration-300 lg:hidden ${heroVisible || cartCount > 0 || kbOpen ? 'pointer-events-none translate-y-24 opacity-0' : ''}`}>
         <a href={`tel:+91${PHONE}`} className="btn btn-ghost !bg-[#FFFCF6]"><Phone size={17} /> {t('callNow', lang)}</a>
         <a href={WA_ORDER} target="_blank" rel="noreferrer" className="btn btn-wa"><MessageCircle size={17} /> WhatsApp</a>
       </div>
@@ -308,52 +307,6 @@ export default function App() {
         </div>
       )}
     </div>
-  )
-}
-
-/* Button samples for Varun approval — /button-options only.
-   Nothing here changes site-wide buttons until he picks A, B or C. */
-function ButtonOptions() {
-  const options = [
-    { id: 'a', letter: 'A', name: 'Brass Temple Arch', desc: 'Arch-shaped ends like the hero photo frame, double gold line and muggu dots. Most traditional, matches the logo.' },
-    { id: 'b', letter: 'B', name: 'Banana Leaf', desc: 'Leaf-shaped corners with a centre vein line. Fresh, soft and food-like — different from every other site.' },
-    { id: 'c', letter: 'C', name: 'Movie Board Plaque', desc: 'Cut-corner brass plaque like the hanging offer board, with eyelet dots. Bold and premium.' },
-  ] as const
-  return (
-    <section className="mx-auto max-w-[1180px] px-4 pb-20 pt-[132px] min-[400px]:px-5 lg:px-10 lg:pt-[150px]">
-      <Label>For approval only</Label>
-      <h1 className="font-display mt-3 text-[38px] leading-[1.05] text-[#501B17] sm:text-[52px]">Button options — pick A, B or C</h1>
-      <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#70594A]">Three new button styles, shown with the real labels used on the site. Nothing on the live pages changes until you approve one. Reply <strong className="text-[#501B17]">A</strong>, <strong className="text-[#501B17]">B</strong> or <strong className="text-[#501B17]">C</strong> and that style goes everywhere — hero, WhatsApp, call, Add and menu chips.</p>
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
-        {options.map(o => (
-          <article key={o.id} className="overflow-hidden rounded-[22px] border border-[#DFD1BC] bg-[#FFFCF6] shadow-[0_24px_48px_-34px_rgba(80,27,23,.55)]">
-            <div className="flex items-center gap-4 border-b border-[#DFD1BC] bg-[#F7EBD3] px-6 py-5">
-              <span className="font-display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#501B17] text-[22px] text-[#DCA43B]">{o.letter}</span>
-              <div><h2 className="font-display text-[23px] leading-tight text-[#501B17]">{o.name}</h2><p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#B64B2D]">Option {o.letter}</p></div>
-            </div>
-            <div className="grid gap-3 px-6 py-6">
-              <button type="button" className={`bopt bopt-${o.id} bopt-primary`}>Explore the menu <ArrowRight size={17} className="bopt-arrow" /></button>
-              <button type="button" className={`bopt bopt-${o.id} bopt-wa`}><MessageCircle size={17} /> Order on WhatsApp</button>
-              <div className="grid grid-cols-2 gap-3">
-                <button type="button" className={`bopt bopt-${o.id} bopt-ghost`}><Phone size={16} /> Call Now</button>
-                <button type="button" className={`bopt bopt-${o.id} bopt-gold`}>Full menu</button>
-              </div>
-              <div className="mt-1 flex flex-wrap items-center gap-2.5">
-                <button type="button" className={`bopt-chip bopt-${o.id} bopt-chip-active`}>Sweets</button>
-                <button type="button" className={`bopt-chip bopt-${o.id}`}>Pickles</button>
-                <button type="button" className={`bopt-add bopt-${o.id}`}><Plus size={15} /> Add</button>
-              </div>
-            </div>
-            <div className="grid gap-3 bg-[#501B17] px-6 py-6">
-              <button type="button" className={`bopt bopt-${o.id} bopt-gold`}>Order for Sankranti</button>
-              <button type="button" className={`bopt bopt-${o.id} bopt-light`}>Ask about catering</button>
-            </div>
-            <p className="px-6 py-5 text-[15px] leading-relaxed text-[#70594A]">{o.desc}</p>
-          </article>
-        ))}
-      </div>
-      <p className="mt-8 text-center text-[16px] font-semibold text-[#501B17]">Reply A, B or C — after your approval only, I will apply it to all buttons.</p>
-    </section>
   )
 }
 
@@ -580,7 +533,7 @@ function Offers({ lang }: { lang: Lang }) {
                     <p className="mt-2 max-w-[400px] text-[15px] font-medium leading-relaxed text-[#FCF7ED]/95 lg:text-[16px]">{sl.highlight[lang]}</p>
                     {sl.price && <span className="tnum font-display mt-3 text-[44px] leading-none text-[#E8B84E] [text-shadow:0_3px_0_rgba(0,0,0,.35)] lg:text-[54px]">{sl.price}</span>}
                     <a href={waLink(sl.msg)} target="_blank" rel="noreferrer" tabIndex={k === i ? 0 : -1}
-                      className="mt-5 inline-flex min-h-[50px] items-center gap-2 rounded-full bg-gradient-to-b from-[#EFC25E] to-[#DCA43B] px-6 py-3 text-[15.5px] font-extrabold text-[#3D130F] shadow-[0_10px_24px_-8px_rgba(0,0,0,.7),inset_0_1px_0_rgba(255,255,255,.6)] transition hover:brightness-105 active:scale-[0.98]">
+                      className="btn btn-gold mt-5">
                       <MessageCircle size={18} /> {sl.cta[lang]}
                     </a>
                     <a href={`tel:+91${PHONE}`} tabIndex={k === i ? 0 : -1} className="tnum mt-3 text-[14px] font-bold tracking-wide text-[#F3E8D5]/90 underline decoration-[#DCA43B]/60 underline-offset-4">Call: {PHONE}</a>
@@ -589,10 +542,10 @@ function Offers({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <button onClick={() => goTo(i - 1)} aria-label={tr(lang,'Previous offer')} className="absolute bottom-4 left-4 z-20 grid h-11 w-11 place-items-center rounded-full border border-[#FCF7ED]/50 bg-black/35 text-[#FCF7ED] backdrop-blur transition hover:bg-black/55"><ChevronLeft size={20} /></button>
-          <button onClick={() => goTo(i + 1)} aria-label={tr(lang,'Next offer')} className="absolute bottom-4 right-4 z-20 grid h-11 w-11 place-items-center rounded-full border border-[#FCF7ED]/50 bg-black/35 text-[#FCF7ED] backdrop-blur transition hover:bg-black/55"><ChevronRight size={20} /></button>
+          <button onClick={() => goTo(i - 1)} aria-label={tr(lang,'Previous offer')} className="absolute bottom-4 left-4 z-20 grid h-11 w-11 place-items-center offer-arrow border border-[#FCF7ED]/50 bg-black/35 text-[#FCF7ED] backdrop-blur transition hover:bg-black/55"><ChevronLeft size={20} /></button>
+          <button onClick={() => goTo(i + 1)} aria-label={tr(lang,'Next offer')} className="absolute bottom-4 right-4 z-20 grid h-11 w-11 place-items-center offer-arrow border border-[#FCF7ED]/50 bg-black/35 text-[#FCF7ED] backdrop-blur transition hover:bg-black/55"><ChevronRight size={20} /></button>
           <div className="absolute bottom-[26px] left-1/2 z-20 flex -translate-x-1/2 gap-2">
-            {slides.map((_, k) => <button key={k} onClick={() => goTo(k)} aria-label={`${tr(lang,'Special offers')} ${k + 1}`} aria-current={k === i} className={`h-2.5 rounded-full transition-all ${k === i ? 'w-8 bg-[#DCA43B]' : 'w-2.5 bg-[#FCF7ED]/55'}`} />)}
+            {slides.map((_, k) => <button key={k} onClick={() => goTo(k)} aria-label={`${tr(lang,'Special offers')} ${k + 1}`} aria-current={k === i} className={`offer-dot h-2.5 transition-all ${k === i ? 'w-8 bg-[#DCA43B]' : 'w-2.5 bg-[#FCF7ED]/55'}`} />)}
           </div>
         </div>
       </div>
@@ -646,10 +599,10 @@ function SankrantiBanner({ lang, add }: { lang: Lang; add: Ctx['add'] }) {
             <div className="mt-2.5 flex flex-wrap gap-2">
               {items.map(p => (
                 <button key={p.name} onClick={() => add(p)} aria-label={`${tr(lang, 'Add')} ${tr(lang, label(p.name))}`}
-                  className="sankranti-chip inline-flex items-center gap-2 rounded-full border border-[#FCF7ED]/35 bg-[#FFFCF6]/10 py-2 pl-4 pr-3 text-[14.5px] font-semibold text-[#FCF7ED] backdrop-blur transition hover:border-[#DCA43B] hover:bg-[#DCA43B]/20 active:scale-[0.98]">
+                  className="sankranti-chip inline-flex items-center gap-2 border border-[#FCF7ED]/35 bg-[#FFFCF6]/10 py-2 pl-4 pr-3 text-[14.5px] font-semibold text-[#FCF7ED] backdrop-blur transition hover:border-[#DCA43B] hover:bg-[#DCA43B]/20 active:scale-[0.98]">
                   {tr(lang, label(p.name))}
                   <span className="tnum font-bold text-[#E8B84E]">{inr(p.price)}{p.perKg ? '/kg' : ''}</span>
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#DCA43B] text-[#2C1712]"><Plus size={13} /></span>
+                  <span className="leaf-plus grid h-5 w-5 place-items-center bg-[#DCA43B] text-[#2C1712]"><Plus size={13} /></span>
                 </button>
               ))}
             </div>
