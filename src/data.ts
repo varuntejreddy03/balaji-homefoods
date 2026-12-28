@@ -7,7 +7,7 @@ export const ADDRESS = '15th Ward, Opp. Viswa Jyothi International School, Sirug
 export const MAPS = 'https://maps.app.goo.gl/ZtFjFD7VaAqEyRUN7?g_st=awb'
 export const waLink = (msg: string) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
 
-export type Cat = 'sweets' | 'hots' | 'pickles' | 'podies' | 'rice' | 'handi' | 'palle'
+export type Cat = 'sweets' | 'hots' | 'pickles' | 'podies' | 'rice' | 'handi' | 'palle' | 'vadiyalu'
 export interface Product { name: string; price: number; perKg?: boolean; cat: Cat; note?: string; star?: boolean; seasonal?: boolean; limited?: boolean; img?: string; priceOnWhatsApp?: boolean }
 
 const p = (cat: Cat) => (name: string, price: number, perKg = false, note?: string): Product => ({ name, price, perKg, cat, note })
@@ -16,6 +16,8 @@ const s = p('sweets'), h = p('hots'), pk = p('pickles'), pd = p('podies'), r = p
 const nv = (name: string): Product => ({ name, price: 0, cat: 'handi', priceOnWhatsApp: true })
 // Palle Ruchulu (village non-veg): cost on WhatsApp; prawns/bommidailu/chapala are limited items.
 const pv = (name: string, limited = false): Product => ({ name, price: 0, cat: 'palle', priceOnWhatsApp: true, limited })
+// Vadiyalu: each 1kg, cost on WhatsApp — no price shown anywhere.
+const vd = (name: string): Product => ({ name: `${name} (1kg)`, price: 0, cat: 'vadiyalu', priceOnWhatsApp: true })
 
 export const PRODUCTS: Product[] = [
   s('Bondhi Laddu', 400, true), s('Gavvalu', 400, true), s('Bondhi Achu', 400), s('Groundnut Chikki', 500),
@@ -33,6 +35,7 @@ export const PRODUCTS: Product[] = [
   r('Bagara Rice', 500, true), r('Coconut Rice', 500, true), r('Vegetable Pulao', 500, true), r('Pulihora', 500, true), r('Fried Rice', 500, true),
   nv('Hyderabad Chicken Dum Biryani'), nv('Double Masala Chicken Dum Biryani'), nv('Chicken Fry Piece Biryani'), nv('Chicken Mughlai Biryani'),
   pv('Ragi Sangati + Natu Kodi Pulusu'), pv('Natu Kodi Pulusu'), pv('Prawns Fry', true), pv('Bommidailu Pulusu', true), pv('Chapala Pulusu', true),
+  vd('Minapa Vadiyalu'), vd('Pesara Vadiyalu'), vd('Biyyam Pindi Vadiyalu'), vd('Saggubiyyam Vadiyalu'), vd('Gummadikaya Vadiyalu'), vd('Regi Vadiyalu'),
 ]
 
 export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string; color: string }[] = [
@@ -43,6 +46,7 @@ export const CATS: { id: Cat; en: string; te: string; kn: string; blurb: string;
   { id: 'rice', en: 'Rice Items', te: 'అన్నం వంటకాలు', kn: 'ಅನ್ನದ ಖಾದ್ಯಗಳು', blurb: 'Bagara, coconut, pulao, pulihora and fried rice — hot boxes, order 2 hours before.', color: '#7A3B12' },
   { id: 'handi', en: 'Non-Veg Handi', te: 'నాన్-వెజ్ హండి', kn: 'ನಾನ್-ವೆಜ್ ಹಂಡಿ', blurb: 'Hyderabad chicken dum, double masala, fry piece and mughlai biryani — cost on WhatsApp.', color: '#6B2110' },
   { id: 'palle', en: 'Palle Ruchulu', te: 'పల్లె రుచులు', kn: 'ಹಳ್ಳಿ ರುಚಿಗಳು', blurb: 'Village non-veg — ragi sangati, natu kodi pulusu, prawns fry and fish pulusu. Cost on WhatsApp.', color: '#5C2E12' },
+  { id: 'vadiyalu', en: 'Vadiyalu', te: 'వడియాలు', kn: 'ವಡಿಯಾಲು', blurb: 'Minapa, pesara, biyyam pindi, saggubiyyam, gummadikaya and regi vadiyalu — 1kg each, cost on WhatsApp.', color: '#7A5A12' },
 ]
 
 // Star items named by client; licensed Pexels/Wikimedia Commons illustrative photos (not client-sent images).
