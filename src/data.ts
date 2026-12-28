@@ -22,7 +22,7 @@ export const PRODUCTS: Product[] = [
   s('Kaju Chikki', 1200), s('Kaju Katli', 1000), s('Gormitilu', 400), s('Panasa Thonalu', 400), s('Madatha Kaja', 400),
   s('Arisilu', 400), s('Sp. Arisilu (Pure Ghee)', 700), s('Kobbari Boorilu', 400), s('Sonniunda', 600),
   s('Chandravankalu (Moon Biscuit)', 600), s('Sadha Laddu', 500), s('Pala Kova', 600), s('Kova Karjikayi', 600),
-  s('Venna Undalu', 600), s('Kobbari Laddu', 500),
+  s('Venna Undalu', 600), s('Kobbari Laddu', 500), s('Dry Fruit Laddu', 1400, true), s('Karjikayi', 600, true),
   h('Chakkidalu', 400), h('Sp. Chakkidalu (Star)', 400), h('Chethi Chakkalu', 400), h('Round Chakkalu', 400),
   h('Karaposa', 400), h('Kara Boondi', 400), h('Palli Pakodi', 400), h('Ribbon Pakodi', 400),
   pk('Chicken Pickle', 1200, true), pk('Mango Pickle', 500), pk('Allam Pickle', 500), pk('Gongura Pickle', 500),
