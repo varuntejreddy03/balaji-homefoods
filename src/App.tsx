@@ -308,7 +308,7 @@ export default function App() {
         <div className="footer-wordmark" aria-hidden>BALAJI</div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-end gap-2 px-5 py-4 text-[13px] text-[#F3E8D5]/65 lg:px-10">
-            <a href="https://www.staffarc.in/" target="_blank" rel="noreferrer" className="font-semibold text-[#F3E8D5]">{tr(lang,'Made with ❤️ by')} <span className="text-[#E8873A]">StaffArc</span></a>
+            <a href="https://www.webmark.co.in" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-semibold text-[#F3E8D5]">Designed &amp; Developed by <img src="https://webmark.co.in/WEBMARK-01.png" alt="WebMark" className="h-6 w-6 object-contain" /> <span className="text-[#E8873A]">WebMark</span></a>
           </div>
         </div>
       </footer>
